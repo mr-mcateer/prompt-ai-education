@@ -254,7 +254,13 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .cardWrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 16px}
 #certSvg{display:block;width:min(100%,calc((100vh - 96px)*1.294));height:auto;background:#fff;border-radius:6px;box-shadow:0 20px 60px -20px #000}
 .cardBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute)}
-.panel{max-width:760px;margin:0 auto;padding:26px 28px 36px}
+#signup,#board{background:radial-gradient(ellipse at 50% -10%,rgba(180,31,61,.3),transparent 55%),radial-gradient(ellipse at 10% 100%,rgba(247,181,29,.1),transparent 50%),rgba(8,9,12,.93)}
+.panel{max-width:760px;margin:20px auto;padding:22px 28px 24px;background:linear-gradient(180deg,#1b2029,#141820);border:1px solid #3a4352;border-top:3px solid var(--crim2);border-radius:16px;box-shadow:0 20px 50px -20px #000,0 0 0 1px rgba(247,181,29,.12)}
+.panel h2 span{color:var(--gold)}
+.panel select.btn{color:var(--ink);padding:7px 10px;min-width:15em;max-width:100%;cursor:pointer}
+.panel select.btn option{background:#1c212b;color:var(--ink)}
+.suNote{font-size:13px;color:var(--mute);min-height:1.45em}
+.lbTable td:first-child{color:var(--gold);width:4.5em}
 .panel header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .panel h2{margin:0;font:800 46px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
 .panel h4{margin:22px 0 10px;font:700 15px/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
@@ -262,6 +268,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .pickRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .signBig{font:800 54px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--gold2);min-height:54px}
 .lbBar{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.lbBar .linkBtn{font-size:14px;color:var(--gold2)}
 .lbBar b{color:#fff}
 .lbTable{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
 .lbTable th{text-align:left;font:700 12px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
@@ -281,7 +288,13 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
   #miniPic{display:none!important}
   .signBig{font-size:40px}
 }
+/* split screen on a Chromebook (683 wide) keeps two columns so the start screen fits with no scrolling */
 @media (max-width:760px){
+  .hero{padding:16px 18px;gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .learn{grid-template-columns:1fr}
+  .learn li{padding:6px 10px}
+}
+@media (max-width:620px){
   .hero{grid-template-columns:1fr}
   .heroArt{max-height:36vh}
 }
@@ -343,6 +356,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
       <button class="btn primary big" id="btnNext">Next <kbd>Enter</kbd></button>
       <button class="btn" id="btnRetry">Try again with fewer points</button>
       <button class="linkBtn" id="btnWinCard" style="display:none">Print my card</button>
+      <button class="linkBtn" id="btnWinJoin" style="display:none">Join the class board</button>
     </div>
   </div>
     <svg id="miniPic" class="mini" viewBox="0 0 290 72" role="img" aria-label="A point is a white square. A handle is a blue stick with a round end. The gray shape is what you trace." style="display:none">
@@ -471,17 +485,18 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 
 <div class="overlay" id="signup">
   <div class="panel">
-    <header><h2>Class board</h2></header>
+    <header><h2>Class <span>board</span></h2></header>
     <p>Pick your period. Then roll a call sign. The board shows call signs only, never real names.</p>
     <h4>Your period</h4><div class="pickRow" id="suPeriods"></div>
     <h4>Your call sign</h4><div class="signBig" id="suSign"></div>
+    <p class="suNote" id="suNote"></p>
     <div class="pickRow"><button class="btn" id="btnRoll">Roll again</button><button class="btn primary" id="btnJoin" disabled>Use this call sign</button><button class="btn" id="btnSkip">Not now</button></div>
   </div>
 </div>
 
 <div class="overlay" id="board">
   <div class="panel">
-    <header><h2>Top 10</h2><span style="flex:1"></span><button class="btn" id="btnBoardBack">Back <kbd>Esc</kbd></button></header>
+    <header><h2>Top <span>10</span></h2><span style="flex:1"></span><button class="btn" id="btnBoardBack">Back <kbd>Esc</kbd></button></header>
     <div class="pickRow"><select class="btn" id="boardLevel" aria-label="Level"></select><button class="btn" id="btnBoardMine">This period</button><button class="btn" id="btnBoardAll">All classes</button></div>
     <p class="sheetStats" id="boardNote"></p>
     <table class="lbTable" id="boardRows"></table>
@@ -492,6 +507,11 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 (()=>{'use strict';
 /* class board switch: '' means off (nothing shows, no network). Set to '/pen-tool/api' to turn it on. */
 const API_BASE='';
+/* test only: on localhost or 127.0.0.1 the page may point at a local test server with ?api=http://127.0.0.1:8787/pen-tool/api. Any other host ignores it */
+const API_DEV=(()=>{try{if(location.protocol!=='http:'||!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return'';
+  const m=/[?&]api=([^&#]+)/.exec(location.search),u=m?decodeURIComponent(m[1]):'';
+  return/^http:\/\/(localhost|127\.0\.0\.1):\d{2,5}\/pen-tool\/api$/.test(u)?u:'';}catch(e){return'';}})();
+const API_URL=API_BASE||API_DEV;
 const TOL=9, COV=12, SNAP=13, LSNAP=12, HMAX=0.62, KEYR=6, CX=500, CY=305;
 const BOLT='M13 2L4 14h6l-1 8 9-12h-6z';
 const STAR='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z';
@@ -537,7 +557,7 @@ const LEVELS=[
  {id:'pick',kind:'challenge',name:'Guitar Pick',closed:true,extra:3,
   pts:[S(150,0,86,0),C(292,105,[292,45],[292,205]),S(150,345,-38,0),C(8,105,[8,205],[8,45])]},
  {id:'flame',kind:'challenge',name:'Torch Flame',closed:true,extra:3,
-  pts:[C(195,0,[140,110],[215,95]),S(255,265,0,68),S(150,385,-58,0),C(45,265,[45,333],[45,180])]},
+  pts:[C(225,0,[158,70],[176,104]),S(284,246,0,72),S(162,398,-64,0),C(34,300,[34,354],[34,244]),C(74,130,[40,178],[90,160]),C(134,178,[114,192],[154,126])]},
  {id:'shield',kind:'challenge',name:'Raider Shield',closed:true,extra:3,
   pts:[P(0,0),P(300,0),C(300,150,null,[300,270]),C(150,390,[228,348],[72,348]),C(0,150,[0,270],null)]},
  {id:'crescent',kind:'challenge',name:'Crescent',closed:true,extra:3,
@@ -553,7 +573,7 @@ const LEVELS=[
  {id:'anvil',kind:'challenge',name:'Anvil',closed:true,extra:4,
   pts:[C(0,58,[34,84],[58,46]),C(150,44,[96,44],null),P(150,18),P(430,18),P(430,66),C(300,84,null,[282,140]),C(336,232,[304,204],null),P(336,274),P(92,274),C(92,232,null,[122,202]),C(146,112,[154,152],[96,108])]},
  {id:'owl',kind:'challenge',name:'Owl',closed:true,extra:3,
-  pts:[C(52,0,[60,68],[82,46]),S(150,66,40,0),C(248,0,[218,46],[240,68]),C(300,225,[300,115],[300,325]),S(150,410,-90,0),C(0,225,[0,325],[0,115])]}
+  pts:[C(50,0,null,[70,36]),S(150,42,42,0),C(250,0,[230,36],null),C(258,52,null,[306,72]),C(270,218,[310,150],[306,272]),S(150,410,-84,0),C(30,218,[-6,272],[-10,150]),C(42,52,[-6,72],null)]}
 ];
 
 /* ---------- geometry ---------- */
@@ -569,6 +589,9 @@ function shift(p,dx,dy){return{x:p.x+dx,y:p.y+dy,hin:p.hin?{x:p.hin.x+dx,y:p.hin
 function isSmooth(p){if(!p.hin||!p.hout)return false;const ax=p.hin.x-p.x,ay=p.hin.y-p.y,bx=p.hout.x-p.x,by=p.hout.y-p.y;return ax*bx+ay*by<0&&Math.abs(ax*by-ay*bx)<0.09*Math.hypot(ax,ay)*Math.hypot(bx,by);}
 function isMirrored(p){return p.hin&&p.hout&&Math.hypot(p.hin.x+p.hout.x-2*p.x,p.hin.y+p.hout.y-2*p.y)<0.6;}
 function constrain(p,o){const dx=p.x-o.x,dy=p.y-o.y,d=Math.hypot(dx,dy);if(d<1e-6)return{x:p.x,y:p.y};const a=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4);return{x:o.x+Math.cos(a)*d,y:o.y+Math.sin(a)*d};}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* free draw: points stay on the page (0 to 1000 by 0 to 620) so the saved file shows all of them. Handles may reach a little past it */
+const inBox=p=>({x:clamp(p.x,0,1000),y:clamp(p.y,0,620)}),nearBox=p=>({x:clamp(p.x,-400,1400),y:clamp(p.y,-400,1400)});
 function minDist2(p,arr){let m=Infinity;for(let i=0;i<arr.length;i+=2){const dx=arr[i]-p.x,dy=arr[i+1]-p.y,d=dx*dx+dy*dy;if(d<m)m=d;}return m;}
 
 /* prepare levels: centre on the stage, sample the target */
@@ -595,11 +618,30 @@ const FREE={id:'free',kind:'free',name:'Free Draw',label:'No goal',closed:true,e
 
 /* ---------- save ---------- */
 const KEY='cv-anchor-point-v1';
-let save={stars:{},best:{},time:{},bolt:{}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.stars)save=s;}catch(e){}
-save.stars=save.stars||{};save.best=save.best||{};save.time=save.time||{};save.bolt=save.bolt||{};
+/* saved data is cleaned on the way in: real level ids only, stars 0 to 3, numbers as numbers, lightning bolts as true */
+function cleanSave(o){
+  const out={stars:{},best:{},time:{},bolt:{}},num=v=>typeof v==='number'||(typeof v==='string'&&v.trim()!=='')?Number(v):NaN;
+  if(!o||typeof o!=='object')return out;
+  LEVELS.forEach(L=>{const id=L.id,s=Math.round(num(o.stars&&o.stars[id])),b=Math.round(num(o.best&&o.best[id])),t=Math.round(num(o.time&&o.time[id])),z=o.bolt&&o.bolt[id];
+    if(s>=1)out.stars[id]=Math.min(3,s);
+    if(b>=1&&Number.isFinite(b))out.best[id]=b;
+    if(t>=0&&Number.isFinite(t))out.time[id]=t;
+    if(z===true||z===1||z==='true')out.bolt[id]=true;});
+  return out;
+}
+function readSave(){try{return cleanSave(JSON.parse(localStorage.getItem(KEY)||'null'));}catch(e){return cleanSave(null);}}
+let save=readSave();
 const SELFTEST=/[?&]selftest=1/.test(location.search);
-function persist(){if(SELFTEST)return;try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+/* two tabs: read what the other tab saved and keep the better of each (most stars, fewest points, fastest time, any lightning bolt). Erase skips the merge */
+function persist(fresh){
+  if(SELFTEST)return;
+  if(!fresh){const o=readSave();LEVELS.forEach(L=>{const id=L.id;
+    if(o.stars[id]>(save.stars[id]||0))save.stars[id]=o.stars[id];
+    if(o.best[id]!=null&&!(save.best[id]<=o.best[id]))save.best[id]=o.best[id];
+    if(o.time[id]!=null&&!(save.time[id]<=o.time[id]))save.time[id]=o.time[id];
+    if(o.bolt[id])save.bolt[id]=true;});}
+  try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}
+}
 
 /* ---------- state ---------- */
 const st={li:0,pts:[],closed:false,won:false,drag:null,hist:[],redo:[],hint:false,cursor:null,raw:null,mods:{shift:false,alt:false,ctrl:false},segOK:[],coverage:0,t0:null,elapsed:0};
@@ -645,26 +687,28 @@ function penDown(p,m){
   let q=p;const tg=L.kind==='lesson'&&n<L.pts.length?L.pts[n]:null;
   if(tg&&dist(p,tg)<LSNAP)q={x:tg.x,y:tg.y};
   else{if(m.shift&&n>=1)q=constrain(p,st.pts[n-1]);if(tg&&dist(q,tg)<LSNAP)q={x:tg.x,y:tg.y};}
+  if(L.kind==='free')q=inBox(q);
   const a=P(q.x,q.y);st.pts.push(a);if(st.t0===null&&L.kind!=='free')st.t0=performance.now();st.drag={mode:'new',before,origin:a,start:p,moved:false};
   evaluate();render();
 }
 function penMove(p,m){
-  st.cursor=p;const d=st.drag;
+  st.cursor=p;const d=st.drag,free=cur().kind==='free',hb=h=>free?nearBox(h):h;
   if(!d){render();return;}
   if(d.mode==='edit'){
     const a=st.pts[d.hit.i];
-    if(d.hit.kind==='anchor'){const dx=p.x-d.last.x,dy=p.y-d.last.y;a.x+=dx;a.y+=dy;if(a.hin){a.hin.x+=dx;a.hin.y+=dy;}if(a.hout){a.hout.x+=dx;a.hout.y+=dy;}d.last=p;}
-    else{const q=m.shift?constrain(p,a):p;const me=d.hit.kind,ot=me==='hin'?'hout':'hin';a[me]={x:q.x,y:q.y};
-      if(d.smooth&&!m.alt&&a[ot]){const len=dist(a,a[ot]),l=dist(a,q)||1;a[ot]={x:a.x-(q.x-a.x)/l*len,y:a.y-(q.y-a.y)/l*len};}}
+    if(d.hit.kind==='anchor'){let dx=p.x-d.last.x,dy=p.y-d.last.y;if(free){const b=inBox({x:a.x+dx,y:a.y+dy});dx=b.x-a.x;dy=b.y-a.y;}
+      a.x+=dx;a.y+=dy;if(a.hin){a.hin.x+=dx;a.hin.y+=dy;}if(a.hout){a.hout.x+=dx;a.hout.y+=dy;}d.last=free?{x:d.last.x+dx,y:d.last.y+dy}:p;}
+    else{const q=hb(m.shift?constrain(p,a):p);const me=d.hit.kind,ot=me==='hin'?'hout':'hin';a[me]={x:q.x,y:q.y};
+      if(d.smooth&&!m.alt&&a[ot]){const len=dist(a,a[ot]),l=dist(a,q)||1;a[ot]=hb({x:a.x-(q.x-a.x)/l*len,y:a.y-(q.y-a.y)/l*len});}}
     d.moved=true;evaluate();render();return;
   }
   const o=d.origin;
   if(!d.moved&&dist(p,d.start)<6)return;
   d.moved=true;
-  const q=m.shift?constrain(p,o):p;
-  if(d.mode==='new'){o.hout={x:q.x,y:q.y};if(m.alt)d.broke=true;if(!d.broke)o.hin=mirror(q,o);}
+  const q=hb(m.shift?constrain(p,o):p);
+  if(d.mode==='new'){o.hout={x:q.x,y:q.y};if(m.alt)d.broke=true;if(!d.broke)o.hin=hb(mirror(q,o));}
   else if(d.mode==='last'){o.hout={x:q.x,y:q.y};}
-  else if(d.mode==='close'){o.hin=mirror(q,o);}
+  else if(d.mode==='close'){o.hin=hb(mirror(q,o));}
   evaluate();render();
 }
 function penUp(){
@@ -744,8 +788,19 @@ function render(){
   if(canClose)mk('circle',{cx:st.pts[0].x,cy:st.pts[0].y,r:11,class:'closeRing'},el.anchors);
   renderGuide();renderHud();renderCoach();
 }
+/* a label sits just past its dot, in line with the arrow. If that spot covers the gray shape, a numbered circle, an arrow or the other label, it tries right, left, above and below and keeps the clearest spot */
+let lblBoxes=[],lblLines=[];
 function label(x,y,txt,alt,ux,uy){const g=mk('g',{},el.guide),r=mk('rect',{height:19,rx:4,class:'lblBg'+(alt?' alt':'')},g),t=mk('text',{class:'lbl'},g);t.textContent=txt;let w=txt.length*8.2+12;try{const c=t.getComputedTextLength();if(c>0)w=c+14;}catch(e){}
-  const cx=Math.max(w/2+4,Math.min(1000-w/2-4,x+ux*(w/2+14))),cy=Math.max(14,Math.min(606,y+uy*24));r.setAttribute('x',cx-w/2);r.setAttribute('y',cy-10);r.setAttribute('width',w);t.setAttribute('x',cx);t.setAttribute('y',cy+4.5);}
+  const L=cur(),T=L.T;let best=null;
+  for(const[vx,vy]of[[ux,uy],[1,0],[-1,0],[0,-1],[0,1]]){
+    const cx=clamp(x+vx*(w/2+14),w/2+4,1000-w/2-4),cy=clamp(y+vy*24,14,606),x0=cx-w/2,x1=cx+w/2,y0=cy-10,y1=cy+9;
+    const inR=(px,py,m)=>px>x0-m&&px<x1+m&&py>y0-m&&py<y1+m;let s=inR(x,y,4)?200:0;
+    for(let i=0;i<T.length;i+=2)if(inR(T[i],T[i+1],10))s++;
+    for(const p of L.pts)if(inR(p.x,p.y,11))s+=60;
+    for(const[a,b]of lblLines)for(let k=0;k<=8;k++)if(inR(a.x+(b.x-a.x)*k/8,a.y+(b.y-a.y)*k/8,3))s+=25;
+    for(const q of lblBoxes)if(x0<q.x1+4&&x1>q.x0-4&&y0<q.y1+4&&y1>q.y0-4)s+=400;
+    if(!best||s<best.s)best={s,cx,cy,x0,x1,y0,y1};}
+  lblBoxes.push(best);r.setAttribute('x',best.x0);r.setAttribute('y',best.y0);r.setAttribute('width',w);t.setAttribute('x',best.cx);t.setAttribute('y',best.cy+4.5);}
 function arrow(from,to,alt,txt){mk('line',{x1:from.x,y1:from.y,x2:to.x,y2:to.y,class:'arrow'+(alt?' alt':'')},el.guide);mk('circle',{cx:to.x,cy:to.y,r:7,class:'arrowTip'+(alt?' alt':'')},el.guide);const l=dist(from,to)||1;label(to.x,to.y,txt,alt,(to.x-from.x)/l,(to.y-from.y)/l);}
 function renderGuide(){
   el.guide.textContent='';const L=cur();
@@ -758,6 +813,7 @@ function renderGuide(){
   mk('circle',{cx:a.at.x,cy:a.at.y,r:10,class:'pulse'},el.guide);
   mk('circle',{cx:a.at.x,cy:a.at.y,r:10,class:'target'},el.guide);
   const t=mk('text',{x:a.at.x,y:a.at.y+4.5,class:'ghostN',style:'fill:#fff'},el.guide);t.textContent=a.i+1;
+  lblBoxes=[];lblLines=[];if(a.to)lblLines.push([a.at,a.to]);if(a.to2)lblLines.push([a.at,a.to2]);
   if(a.to)arrow(a.at,a.to,false,a.type==='dragAlt'?'1 drag':'drag here');
   if(a.to2)arrow(a.at,a.to2,true,'2 hold alt');
 }
@@ -812,7 +868,7 @@ function win(){
   st.result.card=cardData().all&&(!wasAll||st.li===LEVELS.length-1);
   const token=++fxToken;
   /* class board: sent in the background. It never waits and never stops the win */
-  if(timed)try{lbPost({level:L.id,ms:Math.floor(st.elapsed/100)*100,pts:JSON.parse(JSON.stringify(st.pts)),closed:st.closed,token},3);}catch(e){}
+  if(timed)try{lbQueue({level:L.id,ms:Math.floor(st.elapsed/100)*100,pts:JSON.parse(JSON.stringify(st.pts)),closed:st.closed},token);}catch(e){}
   el.cut.setAttribute('d',L.d);const len=el.cut.getTotalLength();
   el.cut.style.strokeDasharray=len;el.cut.style.strokeDashoffset=len;
   if(L.closed)el.fill.setAttribute('d',L.d);
@@ -848,17 +904,22 @@ function showWin(L,used,s){
   $('btnNext').innerHTML=(last?'All levels':'Next')+' <kbd>Enter</kbd>';
   $('btnRetry').style.display=s===3?'none':'';$('btnRetry').textContent=used<=L.par?'Try again':'Try again with fewer points';
   $('btnWinCard').style.display=R.card?'':'none';$('winRank').textContent=R.rank||'';
+  /* class board on, timed win, no call sign yet: offer to join right here */
+  $('btnWinJoin').style.display=LB_ON&&R.timed&&!lbJoined()?'':'none';
   $('win').classList.add('on');$('coach').classList.add('won');if(innerWidth<=980)try{$('win').scrollIntoView({block:'nearest'});}catch(e){}render();renderClock();
 }
 function renderTotals(){let t=0,b=0;LEVELS.forEach(L=>{t+=save.stars[L.id]||0;if(save.bolt[L.id])b++;});$('totalStars').textContent=t;$('totalOf').textContent='/ '+LEVELS.length*3;$('totalBolts').textContent=b;$('boltOf').textContent='/ '+LEVELS.length;}
 
 /* ---------- level flow ---------- */
 const hinted={};
+/* a free drawing left behind is kept (this visit only) until Free draw is opened again */
+let freeKeep=null;
 function load(i){
+  if(st.li===FREE_I&&i!==FREE_I&&st.pts.length)freeKeep={pts:st.pts,closed:st.closed,hist:st.hist,redo:st.redo};
   fxToken++;st.li=i;st.pts=[];st.closed=false;st.won=false;st.drag=null;st.hist=[];st.redo=[];st.hint=false;st.cursor=null;st.segOK=[];st.coverage=0;st.allOK=false;st.t0=null;st.elapsed=0;st.result=null;st.pausedAt=null;st.hint=!!hinted[cur().id];
   const L=cur();
   clearTimeout(toastT);$('toast').classList.remove('on');
-  svg.classList.remove('won','filled');$('win').classList.remove('on');$('coach').classList.remove('won');$('winRank').textContent='';
+  svg.classList.remove('won','filled');$('win').classList.remove('on');$('coach').classList.remove('won');$('winRank').textContent='';$('btnWinJoin').style.display='none';
   el.fx.textContent='';el.spark.style.display='none';el.fill.setAttribute('d','');el.cut.setAttribute('d','');
   el.band.setAttribute('d',L.d);el.bandEdge.setAttribute('d',L.d);el.bandCore.setAttribute('d',L.d);
   $('tKind').textContent=L.label;$('tName').textContent=L.name;
@@ -887,16 +948,20 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock(
 function setInert(v){['.top','main','.hud'].forEach(q=>{document.querySelector(q).inert=v;});}
 let levelsFromHome=false;
 function refreshLevels(){buildGrid();sheetStats();$('btnCard').style.display=cardData().all?'':'none';lbBar();}
-function openLevels(){levelsFromHome=$('home').classList.contains('on');setInert(true);pauseClock();refreshLevels();$('home').classList.remove('on');$('levels').classList.add('on');}
+const onlyOver=id=>OVER.every(o=>isOn(o)===(o===id));
+function openLevels(){levelsFromHome=$('home').classList.contains('on');setInert(true);pauseClock();refreshLevels();$('home').classList.remove('on');$('levels').classList.add('on');lbFlush();}
 function closeOverlays(){levelsFromHome=false;overFrom={};setInert(false);resumeClock();OVER.forEach(id=>$(id).classList.remove('on'));document.documentElement.classList.remove('cardOpen');}
 /* card, call sign picker and board sit on top of the start screen, the level list or the game, and go back to it */
 let overFrom={};
-function openOver(id){overFrom[id]=isOn('levels')?'levels':isOn('home')?'home':null;setInert(true);pauseClock();$('home').classList.remove('on');$('levels').classList.remove('on');$(id).classList.add('on');}
+/* only one of the three opens at a time. The game wakes up again only when no overlay is left */
+function openOver(id){if(['card','signup','board'].some(isOn))return false;overFrom[id]=isOn('levels')?'levels':isOn('home')?'home':null;setInert(true);pauseClock();$('home').classList.remove('on');$('levels').classList.remove('on');$(id).classList.add('on');return true;}
 function closeOver(id){if(!isOn(id))return;$(id).classList.remove('on');const f=overFrom[id];overFrom[id]=null;
-  if(f==='levels'){refreshLevels();$('levels').classList.add('on');}else if(f==='home')$('home').classList.add('on');else{setInert(false);resumeClock();}}
+  if(f==='levels'){refreshLevels();$('levels').classList.add('on');}else if(f==='home')$('home').classList.add('on');
+  if(!anyOver()){setInert(false);resumeClock();}}
 
 /* ---------- free draw ---------- */
-function openFree(){closeOverlays();if(st.li!==FREE_I)load(FREE_I);}
+function openFree(){closeOverlays();if(st.li===FREE_I)return;load(FREE_I);
+  if(freeKeep){st.pts=freeKeep.pts;st.closed=freeKeep.closed;st.hist=freeKeep.hist;st.redo=freeKeep.redo;freeKeep=null;evaluate();render();}}
 /* one path, stage units, black 1px line, no fill. Opens in Illustrator and Inkscape */
 function freeSvg(){return'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">\n<path d="'+pathD(st.pts,st.closed)+'" fill="none" stroke="#000000" stroke-width="1"/>\n</svg>\n';}
 function saveSvg(){
@@ -937,25 +1002,38 @@ function cardSvg(d){
     s+='<text x="'+r1(x+cw/2)+'" y="'+r1(y+rh-16)+'" text-anchor="middle" '+HF+' font-size="13" font-weight="600" letter-spacing="1" fill="#333">'+L.name+'</text>';});
   return s;
 }
-function openCard(){if(!cardData().all)return;$('certSvg').innerHTML=cardSvg(cardData());openOver('card');document.documentElement.classList.add('cardOpen');try{$('btnPrint').focus();}catch(e){}}
+function openCard(){if(!cardData().all||!openOver('card'))return;$('certSvg').innerHTML=cardSvg(cardData());document.documentElement.classList.add('cardOpen');try{$('btnPrint').focus();}catch(e){}}
 function closeCard(){document.documentElement.classList.remove('cardOpen');closeOver('card');}
 
 /* ---------- class board client. Dead code while API_BASE is ''. Stores a call sign, a period and a random device id. Never a name ---------- */
-const LB_ON=API_BASE!==''&&!SELFTEST,LBKEY='cv-anchor-point-board-v1';
-let lb={device:null,period:null,sign:null},lbWords=null,lbDownUntil=0,lbQuietUntil=0,lbAsked=false;
-if(LB_ON)try{const o=JSON.parse(localStorage.getItem(LBKEY)||'null');if(o&&/^[0-9a-f]{16,64}$/.test(o.device||'')&&Array.isArray(o.sign)&&o.period)lb={device:o.device,period:o.period,sign:[o.sign[0],o.sign[1]]};}catch(e){}
+const LB_ON=API_URL!==''&&!SELFTEST,LBKEY='cv-anchor-point-board-v1';
+/* lbPending holds one timed run per level that the board has not taken yet (the fastest). It is saved with the call sign and sent again later */
+let lb={device:null,period:null,sign:null},lbWords=null,lbDownUntil=0,lbQuietUntil=0,lbAsked=false,lbPending={},lbBusy={},lbFlushing=false;
+const isIdx=(v,n)=>Number.isInteger(v)&&v>=0&&(n==null||v<n);
+/* a call sign is two whole numbers, and inside the word lists once those are loaded */
+const goodSign=s=>Array.isArray(s)&&isIdx(s[0],lbWords?lbWords.adjectives.length:null)&&isIdx(s[1],lbWords?lbWords.nouns.length:null);
+function lbRead(){
+  lb={device:null,period:null,sign:null};lbPending={};
+  try{const o=JSON.parse(localStorage.getItem(LBKEY)||'null');if(!o||typeof o!=='object')return;
+    if(/^[0-9a-f]{16,64}$/.test(o.device||'')&&goodSign(o.sign)&&Number.isFinite(o.period))lb={device:o.device,period:o.period,sign:[o.sign[0],o.sign[1]]};
+    if(o.asked===true)lbAsked=true;
+    if(o.pending&&typeof o.pending==='object')LEVELS.forEach(L=>{const r=o.pending[L.id];if(r&&Number.isFinite(r.ms)&&r.ms>=0&&Array.isArray(r.pts)&&typeof r.closed==='boolean')lbPending[L.id]={level:L.id,ms:r.ms,pts:r.pts,closed:r.closed};});
+  }catch(e){}
+}
+if(LB_ON)lbRead();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function lbStore(){try{localStorage.setItem(LBKEY,JSON.stringify(lb));}catch(e){}}
+function lbStore(){try{localStorage.setItem(LBKEY,JSON.stringify({device:lb.device,period:lb.period,sign:lb.sign,asked:lbAsked,pending:lbPending}));}catch(e){}}
 function lbDevice(){const a=new Uint8Array(16);try{crypto.getRandomValues(a);}catch(e){for(let i=0;i<16;i++)a[i]=Math.floor(Math.random()*256);}return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');}
 /* every call gives up after 4 seconds and answers null on any failure. Nothing here can throw into the game */
 async function api(path,body){
   if(!LB_ON||typeof fetch!=='function'||Date.now()<lbDownUntil)return null;
   const ctl=typeof AbortController==='function'?new AbortController():null;let timer=0;
   try{
-    const work=(async()=>{const res=await fetch(API_BASE+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,signal:ctl?ctl.signal:undefined});
+    const work=(async()=>{const res=await fetch(API_URL+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,signal:ctl?ctl.signal:undefined});
       return{ok:res.ok,status:res.status,data:await res.json()};})();
     const r=await Promise.race([work,new Promise((yes,no)=>{timer=setTimeout(()=>{try{if(ctl)ctl.abort();}catch(e){}no(new Error('timeout'));},4000);})]);
-    if(r.status===429||r.status>=500)lbDownUntil=Date.now()+5*60*1000;
+    /* a server fault quiets every call for 5 minutes. A 429 only stops posts (see lbPost), the boards still load */
+    if(r.status>=500)lbDownUntil=Date.now()+5*60*1000;
     return r;
   }catch(e){lbDownUntil=Date.now()+60*1000;return null;}
   finally{clearTimeout(timer);}
@@ -969,52 +1047,80 @@ function lbLoadWords(){
 const signText=s=>lbWords&&s?(lbWords.adjectives[s[0]]||'?')+' '+(lbWords.nouns[s[1]]||'?'):'';
 const lbJoined=()=>LB_ON&&!!(lb.device&&lb.sign&&lb.period);
 function lbRoll(){return[Math.floor(Math.random()*lbWords.adjectives.length),Math.floor(Math.random()*lbWords.nouns.length)];}
-/* 409: take the call sign the server names, or roll a new one, then send again */
-function lbFix(r,again,tries){
-  const d=r&&r.status===409&&r.data;if(!d||tries<=0||!lbWords)return false;
-  if(d.error==='device_has_sign'&&Array.isArray(d.sign))lb.sign=[d.sign[0],d.sign[1]];
-  else if(d.error==='sign_taken')lb.sign=lbRoll();
+/* 409: take the call sign the server names, or roll a new one. True means the call sign changed and the caller sends once more (one retry per win).
+   A call sign from the server must be two whole numbers inside the word lists. No change means no message and no retry */
+function lbFix(r,tries){
+  const d=r&&r.status===409&&r.data;if(!d||tries<=0||!lbWords||!lb.sign)return false;
+  let s;
+  if(d.error==='device_has_sign'){if(!goodSign(d.sign))return false;s=[d.sign[0],d.sign[1]];}
+  else if(d.error==='sign_taken'){s=lbRoll();if(s[0]===lb.sign[0]&&s[1]===lb.sign[1])s=[(s[0]+1)%lbWords.adjectives.length,s[1]];}
   else return false;
-  lbStore();lbBar();toast('Your call sign is now '+signText(lb.sign)+'.');again(tries-1);return true;
+  if(s[0]===lb.sign[0]&&s[1]===lb.sign[1])return false;
+  lb.sign=s;lbStore();lbBar();toast('Your call sign is now '+signText(lb.sign)+'.');return true;
 }
-function lbClaim(tries){if(!lbJoined())return;api('/claim',{device:lb.device,sign:lb.sign,period:lb.period}).then(r=>{lbFix(r,lbClaim,tries);}).catch(()=>{});}
+function lbClaim(tries){
+  if(!lbJoined()||Date.now()<lbQuietUntil)return Promise.resolve();
+  return api('/claim',{device:lb.device,sign:lb.sign,period:lb.period}).then(r=>{if(r&&r.status===429)lbQuietUntil=Date.now()+5*60*1000;if(lbFix(r,tries))return lbClaim(tries-1);}).catch(()=>{});
+}
+function lbDone(run){const p=lbPending[run.level];if(p&&p.ms===run.ms){delete lbPending[run.level];lbStore();}}
+/* answers true when the server dealt with the run (taken, or refused for good). False means it is still waiting: no answer, board locked, too many posts */
 function lbPost(run,tries){
-  if(!lbJoined()||Date.now()<lbQuietUntil)return;
-  api('/run',{device:lb.device,sign:lb.sign,period:lb.period,level:run.level,ms:run.ms,pts:run.pts,closed:run.closed}).then(r=>{
-    if(!r)return;
-    if(r.ok&&r.data&&r.data.rank){const d=r.data,of=d.of||{};
-      lbRankText(run,(d.improved===false&&d.best!=null?'Your best on the board is '+fmt(d.best)+'. ':'')+'Rank '+d.rank.period+(of.period?' of '+of.period:'')+' in Period '+lb.period+'. Rank '+d.rank.all+(of.all?' of '+of.all:'')+' in all classes.');return;}
-    if(lbFix(r,t=>lbPost(run,t),tries))return;
-    if(r.status===423)lbRankText(run,'Board is locked.');
-    if(r.status===429)lbQuietUntil=Date.now()+5*60*1000;
-  }).catch(()=>{});
+  if(!lbJoined()||Date.now()<lbQuietUntil)return Promise.resolve(false);
+  return api('/run',{device:lb.device,sign:lb.sign,period:lb.period,level:run.level,ms:run.ms,pts:run.pts,closed:run.closed}).then(r=>{
+    if(!r)return false;
+    if(r.ok){lbDone(run);const d=r.data||{},k=d.rank,of=d.of||{},n=Number.isFinite;
+      /* the rank line shows only when both ranks are real numbers */
+      if(k&&n(k.period)&&n(k.all))lbRankText(run,(d.improved===false&&n(d.best)?'Your best on the board is '+fmt(d.best)+'. ':'')+'Rank '+k.period+(n(of.period)?' of '+of.period:'')+' in Period '+lb.period+'. Rank '+k.all+(n(of.all)?' of '+of.all:'')+' in all classes.');
+      return true;}
+    if(r.status===409)return lbFix(r,tries)?lbPost(run,tries-1):false;
+    if(r.status===423){lbRankText(run,'The board is locked. Keep playing.');return false;}
+    if(r.status===429){lbQuietUntil=Date.now()+5*60*1000;return false;}
+    if(r.status>=500)return false;
+    lbDone(run);return true;
+  }).catch(()=>false);
 }
 function lbRankText(run,t){if(run.token!==fxToken||!st.won||!st.result)return;st.result.rank=t;$('winRank').textContent=t;}
+/* every timed win is kept until the board takes it. A run made before joining waits here too */
+function lbQueue(run,token){if(!LB_ON)return;const p=lbPending[run.level];if(!p||run.ms<p.ms){lbPending[run.level]=run;lbStore();}lbSend(run.level,token);}
+function lbSend(id,token){
+  const p=lbPending[id];if(!p||lbBusy[id])return Promise.resolve(true);
+  lbBusy[id]=true;return lbPost({level:p.level,ms:p.ms,pts:p.pts,closed:p.closed,token},1).then(v=>{lbBusy[id]=false;return v;});
+}
+/* send the waiting runs one at a time. Runs when the level list opens and after joining. Stops at the first one the server does not answer */
+function lbFlush(){
+  if(!lbJoined()||lbFlushing||!Object.keys(lbPending).length)return;lbFlushing=true;
+  (async()=>{for(const id of Object.keys(lbPending)){const live=st.won&&st.result&&st.result.timed&&st.li!==FREE_I&&cur().id===id;if(!await lbSend(id,live?fxToken:undefined))break;}})().catch(()=>{}).then(()=>{lbFlushing=false;});
+}
 /* the line under the level list stats: your call sign, or a way to join */
 function lbBar(){
   if(!LB_ON)return;
   const b=$('lbBar');b.style.display='';b.textContent='';$('btnBoard').style.display='';
   const link=(txt,fn)=>{const k=document.createElement('button');k.className='linkBtn';k.textContent=txt;k.onclick=fn;b.appendChild(k);};
-  const pick=()=>{lbLoadWords().then(w=>{if(w)openSignup(null);else{b.textContent='No board today. Keep playing.';}});};
+  /* the word lists can arrive late: open the picker only if the level list is still the one screen on top */
+  const pick=()=>{lbLoadWords().then(w=>{if(!onlyOver('levels'))return;if(w)openSignup(null);else{b.textContent='No board today. Keep playing.';}});};
   if(lbJoined()){const t=document.createElement('span');t.innerHTML='Call sign <b>'+esc(signText(lb.sign)||'saved')+'</b> &nbsp; Period <b>'+esc(lb.period)+'</b> &nbsp; ';b.appendChild(t);link('Change',pick);}
   else link('Join the class board',pick);
 }
 /* first time: pick a period, roll a call sign. Buttons only, no typing */
 let suPeriod=null,suSign=null,suAfter=null;
-function openSignup(after){suAfter=after;suPeriod=lb.period;suSign=lb.sign?[lb.sign[0],lb.sign[1]]:lbRoll();renderSignup();openOver('signup');}
+function openSignup(after){if(!lbWords||!openOver('signup'))return;suAfter=after;suPeriod=lb.period;suSign=lb.sign?[lb.sign[0],lb.sign[1]]:lbRoll();renderSignup();try{(suPeriod==null?$('suPeriods').firstChild:$('btnJoin')).focus();}catch(e){}}
 function renderSignup(){
   const box=$('suPeriods');box.textContent='';
+  /* one call sign per Chromebook per period: the server keeps the first one, so do not offer a roll it would undo */
+  const kept=lbJoined()&&suPeriod===lb.period;if(kept)suSign=[lb.sign[0],lb.sign[1]];
+  $('btnRoll').disabled=kept;$('btnJoin').textContent=kept?'Keep this call sign':'Use this call sign';
+  $('suNote').textContent=kept?'This is your call sign in Period '+suPeriod+'. Only your teacher can clear it.':'';
   lbWords.periods.forEach(p=>{const k=document.createElement('button');k.className='btn'+(p===suPeriod?' gold':'');k.textContent='Period '+p;k.onclick=()=>{suPeriod=p;renderSignup();};box.appendChild(k);});
   $('suSign').textContent=signText(suSign);$('btnJoin').disabled=suPeriod==null;
 }
 function endSignup(){const f=suAfter;suAfter=null;closeOver('signup');if(f)f();}
-function joinBoard(){if(suPeriod==null)return;if(!lb.device)lb.device=lbDevice();lb.period=suPeriod;lb.sign=suSign;lbStore();lbClaim(3);endSignup();}
+function joinBoard(){if(suPeriod==null)return;if(!lb.device)lb.device=lbDevice();lb.period=suPeriod;lb.sign=suSign;lbStore();lbClaim(1).then(lbFlush);endSignup();}
 /* Top 10: one level or overall, this period or all classes */
 let boardMine=false,boardSeq=0;
 function openBoard(){
   if(!LB_ON)return;
   const sel=$('boardLevel');sel.innerHTML='<option value="">Overall</option>'+LEVELS.map(L=>'<option value="'+L.id+'">'+L.label+': '+L.name+'</option>').join('');
-  sel.value=st.li>=0?cur().id:'';boardMine=lbJoined();openOver('board');loadBoard();
+  sel.value=st.li>=0?cur().id:'';boardMine=lbJoined();if(openOver('board'))loadBoard();
 }
 function loadBoard(){
   const id=$('boardLevel').value,mine=boardMine&&lbJoined(),seq=++boardSeq,note=$('boardNote'),rows=$('boardRows');
@@ -1023,13 +1129,14 @@ function loadBoard(){
   const q=[];if(id)q.push('level='+encodeURIComponent(id));if(mine)q.push('period='+encodeURIComponent(lb.period));
   lbLoadWords().then(w=>w?api((id?'/board':'/overall')+(q.length?'?'+q.join('&'):'')):null).then(r=>{
     if(seq!==boardSeq)return;
-    if(!r||!r.ok||!r.data||!Array.isArray(r.data.rows)){note.textContent=r&&r.status===423?'Board is locked.':'No board today. Keep playing.';return;}
-    const R=r.data.rows,of=r.data.of;
-    note.textContent=!R.length?'No times yet. Get 3 stars with no hint to post one.':(mine?'Period '+lb.period:'All classes')+(id?'':'. Most levels timed first, then lowest total time.');
+    if(!r||!r.ok||!r.data||!Array.isArray(r.data.rows)){note.textContent='No board today. Keep playing.';return;}
+    /* only rows with a real call sign and real numbers are shown */
+    const n=Number.isFinite,of=n(r.data.of)?r.data.of:null,R=r.data.rows.filter(x=>x&&typeof x==='object'&&goodSign(x.sign)&&n(x.period)&&(x.rank==null||n(x.rank))&&(id?n(x.ms)&&n(x.pts):n(x.levels)&&n(x.total)));
+    note.textContent=!R.length?'No times yet. Get 3 stars with no hint to post one.':(mine?'Period '+lb.period:'All classes')+(id?'. Fastest time first.':'. Most levels timed first. Time all '+(of||LEVELS.length)+' to get a rank.');
     if(!R.length)return;
     rows.innerHTML='<tr><th>Rank</th><th>Call sign</th><th>Period</th>'+(id?'<th>Time</th><th>Points</th>':'<th>Levels timed</th><th>Total time</th>')+'</tr>'+R.map(x=>{
-      const me=lbJoined()&&x.period===lb.period&&Array.isArray(x.sign)&&x.sign[0]===lb.sign[0]&&x.sign[1]===lb.sign[1];
-      return'<tr'+(me?' class="me"':'')+'><td>'+(x.rank==null?'':esc(x.rank))+'</td><td>'+esc(signText(x.sign))+'</td><td>'+esc(x.period)+'</td>'+(id?'<td>'+fmt(+x.ms||0)+'</td><td>'+esc(x.pts)+'</td>':'<td>'+esc(x.levels)+(of?' of '+esc(of):'')+'</td><td>'+fmt(+x.total||0)+'</td>')+'</tr>';}).join('');
+      const me=lbJoined()&&x.period===lb.period&&x.sign[0]===lb.sign[0]&&x.sign[1]===lb.sign[1];
+      return'<tr'+(me?' class="me"':'')+'><td>'+(x.rank==null?'':esc(x.rank))+'</td><td>'+esc(signText(x.sign))+'</td><td>'+esc(x.period)+'</td>'+(id?'<td>'+fmt(x.ms)+'</td><td>'+esc(x.pts)+'</td>':'<td>'+esc(x.levels)+(of?' of '+esc(of):'')+'</td><td>'+fmt(x.total)+'</td>')+'</tr>';}).join('');
   }).catch(()=>{});
 }
 /* Back or Esc on the level list: return to the start screen if that is where it was opened */
@@ -1060,16 +1167,33 @@ addEventListener('keydown',e=>{
   if(overlay)return;
   if(cm&&k==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}
   if(cm&&k==='y'){e.preventDefault();redo();return;}
-  if(e.key==='Enter'&&st.won&&e.target.id!=='btnRetry'){e.preventDefault();if($('win').classList.contains('on'))next();return;}
+  /* Enter on a focused win card button presses that button. Anywhere else it goes to the next level */
+  if(e.key==='Enter'&&st.won&&!/^btn(Retry|WinCard|WinJoin)$/.test((e.target&&e.target.id)||'')){e.preventDefault();if($('win').classList.contains('on'))next();return;}
   keyMods(e);
 });
 addEventListener('keyup',e=>{if(e.key==='Alt')e.preventDefault();keyMods(e);});
 addEventListener('blur',()=>{st.mods={shift:false,alt:false,ctrl:false};if(st.drag)penUp();else render();});
 
-function play(){const busy=st.pts.length>0&&!st.won;closeOverlays();if(!busy)load(firstOpen());}
-/* with the class board on, the first Start asks for a call sign once. Not now skips it */
-function start(){if(LB_ON&&lbWords&&!lbJoined()&&!lbAsked){lbAsked=true;openSignup(play);return;}play();}
+/* Start goes back to a real level that is in progress, or else to the first level with no stars. A free drawing is never where Start lands */
+function play(){const busy=st.li!==FREE_I&&st.pts.length>0&&!st.won;closeOverlays();if(!busy)load(firstOpen());}
+/* with the class board on, Start asks for a call sign one time. It waits up to 1.5 seconds for the word lists, then plays anyway. Not now is remembered */
+let startWait=false;
+function start(){
+  if(startWait)return;
+  if(!LB_ON||lbJoined()||lbAsked){play();return;}
+  startWait=true;let done=false;
+  const go=w=>{if(done)return;done=true;startWait=false;if(!onlyOver('home'))return;if(w&&!lbJoined()&&!lbAsked){lbAsked=true;lbStore();openSignup(play);}else play();};
+  lbLoadWords().then(go,()=>go(null));setTimeout(()=>go(null),1500);
+}
 $('btnStart').onclick=start;
+$('btnWinJoin').onclick=()=>{if(!LB_ON||anyOver())return;lbLoadWords().then(w=>{
+  if(anyOver()||lbJoined())return;
+  if(!w){$('winRank').textContent='No board today. Keep playing.';return;}
+  lbAsked=true;lbStore();openSignup(()=>{if(lbJoined())$('btnWinJoin').style.display='none';try{$('btnNext').focus();}catch(e){}});});};
+/* another tab saved: show its stars, times and call sign here too */
+addEventListener('storage',e=>{if(SELFTEST)return;
+  if(e.key===KEY||e.key===null){save=readSave();renderTotals();renderClock();if(isOn('levels'))refreshLevels();}
+  if(LB_ON&&(e.key===LBKEY||e.key===null)){lbRead();if(isOn('levels'))lbBar();}});
 $('btnHomeFree').onclick=openFree;$('btnLevelsFree').onclick=openFree;$('btnSave').onclick=saveSvg;
 $('btnCard').onclick=openCard;$('btnWinCard').onclick=openCard;$('btnCardBack').onclick=closeCard;$('btnPrint').onclick=()=>{try{window.print();}catch(e){}};
 $('btnRoll').onclick=()=>{suSign=lbRoll();renderSignup();};$('btnJoin').onclick=joinBoard;$('btnSkip').onclick=endSignup;
@@ -1081,7 +1205,7 @@ $('btnCloseLevels').onclick=closeLevels;
 $('brandBtn').onclick=()=>{setInert(true);pauseClock();$('levels').classList.remove('on');$('home').classList.add('on');};
 $('btnUndo').onclick=undo;$('btnRedo').onclick=redo;$('btnClear').onclick=clearAll;
 $('btnHint').onclick=()=>{st.hint=true;hinted[cur().id]=true;render();};
-$('btnReset').onclick=()=>{if(confirm('Erase all stars and times saved on this Chromebook?')){save={stars:{},best:{},time:{},bolt:{}};persist();renderTotals();refreshLevels();renderClock();}};
+$('btnReset').onclick=()=>{if(confirm('Erase all stars and times saved on this Chromebook?')){save={stars:{},best:{},time:{},bolt:{}};persist(true);renderTotals();refreshLevels();renderClock();}};
 document.querySelectorAll('.hud .btn,#btnLevels').forEach(b=>b.addEventListener('click',()=>b.blur()));
 $('btnNext').onclick=next;$('btnRetry').onclick=()=>{delete hinted[cur().id];load(st.li);};
 

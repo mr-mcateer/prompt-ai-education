@@ -36,6 +36,7 @@ kbd{font:600 12px/1 var(--body);padding:4px 7px;border-radius:5px;background:#0b
 .topRight{display:flex;align-items:center;gap:12px}
 .total{display:flex;align-items:center;gap:6px;font:700 20px/1 var(--head);letter-spacing:.04em}
 .total svg{width:18px;height:18px;fill:var(--gold)}
+.total svg.b{fill:#7fe3ff;margin-left:10px}
 .total em{font-style:normal;color:var(--mute);font-weight:600}
 .btn{border:1px solid #394150;background:#1c212b;border-radius:8px;padding:8px 14px;font:600 14px/1 var(--body);display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s,transform .05s}
 .btn:hover{background:#252b37;border-color:#4a5364}
@@ -80,8 +81,8 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 #stage.locked{cursor:default}
 
 /* svg parts */
-#band{fill:none;stroke:var(--steel);stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
-#bandEdge{fill:none;stroke:#465066;stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
+#band{fill:none;stroke:var(--steel);stroke-width:19;stroke-linecap:round;stroke-linejoin:round}
+#bandEdge{fill:none;stroke:#465066;stroke-width:21;stroke-linecap:round;stroke-linejoin:round}
 #bandCore{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.2;stroke-dasharray:2 7;stroke-linecap:round}
 .seg{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;filter:url(#glow)}
 .seg.bad{stroke:var(--bad);stroke-dasharray:7 6}
@@ -102,7 +103,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .arrow.alt{stroke:#ff8fa5}
 .arrowTip.alt{fill:#ff8fa5}
 .lbl{font:700 13px var(--head);letter-spacing:.12em;text-transform:uppercase;fill:#0b0d11;text-anchor:middle;pointer-events:none}
-.lblBg{fill:var(--gold);rx:4}
+.lblBg{fill:var(--gold)}
 .lblBg.alt{fill:#ff8fa5}
 #fill{fill:url(#steel);opacity:0;transition:opacity .5s ease}
 #stage.filled #fill{opacity:1}
@@ -124,6 +125,22 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .parTick:after{content:"PAR";position:absolute;top:-11px;left:50%;transform:translateX(-50%);font:700 9px/1 var(--head);letter-spacing:.15em;color:var(--gold)}
 #countTxt{font:700 20px/1 var(--head);letter-spacing:.04em;min-width:120px}
 #countTxt em{font-style:normal;color:var(--mute);font-weight:600}
+.clock{display:flex;align-items:baseline;gap:10px;padding-left:16px;border-left:1px solid var(--line)}
+.clock .lab{font:700 12px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+#clock{font:700 24px/1 var(--head);letter-spacing:.04em;font-variant-numeric:tabular-nums;min-width:74px}
+#clock.run{color:var(--gold2)}
+#clockSub{font:600 13px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.bolt{width:16px;height:16px;fill:#2b3342;flex:none}
+.bolt.lit{fill:#7fe3ff;filter:drop-shadow(0 0 6px rgba(127,227,255,.7))}
+#winTime{margin-top:10px;padding:9px 10px;border-radius:10px;background:#0f1218;border:1px solid var(--line);font:700 19px/1.15 var(--head);letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#winTime small{font:600 12.5px/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--mute);flex-basis:100%}
+#winTime.rec{border-color:#2f6f84;color:#bff1ff}
+.card .tm{display:flex;align-items:center;gap:5px;margin-top:6px;font:600 14px/1 var(--head);letter-spacing:.05em;color:var(--mute);font-variant-numeric:tabular-nums;min-height:16px}
+.card .tm b{color:#bff1ff;font-weight:700}
+.sheetStats{font:600 15px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:2px 0 0}
+.sheetStats b{color:#fff}
+.linkBtn{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;font-size:13px;margin-top:26px}
+.linkBtn:hover{color:#fff}
 .hud .sp{flex:1}
 #toast{position:absolute;left:50%;top:18px;transform:translate(-50%,-20px);opacity:0;background:#1f1015;border:1px solid #6b2434;color:#ffd9e0;padding:10px 16px;border-radius:10px;font-weight:600;pointer-events:none;transition:opacity .2s,transform .2s;z-index:2;max-width:80%;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -132,7 +149,9 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 #win{display:none;background:linear-gradient(180deg,#1b2029,#141820);border:1px solid #3a4352;border-radius:16px;padding:20px 18px 18px;box-shadow:0 20px 50px -20px #000,0 0 0 1px rgba(247,181,29,.12);text-align:center}
 #win.on{display:block;animation:rise .35s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#coach.won .step,#coach.won .keys,#coach.won .keysHead{display:none}
+#coach.won .step,#coach.won .keys,#coach.won .keysHead,#coach.won #skill,#coach.won .same{display:none}
+@media (max-width:1320px){.hud .btn kbd,.count .lab,.clock .lab{display:none}}
+@media (max-height:760px){#win{padding:14px 16px}#win h3{font-size:32px}#winStars{margin:8px 0 6px}#winStars svg{width:42px;height:42px}#win p{margin-top:6px;font-size:14px}.winBtns{margin-top:10px}.winBtns .btn.big{padding:11px 20px;font-size:20px}}
 #win h3{margin:0 0 4px;font:800 40px/1 var(--head);letter-spacing:.05em;text-transform:uppercase}
 #win p{margin:8px 0 0;color:#c9d0db}
 #win p:empty{display:none}
@@ -227,7 +246,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
   </button>
   <div class="stageTitle"><small id="tKind">Lesson 1</small><strong id="tName">Gusset</strong></div>
   <div class="topRight">
-    <div class="total" title="Stars earned"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span id="totalStars">0</span><em id="totalOf">/ 45</em></div>
+    <div class="total" title="Stars earned"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span id="totalStars">0</span><em id="totalOf">/ 45</em><svg class="b" viewBox="0 0 24 24"><title>Bolts: beat the target time on a 3 star run</title><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span id="totalBolts">0</span><em id="boltOf">/ 15</em></div>
     <button class="btn" id="btnLevels">All levels</button>
   </div>
 </header>
@@ -244,6 +263,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
     <h3 id="winHead">Clean cut</h3>
     <div id="winStars"></div>
     <div id="winLine"></div>
+    <div id="winTime"></div>
     <p id="winMsg"></p>
     <div class="winBtns">
       <button class="btn primary big" id="btnNext">Next <kbd>Enter</kbd></button>
@@ -257,7 +277,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
       <li><span><kbd>Shift</kbd></span><span>Lock to 45 degree steps</span></li>
       <li><span><kbd>Alt</kbd> in a drag</span><span>Bend one handle</span></li>
       <li><span><kbd>Click last point</kbd></span><span>Drop its handle</span></li>
-      <li><span><kbd>Ctrl</kbd><kbd>Z</kbd></span><span>Undo. Shift to redo</span></li>
+      <li><span><kbd>Ctrl</kbd><kbd>Z</kbd></span><span>Undo. Add Shift to redo</span></li>
       <li><span><kbd>Hold Ctrl</kbd></span><span>Move a point or handle</span></li>
     </ul>
     <p class="same">Same keys as the pen tool in Adobe Illustrator.</p>
@@ -290,6 +310,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 
 <footer class="hud">
   <div class="count"><span class="lab">Anchors</span><div id="pips"></div><span id="countTxt"></span></div>
+  <div class="clock"><span class="lab">Time</span><span id="clock">0:00.0</span><span id="clockSub"></span></div>
   <span class="sp"></span>
   <button class="btn" id="btnHint">Show hint</button>
   <button class="btn" id="btnUndo">Undo <kbd>Ctrl Z</kbd></button>
@@ -309,7 +330,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
       <ul class="rules">
         <li><b>Click</b><span>makes a corner.</span></li>
         <li><b>Drag</b><span>makes a curve.</span></li>
-        <li><b>Fewer</b><span>points earns more stars.</span></li>
+        <li><b>Fewer</b><span>points earns more stars. Fast earns a bolt.</span></li>
       </ul>
       <div class="heroBtns">
         <button class="btn primary big" id="btnStart">Start</button>
@@ -334,14 +355,17 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 <div class="overlay" id="levels">
   <div class="sheet">
     <header><h2>All levels</h2><span style="flex:1"></span><button class="btn" id="btnCloseLevels">Back <kbd>Esc</kbd></button></header>
+    <p class="sheetStats" id="sheetStats"></p>
     <h4>Lessons: learn each move</h4><div class="grid" id="gridLessons"></div>
     <h4>Challenges: no steps, fewest points wins</h4><div class="grid" id="gridChallenges"></div>
+    <button class="linkBtn" id="btnReset">Erase my stars and times on this Chromebook</button>
   </div>
 </div>
 
 <script>
 (()=>{'use strict';
-const TOL=7, COV=10, SNAP=13, CX=500, CY=305;
+const TOL=9, COV=12, SNAP=13, HMAX=0.62, KEYR=6, CX=500, CY=305;
+const BOLT='M13 2L4 14h6l-1 8 9-12h-6z';
 const STAR='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z';
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
@@ -361,17 +385,17 @@ const LEVELS=[
   pts:[P(0,0),P(110,0),P(110,210),P(340,210),P(340,320),P(0,320)]},
  {id:'arch',kind:'lesson',name:'Arch',closed:false,extra:2,
   skill:'Press and drag to pull handles out of a point. Handles steer the curve. Drag the way the line is heading.',
-  pts:[S(0,220,0,-200),S(320,220,0,200)]},
+  pts:[S(0,220,0,-180),S(320,220,0,180)]},
  {id:'wave',kind:'lesson',name:'Wave',closed:false,extra:2,
   skill:'Each drag makes a smooth point. Put points on the peaks and valleys, not in between.',
   tip:'Hold <b>Shift</b> to keep the handle level.',
   pts:[S(0,200,80,0),S(160,0,80,0),S(320,200,80,0),S(480,0,80,0)]},
  {id:'washer',kind:'lesson',name:'Washer',closed:true,extra:2,
-  skill:'A circle needs only four points: top, right, bottom, left. Drag along the circle at each one.',
+  skill:'A good circle takes four points: top, right, bottom, left. Drag along the circle at each one.',
   tip:'Hold <b>Shift</b> to keep the handle square.',
   pts:[S(150,0,83,0),S(300,150,0,83),S(150,300,-83,0),S(0,150,0,-83)]},
  {id:'archplate',kind:'lesson',name:'Arch Plate',closed:true,extra:2,
-  skill:'Corners and curves can meet. Pull one handle out of a corner to start a curve. Drop a handle to leave straight.',
+  skill:'Corners and curves can meet. Pull one handle out of a corner to start a curve. Click a curve point again to drop its handle, so the next line leaves straight.',
   pts:[P(0,330),C(0,150,null,[0,67]),S(150,0,83,0),C(300,150,[300,67],null),P(300,330)]},
  {id:'leaf',kind:'lesson',name:'Leaf',closed:true,extra:2,
   skill:'Hold Alt in the middle of a drag to bend one handle by itself. That makes a sharp tip between two curves.',
@@ -405,6 +429,7 @@ function segList(pts,closed){const s=[];for(let i=0;i<pts.length-1;i++)s.push([p
 function segD(a,b){const c1=a.hout,c2=b.hin;return(!c1&&!c2)?`L${r1(b.x)} ${r1(b.y)}`:`C${r1((c1||a).x)} ${r1((c1||a).y)} ${r1((c2||b).x)} ${r1((c2||b).y)} ${r1(b.x)} ${r1(b.y)}`;}
 function pathD(pts,closed){if(pts.length<1)return'';let d=`M${r1(pts[0].x)} ${r1(pts[0].y)}`;for(const[a,b]of segList(pts,closed))d+=segD(a,b);if(closed&&pts.length>1)d+='Z';return d;}
 function shift(p,dx,dy){return{x:p.x+dx,y:p.y+dy,hin:p.hin?{x:p.hin.x+dx,y:p.hin.y+dy}:null,hout:p.hout?{x:p.hout.x+dx,y:p.hout.y+dy}:null};}
+function isSmooth(p){if(!p.hin||!p.hout)return false;const ax=p.hin.x-p.x,ay=p.hin.y-p.y,bx=p.hout.x-p.x,by=p.hout.y-p.y;return ax*bx+ay*by<0&&Math.abs(ax*by-ay*bx)<0.09*Math.hypot(ax,ay)*Math.hypot(bx,by);}
 function isMirrored(p){return p.hin&&p.hout&&Math.hypot(p.hin.x+p.hout.x-2*p.x,p.hin.y+p.hout.y-2*p.y)<0.6;}
 function constrain(p,o){const dx=p.x-o.x,dy=p.y-o.y,d=Math.hypot(dx,dy);if(d<1e-6)return{x:p.x,y:p.y};const a=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4);return{x:o.x+Math.cos(a)*d,y:o.y+Math.sin(a)*d};}
 function minDist2(p,arr){let m=Infinity;for(let i=0;i<arr.length;i+=2){const dx=arr[i]-p.x,dy=arr[i+1]-p.y,d=dx*dx+dy*dy;if(d<m)m=d;}return m;}
@@ -418,9 +443,10 @@ LEVELS.forEach(L=>{
   const dx=CX-(minx+maxx)/2,dy=CY-(miny+maxy)/2;
   L.pts=L.pts.map(p=>shift(p,dx,dy));
   L.d=pathD(L.pts,L.closed);
+  L.keys=L.pts.filter((q,i)=>!isSmooth(q)||(!L.closed&&(i===0||i===L.pts.length-1)));
   L.T=new Float32Array(all.length*2);all.forEach((p,i)=>{L.T[i*2]=p.x+dx;L.T[i*2+1]=p.y+dy;});
   L.bbox={x:minx+dx,y:miny+dy,w:maxx-minx,h:maxy-miny};
-  L.par=L.pts.length;L.budget=L.par+L.extra;
+  L.par=L.pts.length;L.budget=L.par+L.extra;L.target=Math.round(3+L.par*2.5)*1000;
   L.num=L.kind==='lesson'?++nLesson:++nChal;
   L.label=(L.kind==='lesson'?'Lesson ':'Challenge ')+L.num;
   if(L.kind==='challenge')L.skill='No steps this time. Trace the shape and stay inside the gray band. Par is '+L.par+' points. Can you match it?';
@@ -428,12 +454,14 @@ LEVELS.forEach(L=>{
 
 /* ---------- save ---------- */
 const KEY='cv-anchor-point-v1';
-let save={stars:{},best:{}};
+let save={stars:{},best:{},time:{},bolt:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.stars)save=s;}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+save.stars=save.stars||{};save.best=save.best||{};save.time=save.time||{};save.bolt=save.bolt||{};
+const SELFTEST=/[?&]selftest=1/.test(location.search);
+function persist(){if(SELFTEST)return;try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
 
 /* ---------- state ---------- */
-const st={li:0,pts:[],closed:false,won:false,drag:null,hist:[],redo:[],hint:false,cursor:null,raw:null,mods:{shift:false,alt:false,ctrl:false},segOK:[],coverage:0};
+const st={li:0,pts:[],closed:false,won:false,drag:null,hist:[],redo:[],hint:false,cursor:null,raw:null,mods:{shift:false,alt:false,ctrl:false},segOK:[],coverage:0,t0:null,elapsed:0};
 const cur=()=>LEVELS[st.li];
 const snap=()=>JSON.stringify({pts:st.pts,closed:st.closed});
 function restore(s){const o=JSON.parse(s);st.pts=o.pts;st.closed=o.closed;}
@@ -444,17 +472,21 @@ function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const
 
 /* ---------- evaluate ---------- */
 function evaluate(){
-  const L=cur(),segs=segList(st.pts,st.closed),t2=TOL*TOL;st.segOK=[];const all=[];
-  for(const[a,b]of segs){const sm=sampleSeg(a,b,3);let ok=true;for(const p of sm){if(minDist2(p,L.T)>t2){ok=false;break;}}st.segOK.push(ok);for(const p of sm)all.push(p.x,p.y);}
+  const L=cur(),segs=segList(st.pts,st.closed),t2=TOL*TOL;st.segOK=[];st.longHandle=false;const all=[];
+  for(const[a,b]of segs){const sm=sampleSeg(a,b,3);let ok=true;for(const p of sm){if(minDist2(p,L.T)>t2){ok=false;break;}}
+    const ch=dist(a,b);if(ok&&ch>1&&Math.max(a.hout?dist(a,a.hout):0,b.hin?dist(b,b.hin):0)>HMAX*ch){ok=false;st.longHandle=true;}
+    st.segOK.push(ok);for(const p of sm)all.push(p.x,p.y);}
   let hit=0;const n=L.T.length/2,c2=COV*COV;
   if(all.length){for(let i=0;i<n;i++){if(minDist2({x:L.T[i*2],y:L.T[i*2+1]},all)<=c2)hit++;}}
   st.coverage=n?hit/n:0;
   st.allOK=st.segOK.length>0&&st.segOK.every(Boolean);
+  st.keysOK=all.length>0&&L.keys.every(k=>minDist2(k,all)<=KEYR*KEYR);
 }
-function solved(){const L=cur();return st.allOK&&st.coverage>=0.985&&(L.closed?st.closed:true)&&st.pts.length>=2;}
+function solved(){const L=cur();return st.allOK&&st.keysOK&&st.coverage>=0.985&&(L.closed?st.closed:true)&&st.pts.length>=2;}
 
 /* ---------- pen actions (pointer handlers call these; so does the self test) ---------- */
 function hitTest(p){
+  for(let i=st.pts.length-1;i>=0;i--){if(dist(p,st.pts[i])<6)return{kind:'anchor',i};}
   for(let i=st.pts.length-1;i>=0;i--){const a=st.pts[i];if(a.hout&&dist(p,a.hout)<11)return{kind:'hout',i};if(a.hin&&dist(p,a.hin)<11)return{kind:'hin',i};}
   for(let i=st.pts.length-1;i>=0;i--){if(dist(p,st.pts[i])<12)return{kind:'anchor',i};}
   return null;
@@ -462,13 +494,14 @@ function hitTest(p){
 function penDown(p,m){
   if(st.won)return;
   const before=snap(),n=st.pts.length,L=cur();
-  if(m.ctrl){const h=hitTest(p);if(h){const a=st.pts[h.i];st.drag={mode:'edit',hit:h,before,origin:h.kind==='anchor'?{x:a.x,y:a.y}:a,last:p,moved:false,smooth:!!(a.hin&&a.hout&&Math.abs((a.hin.x-a.x)*(a.hout.y-a.y)-(a.hin.y-a.y)*(a.hout.x-a.x))<Math.max(40,0.03*dist(a,a.hin)*dist(a,a.hout)))};}return;}
+  if(m.ctrl){const h=hitTest(p);if(h){const a=st.pts[h.i];st.drag={mode:'edit',hit:h,before,origin:h.kind==='anchor'?{x:a.x,y:a.y}:a,last:p,moved:false,smooth:isSmooth(a)};}return;}
   if(st.closed){toast('The shape is closed. Hold Ctrl and drag a point to fix it, or press Ctrl Z.');return;}
-  if(L.closed&&n>=2&&dist(p,st.pts[0])<SNAP){st.closed=true;st.drag={mode:'close',before,origin:st.pts[0],moved:false};evaluate();render();return;}
-  if(n>=1&&dist(p,st.pts[n-1])<SNAP){st.drag={mode:'last',before,origin:st.pts[n-1],moved:false};return;}
+  if(L.closed&&n>=2&&dist(p,st.pts[0])<SNAP){st.closed=true;evaluate();if(st.coverage<0.5){st.closed=false;evaluate();toast('Keep going around the shape before you close it.');render();return;}st.drag={mode:'close',before,origin:st.pts[0],start:p,moved:false};render();return;}
+  if(n>=1&&dist(p,st.pts[n-1])<SNAP){st.drag={mode:'last',before,origin:st.pts[n-1],start:p,moved:false};return;}
   if(n>=L.budget){toast('Out of anchor points. Undo some, or start over and use fewer.');return;}
   let q=p;if(m.shift&&n>=1)q=constrain(p,st.pts[n-1]);
-  const a=P(q.x,q.y);st.pts.push(a);st.drag={mode:'new',before,origin:a,moved:false};
+  if(L.kind==='lesson'&&n<L.pts.length&&dist(q,L.pts[n])<10)q={x:L.pts[n].x,y:L.pts[n].y};
+  const a=P(q.x,q.y);st.pts.push(a);if(st.t0===null)st.t0=performance.now();st.drag={mode:'new',before,origin:a,start:p,moved:false};
   evaluate();render();
 }
 function penMove(p,m){
@@ -482,10 +515,10 @@ function penMove(p,m){
     d.moved=true;evaluate();render();return;
   }
   const o=d.origin;
-  if(!d.moved&&dist(p,o)<4)return;
+  if(!d.moved&&dist(p,d.start)<6)return;
   d.moved=true;
   const q=m.shift?constrain(p,o):p;
-  if(d.mode==='new'){o.hout={x:q.x,y:q.y};if(!m.alt)o.hin=mirror(q,o);}
+  if(d.mode==='new'){o.hout={x:q.x,y:q.y};if(m.alt)d.broke=true;if(!d.broke)o.hin=mirror(q,o);}
   else if(d.mode==='last'){o.hout={x:q.x,y:q.y};}
   else if(d.mode==='close'){o.hin=mirror(q,o);}
   evaluate();render();
@@ -501,15 +534,20 @@ function penUp(){
 }
 function undo(){if(st.won||st.drag||!st.hist.length)return;st.redo.push(snap());restore(st.hist.pop());evaluate();render();}
 function redo(){if(st.won||st.drag||!st.redo.length)return;st.hist.push(snap());restore(st.redo.pop());evaluate();if(solved())win();render();}
-function clearAll(){if(st.drag)return;if(st.won){load(st.li);return;}if(!st.pts.length)return;st.hist.push(snap());st.redo=[];st.pts=[];st.closed=false;evaluate();render();}
+function clearAll(){if(st.drag)return;load(st.li);}
+function fmt(ms){const t=Math.max(0,Math.floor(ms/100)),m=Math.floor(t/600),s=Math.floor(t/10)%60;return m+':'+String(s).padStart(2,'0')+'.'+(t%10);}
+function nowMs(){return st.won?st.elapsed:(st.t0===null?0:(st.pausedAt!=null?st.pausedAt:performance.now())-st.t0);}
+function renderClock(){const L=cur(),c=$('clock');c.textContent=fmt(nowMs());c.classList.toggle('run',st.t0!==null&&!st.won);const b=save.time[L.id];$('clockSub').textContent=(b!=null?'Best '+fmt(b)+'  ':'')+'Target '+fmt(L.target);}
+setInterval(()=>{if(st.t0!==null&&!st.won){const c=$('clock');c.textContent=fmt(nowMs());c.classList.add('run');}},100);
 
 /* ---------- the coach: what is the next correct move ---------- */
 function nextAction(){
   const L=cur(),I=L.pts,n=st.pts.length;
   if(st.won||st.closed)return null;
+  if(L.kind==='lesson')for(let k=0;k<n;k++)if(k>=I.length||dist(st.pts[k],I[k])>12)return{type:'undo',i:Math.min(k,I.length-1),at:I[Math.min(k,I.length-1)]};
   if(n>0&&n<=I.length){const w=I[n-1],c=st.pts[n-1];
     if(!w.hout&&w.hin&&c.hout)return{type:'drop',i:n-1,at:w};
-    if(w.hout&&!w.hin&&!c.hout)return{type:'pull',i:n-1,at:w,to:w.hout};}
+    if(w.hout&&!c.hout&&(!w.hin||c.hin))return{type:'pull',i:n-1,at:w,to:w.hout};}
   if(n<I.length){const w=I[n];
     if(n===0){if(w.hout&&w.hin)return{type:'drag',i:n,at:w,to:w.hout};return{type:'click',i:n,at:w};}
     if(w.hin&&w.hout){if(isMirrored(w))return{type:'drag',i:n,at:w,to:w.hout};return{type:'dragAlt',i:n,at:w,to:mirror(w.hin,w),to2:w.hout};}
@@ -523,13 +561,14 @@ function nextAction(){
 function actionText(a){
   const N='<b>point '+(a.i+1)+'</b>';
   switch(a.type){
+    case'undo':return'A point is not on its numbered circle. Press <b>Ctrl Z</b> and place it again.';
     case'click':return'Click '+N+'.';
-    case'drag':return'Press on '+N+', drag to the gold arrow tip, then let go.';
-    case'dragAlt':return'Press on '+N+' and drag to the <b>gold</b> tip. Keep the mouse down, hold <b>Alt</b>, and move to the <b>pink</b> tip. Then let go.';
+    case'drag':return'Press on '+N+', drag to the gold tip, then let go.';
+    case'dragAlt':return'Press on '+N+' and drag to the <b>gold</b> tip. Keep the mouse down, hold <b>Alt</b>, and move to the <b>pink</b> tip. Then let go of the mouse.';
     case'drop':return'Click '+N+' one more time. That drops the handle so the next line leaves straight.';
     case'pull':return'Press on '+N+' again and drag to the gold tip. That pulls out one handle for the next curve.';
     case'closeClick':return'Click <b>point 1</b> again to close the shape.';
-    case'closeDrag':return'Press on <b>point 1</b> and drag to the gold tip. That closes the shape with a curve.';
+    case'closeDrag':return'Press on <b>point 1</b> and drag to the gold tip. That closes the shape with a curve. In Illustrator, hold <b>Alt</b> on this last drag.';
   }return'';
 }
 
@@ -556,8 +595,9 @@ function render(){
   if(canClose)mk('circle',{cx:st.pts[0].x,cy:st.pts[0].y,r:11,class:'closeRing'},el.anchors);
   renderGuide();renderHud();renderCoach();
 }
-function label(x,y,txt,alt){const w=txt.length*8.2+12;mk('rect',{x:x-w/2,y:y-10,width:w,height:19,class:'lblBg'+(alt?' alt':'')},el.guide);const t=mk('text',{x,y:y+4.5,class:'lbl'},el.guide);t.textContent=txt;}
-function arrow(from,to,alt,txt){mk('line',{x1:from.x,y1:from.y,x2:to.x,y2:to.y,class:'arrow'+(alt?' alt':'')},el.guide);mk('circle',{cx:to.x,cy:to.y,r:7,class:'arrowTip'+(alt?' alt':'')},el.guide);const below=to.y>=from.y;label(to.x,to.y+(below?24:-22),txt,alt);}
+function label(x,y,txt,alt,ux,uy){const g=mk('g',{},el.guide),r=mk('rect',{height:19,rx:4,class:'lblBg'+(alt?' alt':'')},g),t=mk('text',{class:'lbl'},g);t.textContent=txt;let w=txt.length*8.2+12;try{const c=t.getComputedTextLength();if(c>0)w=c+14;}catch(e){}
+  const cx=Math.max(w/2+4,Math.min(1000-w/2-4,x+ux*(w/2+14))),cy=Math.max(14,Math.min(606,y+uy*24));r.setAttribute('x',cx-w/2);r.setAttribute('y',cy-10);r.setAttribute('width',w);t.setAttribute('x',cx);t.setAttribute('y',cy+4.5);}
+function arrow(from,to,alt,txt){mk('line',{x1:from.x,y1:from.y,x2:to.x,y2:to.y,class:'arrow'+(alt?' alt':'')},el.guide);mk('circle',{cx:to.x,cy:to.y,r:7,class:'arrowTip'+(alt?' alt':'')},el.guide);const l=dist(from,to)||1;label(to.x,to.y,txt,alt,(to.x-from.x)/l,(to.y-from.y)/l);}
 function renderGuide(){
   el.guide.textContent='';const L=cur();
   if(st.won)return;
@@ -565,7 +605,7 @@ function renderGuide(){
   if(!lesson&&!st.hint)return;
   L.pts.forEach((p,i)=>{mk('circle',{cx:p.x,cy:p.y,r:10,class:'ghost'},el.guide);const t=mk('text',{x:p.x,y:p.y+4.5,class:'ghostN'},el.guide);t.textContent=i+1;});
   if(!lesson)return;
-  const a=nextAction();if(!a)return;
+  const a=(st.drag&&st.drag.act)||nextAction();if(!a)return;
   mk('circle',{cx:a.at.x,cy:a.at.y,r:10,class:'pulse'},el.guide);
   mk('circle',{cx:a.at.x,cy:a.at.y,r:10,class:'target'},el.guide);
   const t=mk('text',{x:a.at.x,y:a.at.y+4.5,class:'ghostN',style:'fill:#fff'},el.guide);t.textContent=a.i+1;
@@ -579,26 +619,29 @@ function renderHud(){
   $('btnUndo').disabled=!st.hist.length||st.won;$('btnRedo').disabled=!st.redo.length||st.won;
   $('btnHint').style.display=L.kind==='challenge'?'':'none';
   $('btnHint').disabled=st.hint||st.won;
-  $('btnHint').textContent=st.hint?'Hint is on (2 stars max)':'Show hint';
+  $('btnHint').textContent=st.hint?'Hint on':'Show hint';
 }
 function renderCoach(){
   const L=cur(),box=$('stepBox'),head=$('stepHead'),txt=$('stepTxt');
   const bad=st.segOK.some(o=>!o)&&!st.drag;
   box.classList.toggle('warn',bad&&!st.won);
   if(st.won){head.textContent='Done';txt.innerHTML='Shape matched with <b>'+st.pts.length+' points</b>.';return;}
-  if(st.closed){head.textContent='Almost';txt.innerHTML='The shape is closed but it does not match yet. Hold <b>Ctrl</b> and drag a point or a handle until the red parts turn gold. Or press <b>Ctrl Z</b>.';return;}
-  if(bad){head.textContent='Off the line';txt.innerHTML='Red and dashed means that part left the gray band. Press <b>Ctrl Z</b> to back up, or hold <b>Ctrl</b> and drag the handle to fix it.';return;}
-  if(L.kind==='lesson'){const a=nextAction();head.textContent='Next move';
+  if(st.closed&&!st.drag){head.textContent='Almost';txt.innerHTML='The shape is closed but it does not match yet. Hold <b>Ctrl</b> and drag a point or a handle until every part is gold and every corner reaches the end of the band. Add <b>Alt</b> to move one handle alone. Or press <b>Ctrl Z</b>.';return;}
+  if(bad&&st.longHandle){head.textContent='Handle too long';txt.innerHTML='A handle is longer than about half the gap between its two points. Long handles make lumpy curves. Hold <b>Ctrl</b> and drag it shorter, or press <b>Ctrl Z</b> and use one more point.';return;}
+  if(bad){head.textContent='Off the line';txt.innerHTML='Red and dashed means that part left the gray band. Press <b>Ctrl Z</b> to back up, or hold <b>Ctrl</b> and drag a point or handle to fix it.';return;}
+  if(L.kind==='lesson'){const a=(st.drag&&st.drag.act)||nextAction();head.textContent=a&&a.type==='undo'?'Back up':'Next move';
     txt.innerHTML=a?actionText(a)+(L.tip&&(a.type==='click'||a.type==='drag')&&st.pts.length>0?' '+L.tip:''):'Keep the line inside the gray band.';}
   else{head.textContent='Your call';
-    txt.innerHTML=st.pts.length===0?'Click anywhere on the gray band to start. Think first: where are the fewest points that can make this shape?':(L.closed?'Keep going around. Click your first point (gold) to close the shape.':'Keep going to the other end of the line.');}
+    txt.innerHTML=(st.hint?'Hint is on, so this run tops out at 2 stars and no time. ':'')+(st.pts.length===0?'Click anywhere on the gray band to start. Think first: where are the fewest points that can make this shape?':(L.closed?'Keep going around. Click your first point (gold) to close the shape.':'Keep going to the other end of the line.'));}
 }
 
 /* ---------- win ---------- */
 function starsFor(L,used,hint){let s=used<=L.par?3:used<=L.par+Math.ceil(L.extra/2)?2:1;if(hint&&s>2)s=2;return s;}
 let fxToken=0;
 function win(){
-  if(st.won)return;st.won=true;const L=cur(),used=st.pts.length,s=starsFor(L,used,st.hint&&L.kind==='challenge');
+  if(st.won)return;resumeClock();st.elapsed=st.t0===null?0:performance.now()-st.t0;st.won=true;const L=cur(),used=st.pts.length,s=starsFor(L,used,st.hint&&L.kind==='challenge');
+  const timed=s===3&&!st.hint&&st.t0!==null,prev=save.time[L.id];st.result={timed,prev,rec:timed&&!(prev<=Math.floor(st.elapsed/100)*100),bolt:timed&&Math.floor(st.elapsed/100)*100<=L.target,hadBolt:!!save.bolt[L.id]};
+  if(st.result.rec)save.time[L.id]=Math.floor(st.elapsed/100)*100;if(st.result.bolt)save.bolt[L.id]=true;
   if(!(save.stars[L.id]>=s))save.stars[L.id]=s;
   if(!(save.best[L.id]<=used))save.best[L.id]=used;
   persist();renderTotals();
@@ -629,18 +672,21 @@ function showWin(L,used,s){
   const under=used<L.par;
   $('winHead').textContent=under?'Under par':s===3?'Clean cut':s===2?'Good cut':'It cuts';
   $('winLine').textContent=used+' points. Par is '+L.par+'.';
-  $('winMsg').textContent=under?'You found a way with fewer points than the answer key. Show Mr. McAteer.':s===3?(st.hint&&L.kind==='challenge'?'':'That is the fewest points this shape needs. The torch will love it.'):(st.hint&&L.kind==='challenge'&&used<=L.par)?'Right on par. Try it again without the hint for the third star.':'It works. Extra points make extra bumps in the cut. Try again with fewer for 3 stars.';
+  $('winMsg').textContent=under?'You found a way with fewer points than the answer key. Show Mr. McAteer.':s===3?(st.hint&&L.kind==='challenge'?'':'That matches the answer key. The torch gets a smooth path.'):(st.hint&&L.kind==='challenge'&&used<=L.par)?'Right on par. Try it again without the hint for the third star.':'It works. Extra points make extra bumps in the cut. Try again with fewer for 3 stars.';
   if(s===3&&st.hint&&L.kind==='challenge')$('winMsg').textContent='';
+  const R=st.result,wt=$('winTime');wt.classList.toggle('rec',!!(R.rec||R.bolt));
+  wt.innerHTML='<svg class="bolt'+(R.bolt?' lit':'')+'" viewBox="0 0 24 24"><path d="'+BOLT+'"/></svg>Time '+fmt(st.elapsed)+'<small>'+(!R.timed?'Times only count on a 3 star run with no hint.':(R.rec?(R.prev!=null?'New record. Old best was '+fmt(R.prev)+'. ':'First record set. '):'Your best is '+fmt(R.prev)+'. ')+(R.bolt?(R.hadBolt?'Under the target again.':'Bolt earned for beating '+fmt(L.target)+'.'):'Beat '+fmt(L.target)+' to earn the bolt.'))+'</small>';
   const last=st.li===LEVELS.length-1;
   $('btnNext').innerHTML=(last?'All levels':'Next')+' <kbd>Enter</kbd>';
-  $('btnRetry').style.display=s===3?'none':'';
-  $('win').classList.add('on');$('coach').classList.add('won');render();
+  $('btnRetry').style.display=s===3?'none':'';$('btnRetry').textContent=used<=L.par?'Try again':'Try again with fewer points';
+  $('win').classList.add('on');$('coach').classList.add('won');if(innerWidth<=980)try{$('win').scrollIntoView({block:'nearest'});}catch(e){}render();renderClock();
 }
-function renderTotals(){let t=0;LEVELS.forEach(L=>t+=save.stars[L.id]||0);$('totalStars').textContent=t;$('totalOf').textContent='/ '+LEVELS.length*3;}
+function renderTotals(){let t=0,b=0;LEVELS.forEach(L=>{t+=save.stars[L.id]||0;if(save.bolt[L.id])b++;});$('totalStars').textContent=t;$('totalOf').textContent='/ '+LEVELS.length*3;$('totalBolts').textContent=b;$('boltOf').textContent='/ '+LEVELS.length;}
 
 /* ---------- level flow ---------- */
+const hinted={};
 function load(i){
-  fxToken++;st.li=i;st.pts=[];st.closed=false;st.won=false;st.drag=null;st.hist=[];st.redo=[];st.hint=false;st.cursor=null;st.segOK=[];st.coverage=0;st.allOK=false;
+  fxToken++;st.li=i;st.pts=[];st.closed=false;st.won=false;st.drag=null;st.hist=[];st.redo=[];st.hint=false;st.cursor=null;st.segOK=[];st.coverage=0;st.allOK=false;st.t0=null;st.elapsed=0;st.result=null;st.pausedAt=null;st.hint=!!hinted[LEVELS[i].id];
   const L=cur();
   svg.classList.remove('won','filled');$('win').classList.remove('on');$('coach').classList.remove('won');
   el.fx.textContent='';el.spark.style.display='none';el.fill.setAttribute('d','');el.cut.setAttribute('d','');
@@ -649,7 +695,7 @@ function load(i){
   $('cTag').textContent=L.label;$('cTag').className='tag'+(L.kind==='challenge'?' ch':'');
   $('cName').textContent=L.name;$('skill').textContent=L.skill;
   try{history.replaceState(null,'','#'+L.id);}catch(e){}
-  render();
+  render();renderClock();
 }
 function next(){if(st.li>=LEVELS.length-1){openLevels();return;}load(st.li+1);}
 function firstOpen(){const i=LEVELS.findIndex(L=>!save.stars[L.id]);return i<0?0:i;}
@@ -658,21 +704,27 @@ function buildGrid(){
   LEVELS.forEach((L,i)=>{const b=document.createElement('button');const s=save.stars[L.id]||0;
     b.className='card'+(s?' done':'')+(i===nx&&!s?' next':'');
     const pad=18,bb=L.bbox;
-    b.innerHTML='<svg class="th" viewBox="'+(bb.x-pad)+' '+(bb.y-pad)+' '+(bb.w+pad*2)+' '+(bb.h+pad*2)+'"><path'+(L.closed?'':' class="open"')+' d="'+L.d+'"/></svg><span class="nm">'+L.name+'</span><span class="sk">'+L.label+' &middot; par '+L.par+'</span><span class="st">'+[1,2,3].map(k=>starSvg(k<=s)).join('')+'</span>';
+    b.innerHTML='<svg class="th" viewBox="'+(bb.x-pad)+' '+(bb.y-pad)+' '+(bb.w+pad*2)+' '+(bb.h+pad*2)+'"><path'+(L.closed?'':' class="open"')+' d="'+L.d+'"/></svg><span class="nm">'+L.name+'</span><span class="sk">'+L.label+' &middot; par '+L.par+'</span><span class="st">'+[1,2,3].map(k=>starSvg(k<=s)).join('')+'</span><span class="tm"><svg class="bolt'+(save.bolt[L.id]?' lit':'')+'" viewBox="0 0 24 24"><path d="'+BOLT+'"/></svg>'+(save.time[L.id]!=null?'<b>'+fmt(save.time[L.id])+'</b>':'no time yet')+'</span>';
     b.onclick=()=>{closeOverlays();load(i);};(L.kind==='lesson'?gl:gc).appendChild(b);});
 }
-function openLevels(){buildGrid();$('home').classList.remove('on');$('levels').classList.add('on');}
-function closeOverlays(){$('home').classList.remove('on');$('levels').classList.remove('on');}
+function sheetStats(){let n=0,tot=0,st3=0;LEVELS.forEach(L=>{if(save.time[L.id]!=null){n++;tot+=save.time[L.id];}st3+=save.stars[L.id]||0;});$('sheetStats').innerHTML='Stars <b>'+st3+' of '+LEVELS.length*3+'</b> &nbsp; Timed <b>'+n+' of '+LEVELS.length+'</b>'+(n===LEVELS.length?' &nbsp; Total time <b>'+fmt(tot)+'</b>':' &nbsp; Get 3 stars on all '+LEVELS.length+' to see your total time');}
+function pauseClock(){if(st.t0!==null&&!st.won&&st.pausedAt==null)st.pausedAt=performance.now();}
+function resumeClock(){if(st.pausedAt!=null){if(st.t0!==null)st.t0+=performance.now()-st.pausedAt;st.pausedAt=null;}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock();else if(!$('home').classList.contains('on')&&!$('levels').classList.contains('on'))resumeClock();});
+function setInert(v){['.top','main','.hud'].forEach(q=>{document.querySelector(q).inert=v;});}
+function openLevels(){setInert(true);pauseClock();buildGrid();sheetStats();$('home').classList.remove('on');$('levels').classList.add('on');}
+function closeOverlays(){setInert(false);resumeClock();$('home').classList.remove('on');$('levels').classList.remove('on');}
 
 /* ---------- input ---------- */
 let toastT=0;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600);}
 function toWorld(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());return{x:r.x,y:r.y};}
 const modsOf=e=>({shift:e.shiftKey,alt:e.altKey,ctrl:e.ctrlKey||e.metaKey});
-svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();try{svg.setPointerCapture(e.pointerId);}catch(x){}st.mods=modsOf(e);st.raw=toWorld(e);st.cursor=st.raw;penDown(st.raw,st.mods);});
-svg.addEventListener('pointermove',e=>{st.mods=modsOf(e);st.raw=toWorld(e);penMove(st.raw,st.mods);});
-svg.addEventListener('pointerup',e=>{st.mods=modsOf(e);penUp();});
-svg.addEventListener('pointercancel',()=>penUp());
+let activeId=null;
+svg.addEventListener('pointerdown',e=>{if(e.button===2&&e.altKey)toast('Press the mouse first, then hold Alt.');if(e.button!==0||st.drag)return;activeId=e.pointerId;e.preventDefault();try{svg.setPointerCapture(e.pointerId);}catch(x){}st.mods=modsOf(e);st.raw=toWorld(e);st.cursor=st.raw;const act=cur().kind==='lesson'?nextAction():null;penDown(st.raw,st.mods);if(act&&st.drag&&st.drag.mode!=='edit'){st.drag.act=act;render();}});
+svg.addEventListener('pointermove',e=>{if(st.drag&&e.pointerId!==activeId)return;if(st.drag&&e.pointerType==='mouse'&&!(e.buttons&1)){penUp();return;}st.mods=modsOf(e);st.raw=toWorld(e);penMove(st.raw,st.mods);});
+svg.addEventListener('pointerup',e=>{if(st.drag&&e.pointerId!==activeId)return;st.mods=modsOf(e);penUp();});
+svg.addEventListener('pointercancel',e=>{if(st.drag&&e.pointerId!==activeId)return;penUp();});
 svg.addEventListener('pointerleave',()=>{if(!st.drag){st.cursor=null;render();}});
 svg.addEventListener('contextmenu',e=>e.preventDefault());
 function keyMods(e){const m=modsOf(e);if(m.shift!==st.mods.shift||m.alt!==st.mods.alt||m.ctrl!==st.mods.ctrl){st.mods=m;if(st.drag&&st.raw)penMove(st.raw,m);else render();}}
@@ -681,11 +733,11 @@ addEventListener('keydown',e=>{
   const overlay=$('home').classList.contains('on')||$('levels').classList.contains('on');
   const cm=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
   if(e.key==='Escape'&&$('levels').classList.contains('on')){closeOverlays();return;}
-  if(e.key==='Enter'&&$('home').classList.contains('on')){start();return;}
+  if(e.key==='Enter'&&$('home').classList.contains('on')){e.preventDefault();start();return;}
   if(overlay)return;
   if(cm&&k==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}
   if(cm&&k==='y'){e.preventDefault();redo();return;}
-  if(e.key==='Enter'&&st.won&&$('win').classList.contains('on')){e.preventDefault();next();return;}
+  if(e.key==='Enter'&&st.won&&e.target.id!=='btnRetry'){e.preventDefault();if($('win').classList.contains('on'))next();return;}
   keyMods(e);
 });
 addEventListener('keyup',e=>{if(e.key==='Alt')e.preventDefault();keyMods(e);});
@@ -696,15 +748,17 @@ $('btnStart').onclick=start;
 $('btnHomeLevels').onclick=openLevels;
 $('btnLevels').onclick=openLevels;
 $('btnCloseLevels').onclick=closeOverlays;
-$('brandBtn').onclick=()=>{$('levels').classList.remove('on');$('home').classList.add('on');};
+$('brandBtn').onclick=()=>{setInert(true);pauseClock();$('levels').classList.remove('on');$('home').classList.add('on');};
 $('btnUndo').onclick=undo;$('btnRedo').onclick=redo;$('btnClear').onclick=clearAll;
-$('btnHint').onclick=()=>{st.hint=true;render();};
+$('btnHint').onclick=()=>{st.hint=true;hinted[cur().id]=true;render();};
+$('btnReset').onclick=()=>{if(confirm('Erase all stars and times saved on this Chromebook?')){save={stars:{},best:{},time:{},bolt:{}};persist();renderTotals();buildGrid();sheetStats();renderClock();}};
+document.querySelectorAll('.hud .btn,#btnLevels').forEach(b=>b.addEventListener('click',()=>b.blur()));
 $('btnNext').onclick=next;$('btnRetry').onclick=()=>load(st.li);
 
 /* self test: plays the answer key through the same pen actions a student uses */
-window.__anchorPoint={LEVELS,st,load,nextAction,
+if(SELFTEST)window.__anchorPoint={LEVELS,st,load,nextAction,
   solve(i){load(i);const m={shift:false,alt:false,ctrl:false};let g=0;
-    while(g++<80){const a=nextAction();if(!a)break;
+    while(g++<80){const a=nextAction();if(!a||a.type==='undo')break;
       if(a.type==='click'||a.type==='drop'||a.type==='closeClick'){penDown(a.at,m);penUp();}
       else if(a.type==='dragAlt'){penDown(a.at,m);penMove(a.to,m);penMove(a.to2,{shift:false,alt:true,ctrl:false});penUp();}
       else{penDown(a.at,m);penMove({x:(a.at.x+a.to.x)/2,y:(a.at.y+a.to.y)/2},m);penMove(a.to,m);penUp();}
@@ -714,7 +768,7 @@ window.__anchorPoint={LEVELS,st,load,nextAction,
 renderTotals();
 const h=location.hash.replace('#','');const hi=LEVELS.findIndex(L=>L.id===h);
 load(hi>=0?hi:firstOpen());
-if(hi>=0)closeOverlays();
+if(hi>=0)closeOverlays();else{setInert(true);$('btnStart').focus();}
 })();
 </script>
 </body>

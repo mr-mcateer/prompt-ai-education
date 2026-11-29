@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anchor Point | Pen Tool Trainer | CV Engineering</title>
-<meta name="description" content="Practice the Illustrator pen tool. Trace shop shapes with as few anchor points as you can. Built for Crescent Valley Engineering.">
+<meta name="description" content="Practice the Illustrator pen tool. Trace shop shapes with as few points as you can. Built for Crescent Valley Engineering.">
 <meta name="theme-color" content="#0d0f13">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b41f3d'/%3E%3Cpath d='M6 23C8 8 24 24 26 9' fill='none' stroke='%23f7b51d' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='3.5' y='20.5' width='5' height='5' fill='%23fff'/%3E%3Crect x='23.5' y='6.5' width='5' height='5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .step.warn{border-color:#6b2434;background:linear-gradient(180deg,#2a1219,#1f1015)}
 .step.warn h3{color:var(--bad)}
 .keys{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:13px;color:#c3cad6}
-.keys li{display:grid;grid-template-columns:126px 1fr;gap:10px;align-items:center}
+.keys li{display:grid;grid-template-columns:134px 1fr;gap:10px;align-items:center}
 .keys li span:first-child{display:flex;gap:4px;align-items:center;white-space:nowrap;font-size:12px;color:var(--mute)}
 .keysHead{font:700 12px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:0 0 -6px}
 .same{margin:auto 0 0;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
@@ -122,7 +122,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .pip.on{background:var(--gold);border-color:var(--gold2);transform:scale(1.08)}
 .pip.over.on{background:var(--crim2);border-color:#ff8fa5}
 .parTick{width:2px;height:22px;background:var(--gold);margin:0 3px;position:relative}
-.parTick:after{content:"PAR";position:absolute;top:-11px;left:50%;transform:translateX(-50%);font:700 9px/1 var(--head);letter-spacing:.15em;color:var(--gold)}
+.parTick:after{content:"GOAL";position:absolute;top:-11px;left:50%;transform:translateX(-50%);font:700 9px/1 var(--head);letter-spacing:.15em;color:var(--gold)}
 #countTxt{font:700 20px/1 var(--head);letter-spacing:.04em;min-width:120px}
 #countTxt em{font-style:normal;color:var(--mute);font-weight:600}
 .clock{display:flex;align-items:baseline;gap:10px;padding-left:16px;border-left:1px solid var(--line)}
@@ -246,7 +246,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
   </button>
   <div class="stageTitle"><small id="tKind">Lesson 1</small><strong id="tName">Gusset</strong></div>
   <div class="topRight">
-    <div class="total" title="Stars earned"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span id="totalStars">0</span><em id="totalOf">/ 45</em><svg class="b" viewBox="0 0 24 24"><title>Bolts: beat the target time on a 3 star run</title><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span id="totalBolts">0</span><em id="boltOf">/ 15</em></div>
+    <div class="total" title="Stars earned"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span id="totalStars">0</span><em id="totalOf"></em><svg class="b" viewBox="0 0 24 24"><title>Lightning bolts: beat the clock on a 3 star run</title><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span id="totalBolts">0</span><em id="boltOf"></em></div>
     <button class="btn" id="btnLevels">All levels</button>
   </div>
 </header>
@@ -274,9 +274,9 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
     <ul class="keys">
       <li><span><kbd>Click</kbd></span><span>Corner point</span></li>
       <li><span><kbd>Click</kbd><kbd>Drag</kbd></span><span>Curve point</span></li>
-      <li><span><kbd>Shift</kbd></span><span>Lock to 45 degree steps</span></li>
-      <li><span><kbd>Alt</kbd> in a drag</span><span>Bend one handle</span></li>
-      <li><span><kbd>Click last point</kbd></span><span>Drop its handle</span></li>
+      <li><span><kbd>Shift</kbd></span><span>Keep the line straight</span></li>
+      <li><span><kbd>Alt</kbd> while dragging</span><span>Move one handle alone</span></li>
+      <li><span><kbd>Click last point</kbd></span><span>Remove its handle</span></li>
       <li><span><kbd>Ctrl</kbd><kbd>Z</kbd></span><span>Undo. Add Shift to redo</span></li>
       <li><span><kbd>Hold Ctrl</kbd></span><span>Move a point or handle</span></li>
     </ul>
@@ -309,7 +309,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 </main>
 
 <footer class="hud">
-  <div class="count"><span class="lab">Anchors</span><div id="pips"></div><span id="countTxt"></span></div>
+  <div class="count"><span class="lab">Points</span><div id="pips"></div><span id="countTxt"></span></div>
   <div class="clock"><span class="lab">Time</span><span id="clock">0:00.0</span><span id="clockSub"></span></div>
   <span class="sp"></span>
   <button class="btn" id="btnHint">Show hint</button>
@@ -326,11 +326,11 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
         <div><b>CV <i>Engineering</i></b><span>Crescent Valley High School</span></div>
       </div>
       <h1>Anchor <span>Point</span></h1>
-      <p class="lead">Learn the pen tool by tracing shop shapes. Every point you place is a point the plasma torch has to follow, so fewer points means a cleaner cut.</p>
+      <p class="lead">Trace each shape. Use as few points as you can. Fewer points make a smoother cut on the plasma table.</p>
       <ul class="rules">
         <li><b>Click</b><span>makes a corner.</span></li>
         <li><b>Drag</b><span>makes a curve.</span></li>
-        <li><b>Fewer</b><span>points earns more stars. Fast earns a bolt.</span></li>
+        <li><b>Fewer</b><span>points earn more stars. Beat the clock to win a lightning bolt.</span></li>
       </ul>
       <div class="heroBtns">
         <button class="btn primary big" id="btnStart">Start</button>
@@ -364,7 +364,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 
 <script>
 (()=>{'use strict';
-const TOL=9, COV=12, SNAP=13, HMAX=0.62, KEYR=6, CX=500, CY=305;
+const TOL=9, COV=12, SNAP=13, LSNAP=12, HMAX=0.62, KEYR=6, CX=500, CY=305;
 const BOLT='M13 2L4 14h6l-1 8 9-12h-6z';
 const STAR='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z';
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -374,7 +374,7 @@ const P=(x,y)=>({x,y,hin:null,hout:null});
 const S=(x,y,dx,dy)=>({x,y,hin:{x:x-dx,y:y-dy},hout:{x:x+dx,y:y+dy}});
 const C=(x,y,i,o)=>({x,y,hin:i?{x:i[0],y:i[1]}:null,hout:o?{x:o[0],y:o[1]}:null});
 
-/* ---------- levels: every shape is defined by its ideal anchor points ---------- */
+/* ---------- levels: every shape is defined by its ideal points ---------- */
 const LEVELS=[
  {id:'gusset',kind:'lesson',name:'Gusset',closed:true,extra:2,
   skill:'A click makes a corner point. Straight lines connect your clicks.',
@@ -384,8 +384,8 @@ const LEVELS=[
   tip:'Hold <b>Shift</b> for a square corner.',
   pts:[P(0,0),P(110,0),P(110,210),P(340,210),P(340,320),P(0,320)]},
  {id:'arch',kind:'lesson',name:'Arch',closed:false,extra:2,
-  skill:'Press and drag to pull handles out of a point. Handles steer the curve. Drag the way the line is heading.',
-  pts:[S(0,220,0,-180),S(320,220,0,180)]},
+  skill:'Press, hold and drag. Two blue sticks come out. They are handles. They bend the line. Put a point at the top of the curve.',
+  pts:[S(0,220,0,-90),S(160,60,88,0),S(320,220,0,90)]},
  {id:'wave',kind:'lesson',name:'Wave',closed:false,extra:2,
   skill:'Each drag makes a smooth point. Put points on the peaks and valleys, not in between.',
   tip:'Hold <b>Shift</b> to keep the handle level.',
@@ -395,28 +395,37 @@ const LEVELS=[
   tip:'Hold <b>Shift</b> to keep the handle square.',
   pts:[S(150,0,83,0),S(300,150,0,83),S(150,300,-83,0),S(0,150,0,-83)]},
  {id:'archplate',kind:'lesson',name:'Arch Plate',closed:true,extra:2,
-  skill:'Corners and curves can meet. Pull one handle out of a corner to start a curve. Click a curve point again to drop its handle, so the next line leaves straight.',
+  skill:'A curve and a straight line can share a point. Follow the gold steps.',
   pts:[P(0,330),C(0,150,null,[0,67]),S(150,0,83,0),C(300,150,[300,67],null),P(300,330)]},
+ {id:'fillet',kind:'lesson',name:'Fillet Bracket',closed:true,extra:2,
+  skill:'Put a point where a straight edge meets a curve.',
+  pts:[P(0,0),P(100,0),C(100,180,null,[100,213]),C(160,240,[127,240],null),P(360,240),P(360,340),C(60,340,null,[27,340]),C(0,280,[0,313],null)]},
  {id:'leaf',kind:'lesson',name:'Leaf',closed:true,extra:2,
-  skill:'Hold Alt in the middle of a drag to bend one handle by itself. That makes a sharp tip between two curves.',
+  skill:'Hold Alt in the middle of a drag to move one handle alone. That makes a sharp tip between two curves.',
   pts:[C(120,0,[20,90],[220,90]),C(120,300,[220,210],[20,210])]},
 
  {id:'slot',kind:'challenge',name:'Slot',closed:true,extra:3,
   pts:[C(80,0,[36,0],null),C(320,0,null,[364,0]),S(400,80,0,44),C(320,160,[364,160],null),C(80,160,null,[36,160]),S(0,80,0,-44)]},
  {id:'pick',kind:'challenge',name:'Guitar Pick',closed:true,extra:3,
-  pts:[S(150,0,105,0),C(292,105,[292,45],[292,205]),S(150,345,-38,0),C(8,105,[8,205],[8,45])]},
+  pts:[S(150,0,86,0),C(292,105,[292,45],[292,205]),S(150,345,-38,0),C(8,105,[8,205],[8,45])]},
  {id:'flame',kind:'challenge',name:'Torch Flame',closed:true,extra:3,
   pts:[C(195,0,[140,110],[215,95]),S(255,265,0,68),S(150,385,-58,0),C(45,265,[45,333],[45,180])]},
  {id:'shield',kind:'challenge',name:'Raider Shield',closed:true,extra:3,
   pts:[P(0,0),P(300,0),C(300,150,null,[300,270]),C(150,390,[228,348],[72,348]),C(0,150,[0,270],null)]},
+ {id:'crescent',kind:'challenge',name:'Crescent',closed:true,extra:3,
+  pts:[C(180,0,[148,52],[81,0]),S(0,180,0,99),C(180,360,[81,360],[148,308]),S(110,180,0,-85)]},
+ {id:'jhook',kind:'challenge',name:'J Hook',closed:false,extra:2,
+  pts:[P(0,0),C(0,190,null,[0,245]),S(100,290,55,0),C(200,190,[200,245],[200,157]),C(140,130,[173,130],null)]},
  {id:'magnet',kind:'challenge',name:'Horseshoe Magnet',closed:true,extra:4,
   pts:[P(30,0),C(30,120,null,[30,197.3]),S(170,260,77.3,0),C(310,120,[310,197.3],null),P(310,0),P(250,0),C(250,120,null,[250,164.2]),S(170,200,-44.2,0),C(90,120,[90,164.2],null),P(90,0)]},
  {id:'shook',kind:'challenge',name:'S Hook',closed:false,extra:3,
   pts:[C(232,78,null,[232,30]),S(150,0,-46,0),S(68,88,0,48),C(150,180,[98,166],[202,194]),S(232,272,0,48),S(150,360,-46,0),C(68,282,[68,330],null)]},
+ {id:'key',kind:'challenge',name:'Key',closed:true,extra:4,
+  pts:[C(157.5,120,null,[148,155]),S(80,180,-40,0),S(0,100,0,-44),S(80,20,40,0),C(157.5,80,[148,45],null),P(440,80),P(440,160),P(380,160),P(380,120)]},
  {id:'anvil',kind:'challenge',name:'Anvil',closed:true,extra:4,
   pts:[C(0,58,[34,84],[58,46]),C(150,44,[96,44],null),P(150,18),P(430,18),P(430,66),C(300,84,null,[282,140]),C(336,232,[304,204],null),P(336,274),P(92,274),C(92,232,null,[122,202]),C(146,112,[154,152],[96,108])]},
  {id:'owl',kind:'challenge',name:'Owl',closed:true,extra:3,
-  pts:[C(52,0,[14,64],[76,52]),S(150,72,34,0),C(248,0,[224,52],[286,64]),S(292,240,0,72),S(150,404,-82,0),S(8,240,0,-72)]}
+  pts:[C(52,0,[60,68],[82,46]),S(150,66,40,0),C(248,0,[218,46],[240,68]),C(300,225,[300,115],[300,325]),S(150,410,-90,0),C(0,225,[0,325],[0,115])]}
 ];
 
 /* ---------- geometry ---------- */
@@ -449,7 +458,7 @@ LEVELS.forEach(L=>{
   L.par=L.pts.length;L.budget=L.par+L.extra;L.target=Math.round(3+L.par*2.5)*1000;
   L.num=L.kind==='lesson'?++nLesson:++nChal;
   L.label=(L.kind==='lesson'?'Lesson ':'Challenge ')+L.num;
-  if(L.kind==='challenge')L.skill='No steps this time. Trace the shape and stay inside the gray band. Par is '+L.par+' points. Can you match it?';
+  if(L.kind==='challenge')L.skill='No steps. Trace the gray shape. The answer uses '+L.par+' points.';
 });
 
 /* ---------- save ---------- */
@@ -498,9 +507,11 @@ function penDown(p,m){
   if(st.closed){toast('The shape is closed. Hold Ctrl and drag a point to fix it, or press Ctrl Z.');return;}
   if(L.closed&&n>=2&&dist(p,st.pts[0])<SNAP){st.closed=true;evaluate();if(st.coverage<0.5){st.closed=false;evaluate();toast('Keep going around the shape before you close it.');render();return;}st.drag={mode:'close',before,origin:st.pts[0],start:p,moved:false};render();return;}
   if(n>=1&&dist(p,st.pts[n-1])<SNAP){st.drag={mode:'last',before,origin:st.pts[n-1],start:p,moved:false};return;}
-  if(n>=L.budget){toast('Out of anchor points. Undo some, or start over and use fewer.');return;}
-  let q=p;if(m.shift&&n>=1)q=constrain(p,st.pts[n-1]);
-  if(L.kind==='lesson'&&n<L.pts.length&&dist(q,L.pts[n])<10)q={x:L.pts[n].x,y:L.pts[n].y};
+  if(n>=L.budget){toast('No points left. Press Ctrl Z or Start over.');return;}
+  /* lesson snap is tested on the raw press first; Shift only constrains when that misses */
+  let q=p;const tg=L.kind==='lesson'&&n<L.pts.length?L.pts[n]:null;
+  if(tg&&dist(p,tg)<LSNAP)q={x:tg.x,y:tg.y};
+  else{if(m.shift&&n>=1)q=constrain(p,st.pts[n-1]);if(tg&&dist(q,tg)<LSNAP)q={x:tg.x,y:tg.y};}
   const a=P(q.x,q.y);st.pts.push(a);if(st.t0===null)st.t0=performance.now();st.drag={mode:'new',before,origin:a,start:p,moved:false};
   evaluate();render();
 }
@@ -537,14 +548,19 @@ function redo(){if(st.won||st.drag||!st.redo.length)return;st.hist.push(snap());
 function clearAll(){if(st.drag)return;load(st.li);}
 function fmt(ms){const t=Math.max(0,Math.floor(ms/100)),m=Math.floor(t/600),s=Math.floor(t/10)%60;return m+':'+String(s).padStart(2,'0')+'.'+(t%10);}
 function nowMs(){return st.won?st.elapsed:(st.t0===null?0:(st.pausedAt!=null?st.pausedAt:performance.now())-st.t0);}
-function renderClock(){const L=cur(),c=$('clock');c.textContent=fmt(nowMs());c.classList.toggle('run',st.t0!==null&&!st.won);const b=save.time[L.id];$('clockSub').textContent=(b!=null?'Best '+fmt(b)+'  ':'')+'Target '+fmt(L.target);}
+function renderClock(){const L=cur(),c=$('clock');c.textContent=fmt(nowMs());c.classList.toggle('run',st.t0!==null&&!st.won);const b=save.time[L.id];$('clockSub').textContent=(b!=null?'Best '+fmt(b)+'  ':'')+'Beat '+fmt(L.target);}
 setInterval(()=>{if(st.t0!==null&&!st.won){const c=$('clock');c.textContent=fmt(nowMs());c.classList.add('run');}},100);
 
 /* ---------- the coach: what is the next correct move ---------- */
 function nextAction(){
   const L=cur(),I=L.pts,n=st.pts.length;
   if(st.won||st.closed)return null;
-  if(L.kind==='lesson')for(let k=0;k<n;k++)if(k>=I.length||dist(st.pts[k],I[k])>12)return{type:'undo',i:Math.min(k,I.length-1),at:I[Math.min(k,I.length-1)]};
+  if(L.kind==='lesson')for(let k=0;k<n;k++){
+    if(k>=I.length||dist(st.pts[k],I[k])>KEYR)return{type:'undo',i:Math.min(k,I.length-1),at:I[Math.min(k,I.length-1)]};
+    const w=I[k],c=st.pts[k];
+    /* wrong kind of point: a click where the answer drags, or a drag where the answer clicks */
+    if((k===0?(w.hin&&w.hout):w.hin)&&!c.hin)return{type:'undo',why:'drag',i:k,at:w};
+    if((!w.hin&&c.hin)||(!w.hin&&!w.hout&&c.hout))return{type:'undo',why:'click',i:k,at:w};}
   if(n>0&&n<=I.length){const w=I[n-1],c=st.pts[n-1];
     if(!w.hout&&w.hin&&c.hout)return{type:'drop',i:n-1,at:w};
     if(w.hout&&!c.hout&&(!w.hin||c.hin))return{type:'pull',i:n-1,at:w,to:w.hout};}
@@ -561,14 +577,14 @@ function nextAction(){
 function actionText(a){
   const N='<b>point '+(a.i+1)+'</b>';
   switch(a.type){
-    case'undo':return'A point is not on its numbered circle. Press <b>Ctrl Z</b> and place it again.';
+    case'undo':return(a.why==='drag'?'That point needed a drag, not a click.':a.why==='click'?'That point needed a click, not a drag.':'That point missed its circle.')+' Press <b>Ctrl Z</b> and try again.';
     case'click':return'Click '+N+'.';
-    case'drag':return'Press on '+N+', drag to the gold tip, then let go.';
-    case'dragAlt':return'Press on '+N+' and drag to the <b>gold</b> tip. Keep the mouse down, hold <b>Alt</b>, and move to the <b>pink</b> tip. Then let go of the mouse.';
-    case'drop':return'Click '+N+' one more time. That drops the handle so the next line leaves straight.';
-    case'pull':return'Press on '+N+' again and drag to the gold tip. That pulls out one handle for the next curve.';
+    case'drag':return'Press on '+N+', drag to the gold dot, then let go.';
+    case'dragAlt':return'Press '+N+' and drag to the <b>gold</b> dot. Do not let go. Hold <b>Alt</b> and move to the <b>pink</b> dot. Then let go.';
+    case'drop':return'Click '+N+' one more time. That removes the handle. The next line will be straight.';
+    case'pull':return'Press on '+N+' again and drag to the gold dot. That pulls out one handle for the next curve.';
     case'closeClick':return'Click <b>point 1</b> again to close the shape.';
-    case'closeDrag':return'Press on <b>point 1</b> and drag to the gold tip. That closes the shape with a curve. In Illustrator, hold <b>Alt</b> on this last drag.';
+    case'closeDrag':return'Press on <b>point 1</b> and drag to the gold dot. That closes the shape with a curve. In Illustrator, hold <b>Alt</b> on this last drag.';
   }return'';
 }
 
@@ -588,7 +604,7 @@ function render(){
   el.handles.textContent='';
   const showAll=st.mods.ctrl||st.closed;
   st.pts.forEach((a,i)=>{if(!(showAll||i>=n-2))return;['hin','hout'].forEach(k=>{const h=a[k];if(!h)return;mk('line',{x1:a.x,y1:a.y,x2:h.x,y2:h.y,class:'hline'},el.handles);mk('circle',{cx:h.x,cy:h.y,r:4.5,class:'hknob'},el.handles);});});
-  // anchors
+  // points
   el.anchors.textContent='';
   const canClose=L.closed&&!st.closed&&n>=2&&st.cursor&&dist(st.cursor,st.pts[0])<SNAP&&!st.mods.ctrl;
   st.pts.forEach((a,i)=>{mk('rect',{x:a.x-4.5,y:a.y-4.5,width:9,height:9,class:'anchor'+(i===0?' first':'')+(i===n-1&&!st.closed&&i>0?' last':'')},el.anchors);});
@@ -615,7 +631,7 @@ function renderGuide(){
 function renderHud(){
   const L=cur(),n=st.pts.length,pips=$('pips');pips.textContent='';
   for(let i=0;i<L.budget;i++){const s=document.createElement('span');s.className='pip'+(i<n?' on':'')+(i>=L.par?' over':'');pips.appendChild(s);if(i===L.par-1){const t=document.createElement('span');t.className='parTick';pips.appendChild(t);}}
-  $('countTxt').innerHTML=n+' <em>of '+L.budget+' &nbsp;Par '+L.par+'</em>';
+  $('countTxt').innerHTML=n+' <em>of '+L.budget+' &nbsp;Goal '+L.par+'</em>';
   $('btnUndo').disabled=!st.hist.length||st.won;$('btnRedo').disabled=!st.redo.length||st.won;
   $('btnHint').style.display=L.kind==='challenge'?'':'none';
   $('btnHint').disabled=st.hint||st.won;
@@ -626,13 +642,16 @@ function renderCoach(){
   const bad=st.segOK.some(o=>!o)&&!st.drag;
   box.classList.toggle('warn',bad&&!st.won);
   if(st.won){head.textContent='Done';txt.innerHTML='Shape matched with <b>'+st.pts.length+' points</b>.';return;}
-  if(st.closed&&!st.drag){head.textContent='Almost';txt.innerHTML='The shape is closed but it does not match yet. Hold <b>Ctrl</b> and drag a point or a handle until every part is gold and every corner reaches the end of the band. Add <b>Alt</b> to move one handle alone. Or press <b>Ctrl Z</b>.';return;}
-  if(bad&&st.longHandle){head.textContent='Handle too long';txt.innerHTML='A handle is longer than about half the gap between its two points. Long handles make lumpy curves. Hold <b>Ctrl</b> and drag it shorter, or press <b>Ctrl Z</b> and use one more point.';return;}
-  if(bad){head.textContent='Off the line';txt.innerHTML='Red and dashed means that part left the gray band. Press <b>Ctrl Z</b> to back up, or hold <b>Ctrl</b> and drag a point or handle to fix it.';return;}
+  if(!st.drag&&st.allOK&&st.coverage>=0.985&&!st.keysOK){head.textContent='Almost';txt.innerHTML='An end or a corner stops short of the gray shape. Hold <b>Ctrl</b> and drag it out to the end.';return;}
+  if(st.closed&&!st.drag){head.textContent='Almost';txt.innerHTML='Closed, but not matching yet. Hold <b>Ctrl</b> and drag a point or handle until every line is gold and every corner reaches the end of the gray shape. Add <b>Alt</b> to move one handle alone. Or press <b>Ctrl Z</b>.';return;}
+  const wk=L.kind==='lesson'&&!st.drag?nextAction():null;
+  if(wk&&wk.type==='undo'&&wk.why){head.textContent='Back up';txt.innerHTML=actionText(wk);return;}
+  if(bad&&st.longHandle){head.textContent='Handle too long';txt.innerHTML='A blue handle is too long. Keep handles to about a third of the gap. Hold <b>Ctrl</b> and drag its end closer.';return;}
+  if(bad){head.textContent='Off the line';txt.innerHTML='The red part is off the gray shape. Press <b>Ctrl Z</b>, or hold <b>Ctrl</b> and drag it back.';return;}
   if(L.kind==='lesson'){const a=(st.drag&&st.drag.act)||nextAction();head.textContent=a&&a.type==='undo'?'Back up':'Next move';
-    txt.innerHTML=a?actionText(a)+(L.tip&&(a.type==='click'||a.type==='drag')&&st.pts.length>0?' '+L.tip:''):'Keep the line inside the gray band.';}
+    txt.innerHTML=a?actionText(a)+(L.tip&&(a.type==='click'||a.type==='drag')&&a.i>0?' '+L.tip:''):'Keep the line inside the gray shape.';}
   else{head.textContent='Your call';
-    txt.innerHTML=(st.hint?'Hint is on, so this run tops out at 2 stars and no time. ':'')+(st.pts.length===0?'Click anywhere on the gray band to start. Think first: where are the fewest points that can make this shape?':(L.closed?'Keep going around. Click your first point (gold) to close the shape.':'Keep going to the other end of the line.'));}
+    txt.innerHTML=(st.hint?'Hint is on. The most you can get is 2 stars. ':'')+(st.pts.length===0?'Click anywhere on the gray shape to start. Think first. What are the fewest points that can make this shape?':(L.closed?'Keep going around. Click your first point (gold) to close the shape.':'Keep going to the other end of the line.'));}
 }
 
 /* ---------- win ---------- */
@@ -669,13 +688,14 @@ function win(){
 function starSvg(lit){return'<svg viewBox="0 0 24 24"'+(lit?' class="lit"':'')+'><path d="'+STAR+'"/></svg>';}
 function showWin(L,used,s){
   $('winStars').innerHTML=[1,2,3].map(i=>starSvg(i<=s)).join('');
-  const under=used<L.par;
-  $('winHead').textContent=under?'Under par':s===3?'Clean cut':s===2?'Good cut':'It cuts';
-  $('winLine').textContent=used+' points. Par is '+L.par+'.';
-  $('winMsg').textContent=under?'You found a way with fewer points than the answer key. Show Mr. McAteer.':s===3?(st.hint&&L.kind==='challenge'?'':'That matches the answer key. The torch gets a smooth path.'):(st.hint&&L.kind==='challenge'&&used<=L.par)?'Right on par. Try it again without the hint for the third star.':'It works. Extra points make extra bumps in the cut. Try again with fewer for 3 stars.';
+  /* lessons never get the beat-the-goal praise: their top line is Clean cut */
+  const under=used<L.par&&L.kind==='challenge';
+  $('winHead').textContent=under?'Beat the goal':s===3?'Clean cut':s===2?'Good cut':'It works';
+  $('winLine').textContent=used+' points. Goal is '+L.par+'.';
+  $('winMsg').textContent=under?'You used fewer points than the answer. Show Mr. McAteer.':s===3?(st.hint&&L.kind==='challenge'?'':used<L.par?'The torch gets a smooth path.':'Same points as the answer. The torch gets a smooth path.'):(st.hint&&L.kind==='challenge'&&used<=L.par)?'You hit the goal. Try again without the hint for the third star.':'It works. Extra points make extra bumps in the cut. Try again with fewer for 3 stars.';
   if(s===3&&st.hint&&L.kind==='challenge')$('winMsg').textContent='';
   const R=st.result,wt=$('winTime');wt.classList.toggle('rec',!!(R.rec||R.bolt));
-  wt.innerHTML='<svg class="bolt'+(R.bolt?' lit':'')+'" viewBox="0 0 24 24"><path d="'+BOLT+'"/></svg>Time '+fmt(st.elapsed)+'<small>'+(!R.timed?'Times only count on a 3 star run with no hint.':(R.rec?(R.prev!=null?'New record. Old best was '+fmt(R.prev)+'. ':'First record set. '):'Your best is '+fmt(R.prev)+'. ')+(R.bolt?(R.hadBolt?'Under the target again.':'Bolt earned for beating '+fmt(L.target)+'.'):'Beat '+fmt(L.target)+' to earn the bolt.'))+'</small>';
+  wt.innerHTML='<svg class="bolt'+(R.bolt?' lit':'')+'" viewBox="0 0 24 24"><path d="'+BOLT+'"/></svg>Time '+fmt(st.elapsed)+'<small>'+(!R.timed?'Your time saves only with 3 stars and no hint.':(R.rec?(R.prev!=null?'New record. Old best was '+fmt(R.prev)+'. ':'First record set. '):'Your best is '+fmt(R.prev)+'. ')+(R.bolt?(R.hadBolt?'You beat the clock again.':'Lightning bolt won for beating '+fmt(L.target)+'.'):'Beat '+fmt(L.target)+' to win the lightning bolt.'))+'</small>';
   const last=st.li===LEVELS.length-1;
   $('btnNext').innerHTML=(last?'All levels':'Next')+' <kbd>Enter</kbd>';
   $('btnRetry').style.display=s===3?'none':'';$('btnRetry').textContent=used<=L.par?'Try again':'Try again with fewer points';
@@ -704,16 +724,19 @@ function buildGrid(){
   LEVELS.forEach((L,i)=>{const b=document.createElement('button');const s=save.stars[L.id]||0;
     b.className='card'+(s?' done':'')+(i===nx&&!s?' next':'');
     const pad=18,bb=L.bbox;
-    b.innerHTML='<svg class="th" viewBox="'+(bb.x-pad)+' '+(bb.y-pad)+' '+(bb.w+pad*2)+' '+(bb.h+pad*2)+'"><path'+(L.closed?'':' class="open"')+' d="'+L.d+'"/></svg><span class="nm">'+L.name+'</span><span class="sk">'+L.label+' &middot; par '+L.par+'</span><span class="st">'+[1,2,3].map(k=>starSvg(k<=s)).join('')+'</span><span class="tm"><svg class="bolt'+(save.bolt[L.id]?' lit':'')+'" viewBox="0 0 24 24"><path d="'+BOLT+'"/></svg>'+(save.time[L.id]!=null?'<b>'+fmt(save.time[L.id])+'</b>':'no time yet')+'</span>';
+    b.innerHTML='<svg class="th" viewBox="'+(bb.x-pad)+' '+(bb.y-pad)+' '+(bb.w+pad*2)+' '+(bb.h+pad*2)+'"><path'+(L.closed?'':' class="open"')+' d="'+L.d+'"/></svg><span class="nm">'+L.name+'</span><span class="sk">'+L.label+' &middot; goal '+L.par+'</span><span class="st">'+[1,2,3].map(k=>starSvg(k<=s)).join('')+'</span><span class="tm"><svg class="bolt'+(save.bolt[L.id]?' lit':'')+'" viewBox="0 0 24 24"><path d="'+BOLT+'"/></svg>'+(save.time[L.id]!=null?'<b>'+fmt(save.time[L.id])+'</b>':'no time yet')+'</span>';
     b.onclick=()=>{closeOverlays();load(i);};(L.kind==='lesson'?gl:gc).appendChild(b);});
 }
-function sheetStats(){let n=0,tot=0,st3=0;LEVELS.forEach(L=>{if(save.time[L.id]!=null){n++;tot+=save.time[L.id];}st3+=save.stars[L.id]||0;});$('sheetStats').innerHTML='Stars <b>'+st3+' of '+LEVELS.length*3+'</b> &nbsp; Timed <b>'+n+' of '+LEVELS.length+'</b>'+(n===LEVELS.length?' &nbsp; Total time <b>'+fmt(tot)+'</b>':' &nbsp; Get 3 stars on all '+LEVELS.length+' to see your total time');}
+function sheetStats(){let n=0,tot=0,st3=0;LEVELS.forEach(L=>{if(save.time[L.id]!=null){n++;tot+=save.time[L.id];}st3+=save.stars[L.id]||0;});$('sheetStats').innerHTML='Stars <b>'+st3+' of '+LEVELS.length*3+'</b> &nbsp; Best times saved: <b>'+n+' of '+LEVELS.length+'</b>'+(n===LEVELS.length?' &nbsp; Total time <b>'+fmt(tot)+'</b>':' &nbsp; Get 3 stars on all '+LEVELS.length+' to see your total time');}
 function pauseClock(){if(st.t0!==null&&!st.won&&st.pausedAt==null)st.pausedAt=performance.now();}
 function resumeClock(){if(st.pausedAt!=null){if(st.t0!==null)st.t0+=performance.now()-st.pausedAt;st.pausedAt=null;}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock();else if(!$('home').classList.contains('on')&&!$('levels').classList.contains('on'))resumeClock();});
 function setInert(v){['.top','main','.hud'].forEach(q=>{document.querySelector(q).inert=v;});}
-function openLevels(){setInert(true);pauseClock();buildGrid();sheetStats();$('home').classList.remove('on');$('levels').classList.add('on');}
-function closeOverlays(){setInert(false);resumeClock();$('home').classList.remove('on');$('levels').classList.remove('on');}
+let levelsFromHome=false;
+function openLevels(){levelsFromHome=$('home').classList.contains('on');setInert(true);pauseClock();buildGrid();sheetStats();$('home').classList.remove('on');$('levels').classList.add('on');}
+function closeOverlays(){levelsFromHome=false;setInert(false);resumeClock();$('home').classList.remove('on');$('levels').classList.remove('on');}
+/* Back or Esc on the level list: return to the start screen if that is where it was opened */
+function closeLevels(){if(!levelsFromHome){closeOverlays();return;}levelsFromHome=false;$('levels').classList.remove('on');$('home').classList.add('on');try{$('btnHomeLevels').focus();}catch(e){}}
 
 /* ---------- input ---------- */
 let toastT=0;
@@ -732,8 +755,8 @@ addEventListener('keydown',e=>{
   if(e.key==='Alt')e.preventDefault();
   const overlay=$('home').classList.contains('on')||$('levels').classList.contains('on');
   const cm=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
-  if(e.key==='Escape'&&$('levels').classList.contains('on')){closeOverlays();return;}
-  if(e.key==='Enter'&&$('home').classList.contains('on')){e.preventDefault();start();return;}
+  if(e.key==='Escape'&&$('levels').classList.contains('on')){closeLevels();return;}
+  if(e.key==='Enter'&&$('home').classList.contains('on')){if(e.target&&e.target.id==='btnHomeLevels')return;e.preventDefault();start();return;}
   if(overlay)return;
   if(cm&&k==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}
   if(cm&&k==='y'){e.preventDefault();redo();return;}
@@ -743,27 +766,33 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(e.key==='Alt')e.preventDefault();keyMods(e);});
 addEventListener('blur',()=>{st.mods={shift:false,alt:false,ctrl:false};if(st.drag)penUp();else render();});
 
-function start(){closeOverlays();load(firstOpen());}
+function start(){const busy=st.pts.length>0&&!st.won;closeOverlays();if(!busy)load(firstOpen());}
 $('btnStart').onclick=start;
 $('btnHomeLevels').onclick=openLevels;
 $('btnLevels').onclick=openLevels;
-$('btnCloseLevels').onclick=closeOverlays;
+$('btnCloseLevels').onclick=closeLevels;
 $('brandBtn').onclick=()=>{setInert(true);pauseClock();$('levels').classList.remove('on');$('home').classList.add('on');};
 $('btnUndo').onclick=undo;$('btnRedo').onclick=redo;$('btnClear').onclick=clearAll;
 $('btnHint').onclick=()=>{st.hint=true;hinted[cur().id]=true;render();};
 $('btnReset').onclick=()=>{if(confirm('Erase all stars and times saved on this Chromebook?')){save={stars:{},best:{},time:{},bolt:{}};persist();renderTotals();buildGrid();sheetStats();renderClock();}};
 document.querySelectorAll('.hud .btn,#btnLevels').forEach(b=>b.addEventListener('click',()=>b.blur()));
-$('btnNext').onclick=next;$('btnRetry').onclick=()=>load(st.li);
+$('btnNext').onclick=next;$('btnRetry').onclick=()=>{delete hinted[cur().id];load(st.li);};
 
 /* self test: plays the answer key through the same pen actions a student uses */
-if(SELFTEST)window.__anchorPoint={LEVELS,st,load,nextAction,
-  solve(i){load(i);const m={shift:false,alt:false,ctrl:false};let g=0;
-    while(g++<80){const a=nextAction();if(!a||a.type==='undo')break;
+/* longest ideal handle on a level, as a share of the straight gap between its two points (must stay at or under 0.50) */
+function maxHandleRatio(L){let r=0;for(const[a,b]of segList(L.pts,L.closed)){const ch=dist(a,b);if(ch>1)r=Math.max(r,(a.hout?dist(a,a.hout):0)/ch,(b.hin?dist(b,b.hin):0)/ch);}return+r.toFixed(3);}
+if(SELFTEST)window.__anchorPoint={LEVELS,st,load,nextAction,maxHandleRatio,
+  solve(i){load(i);const m={shift:false,alt:false,ctrl:false};let g=0,stopped=null;
+    while(g++<80){const a=nextAction();if(!a){stopped='no move';break;}if(a.type==='undo'){stopped='undo';break;}
       if(a.type==='click'||a.type==='drop'||a.type==='closeClick'){penDown(a.at,m);penUp();}
       else if(a.type==='dragAlt'){penDown(a.at,m);penMove(a.to,m);penMove(a.to2,{shift:false,alt:true,ctrl:false});penUp();}
       else{penDown(a.at,m);penMove({x:(a.at.x+a.to.x)/2,y:(a.at.y+a.to.y)/2},m);penMove(a.to,m);penUp();}
-      if(st.won)break;}
-    return{id:LEVELS[i].id,won:st.won,used:st.pts.length,par:LEVELS[i].par,coverage:+st.coverage.toFixed(3),segOK:st.segOK.slice()};}};
+      if(st.won){stopped='won';break;}}
+    return{id:LEVELS[i].id,won:st.won,stopped,used:st.pts.length,par:LEVELS[i].par,coverage:+st.coverage.toFixed(3),segOK:st.segOK.slice()};},
+  /* one call for a browser test: plays every answer key, then puts the game back the way it was */
+  check(){const keep=st.li,was=JSON.stringify(save);
+    const out=LEVELS.map((L,i)=>({id:L.id,won:this.solve(i).won,maxHandleRatio:maxHandleRatio(L)}));
+    save=JSON.parse(was);renderTotals();load(keep);return out;}};
 
 renderTotals();
 const h=location.hash.replace('#','');const hi=LEVELS.findIndex(L=>L.id===h);

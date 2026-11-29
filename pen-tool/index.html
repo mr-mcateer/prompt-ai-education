@@ -179,10 +179,11 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .hero h1{margin:26px 0 0;font:800 clamp(64px,9vw,128px)/.86 var(--head);letter-spacing:.01em;text-transform:uppercase}
 .hero h1 span{display:block;color:var(--gold)}
 .hero .lead{font-size:20px;color:#d5dbe5;max-width:30em;margin:22px 0 0}
-.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 0;padding:0;list-style:none;max-width:560px}
-.rules li{background:rgba(20,24,31,.85);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
-.rules b{display:block;font:700 19px/1 var(--head);letter-spacing:.07em;text-transform:uppercase;color:var(--gold2)}
-.rules span{display:block;font-size:13.5px;color:#c3cad6;margin-top:5px}
+.learnHead{margin:22px 0 8px;font:700 13px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none;max-width:560px}
+.learn li{background:rgba(20,24,31,.85);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;color:#c3cad6;display:flex;align-items:baseline;gap:8px}
+.learn b{font:700 19px/1 var(--head);letter-spacing:.07em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}
+.shop{font-size:14.5px;color:#c3cad6;margin:10px 0 0;max-width:560px}
 .heroBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
 .heroNote{font-size:13px;color:var(--mute);margin-top:18px}
 .heroArt{width:100%;height:auto;max-height:78vh}
@@ -194,6 +195,34 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .heroArt .ha{fill:#fff;stroke:#0b0d11;stroke-width:2}
 .heroArt .fade{opacity:0;animation:fadeIn .5s forwards}
 @keyframes fadeIn{to{opacity:1}}
+/* labelled picture: the three words the game uses */
+.heroArt .hr{fill:none;stroke:var(--bad);stroke-width:5;stroke-linecap:round;stroke-dasharray:12 10}
+.heroArt .hg{stroke:var(--ok);stroke-width:5;stroke-linecap:round}
+.heroArt text{font:700 27px var(--head);letter-spacing:.05em;fill:var(--ink)}
+.heroArt text.s{font:500 15px var(--body);letter-spacing:0;fill:#c3cad6}
+.heroArt .ld,.mini .ld{stroke:#9aa4b5;stroke-width:1.5;fill:none}
+.heroArt .ldDot{fill:#9aa4b5}
+#miniPic{display:block;width:100%;max-width:290px;height:auto;flex:none}
+.mini text{font:700 13px var(--head);letter-spacing:.05em;fill:#e3e8ef}
+.mini text.s{font-weight:600;font-size:12px;fill:var(--mute)}
+.mini .mb{fill:none;stroke:var(--steel);stroke-width:11;stroke-linecap:round}
+.mini .mg{fill:none;stroke:var(--ok);stroke-width:2.5;stroke-linecap:round}
+.mini .mr{stroke:var(--bad);stroke-width:2.5;stroke-dasharray:4 3}
+.mini .mh{stroke:#8fd3ff;stroke-width:1.2}
+.mini .mk{fill:#0b0d11;stroke:#8fd3ff;stroke-width:1.6}
+.mini .ma{fill:#fff;stroke:#0b0d11;stroke-width:1}
+.mini .ld{stroke-width:1}
+/* short screens (Chromebook): the start screen stays on one screen */
+@media (max-height:800px){
+  .hero{padding-top:18px;padding-bottom:18px}
+  .hero h1{font-size:clamp(56px,6.2vw,84px);margin-top:12px}
+  .hero h1 span{display:inline}
+  .hero .lead{font-size:17px;margin-top:10px}
+  .learnHead{margin-top:14px}
+  .heroBtns{margin-top:16px}
+  .heroNote{margin-top:10px;font-size:12.5px}
+  .heroArt{max-height:calc(100vh - 40px)}
+}
 
 #levels .sheet{max-width:1080px;margin:0 auto;padding:30px 28px 50px}
 #levels header{display:flex;align-items:center;gap:16px;margin-bottom:8px}
@@ -212,6 +241,31 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .card .st{display:flex;gap:3px;margin-top:6px}
 .card .st svg{width:16px;height:16px;fill:#2b3342}
 .card .st svg.lit{fill:var(--gold)}
+#levels header{flex-wrap:wrap}
+
+/* free draw: no pips, no clock */
+.hud.free #pips,.hud.free .clock{display:none}
+
+/* finish card, class board, call sign picker */
+.winBtns .linkBtn,.lbBar .linkBtn{margin-top:0}
+#winRank{margin-top:8px;font-size:12.5px;line-height:1.3;color:#bff1ff}
+#winRank:empty{display:none}
+.cardWrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 16px}
+#certSvg{display:block;width:min(100%,calc((100vh - 96px)*1.294));height:auto;background:#fff;border-radius:6px;box-shadow:0 20px 60px -20px #000}
+.cardBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--mute)}
+.panel{max-width:760px;margin:0 auto;padding:26px 28px 36px}
+.panel header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.panel h2{margin:0;font:800 46px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
+.panel h4{margin:22px 0 10px;font:700 15px/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.panel p{color:#c9d0db;margin:10px 0 0}
+.pickRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.signBig{font:800 54px/1 var(--head);letter-spacing:.04em;text-transform:uppercase;color:var(--gold2);min-height:54px}
+.lbBar{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.lbBar b{color:#fff}
+.lbTable{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums}
+.lbTable th{text-align:left;font:700 12px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding:6px 10px;border-bottom:1px solid var(--line)}
+.lbTable td{padding:7px 10px;border-bottom:1px solid var(--line);font:600 18px/1.1 var(--head);letter-spacing:.04em}
+.lbTable tr.me td{color:var(--gold2);background:rgba(247,181,29,.08)}
 
 @media (max-width:980px){
   body{overflow:auto;height:auto;min-height:100%}
@@ -222,6 +276,8 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
   .hero{grid-template-columns:1fr;padding:26px 22px}
   .heroArt{max-height:36vh}
   .stageTitle{display:none}
+  #miniPic{display:none!important}
+  .signBig{font-size:40px}
 }
 @media (max-height:760px){
   #coach{gap:10px;padding:12px 18px 10px}
@@ -234,6 +290,17 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
   .pulse{animation:none;opacity:.7;transform:scale(1.6)}
+}
+/* printing the finish card: one landscape letter page, white, card only */
+@page{size:letter landscape;margin:.4in}
+@media print{
+  html.cardOpen,html.cardOpen body{height:auto;background:#fff}
+  html.cardOpen body{display:block;overflow:visible}
+  html.cardOpen body>*:not(#card){display:none!important}
+  html.cardOpen #card{position:static;display:block;background:#fff;backdrop-filter:none;overflow:visible}
+  html.cardOpen .cardWrap{display:block;min-height:0;padding:0}
+  html.cardOpen .cardBar{display:none}
+  html.cardOpen #certSvg{width:9.8in;margin:0 auto;box-shadow:none;border-radius:0}
 }
 </style>
 </head>
@@ -265,11 +332,23 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
     <div id="winLine"></div>
     <div id="winTime"></div>
     <p id="winMsg"></p>
+    <div id="winRank"></div>
     <div class="winBtns">
       <button class="btn primary big" id="btnNext">Next <kbd>Enter</kbd></button>
       <button class="btn" id="btnRetry">Try again with fewer points</button>
+      <button class="linkBtn" id="btnWinCard" style="display:none">Print my card</button>
     </div>
   </div>
+    <svg id="miniPic" class="mini" viewBox="0 0 290 72" role="img" aria-label="A point is a white square. A handle is a blue stick with a round end. The gray shape is what you trace." style="display:none">
+      <path class="mb" d="M20 44C70 44 84 20 140 20"/><path class="mg" d="M20 44C70 44 84 20 140 20"/>
+      <line class="mh" x1="140" y1="20" x2="196" y2="20"/><circle class="mk" cx="196" cy="20" r="4"/>
+      <rect class="ma" x="16" y="40" width="8" height="8"/><rect class="ma" x="136" y="16" width="8" height="8"/>
+      <line class="ld" x1="42" y1="18" x2="55" y2="35"/><text x="6" y="14">Gray shape</text>
+      <text x="205" y="24">Handle</text>
+      <line class="ld" x1="153" y1="36" x2="144" y2="27"/><text x="150" y="48">Point</text>
+      <line class="mg" x1="20" y1="63" x2="34" y2="63"/><text class="s" x="38" y="67">Gold line = on the shape</text>
+      <line class="mr" x1="170" y1="63" x2="184" y2="63"/><text class="s" x="188" y="67">Red dashes = off</text>
+    </svg>
     <p class="keysHead">Pen tool keys</p>
     <ul class="keys">
       <li><span><kbd>Click</kbd></span><span>Corner point</span></li>
@@ -308,11 +387,12 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
   </section>
 </main>
 
-<footer class="hud">
+<footer class="hud" id="hud">
   <div class="count"><span class="lab">Points</span><div id="pips"></div><span id="countTxt"></span></div>
   <div class="clock"><span class="lab">Time</span><span id="clock">0:00.0</span><span id="clockSub"></span></div>
   <span class="sp"></span>
   <button class="btn" id="btnHint">Show hint</button>
+  <button class="btn gold" id="btnSave" style="display:none">Save SVG</button>
   <button class="btn" id="btnUndo">Undo <kbd>Ctrl Z</kbd></button>
   <button class="btn" id="btnRedo">Redo</button>
   <button class="btn" id="btnClear">Start over</button>
@@ -326,44 +406,87 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
         <div><b>CV <i>Engineering</i></b><span>Crescent Valley High School</span></div>
       </div>
       <h1>Anchor <span>Point</span></h1>
-      <p class="lead">Trace each shape. Use as few points as you can. Fewer points make a smoother cut on the plasma table.</p>
-      <ul class="rules">
-        <li><b>Click</b><span>makes a corner.</span></li>
-        <li><b>Drag</b><span>makes a curve.</span></li>
-        <li><b>Fewer</b><span>points earn more stars. Beat the clock to win a lightning bolt.</span></li>
+      <p class="lead">Trace each shape. Use as few points as you can. Fewer points earn more stars. Beat the clock to win a lightning bolt.</p>
+      <p class="learnHead">What you will learn</p>
+      <ul class="learn">
+        <li><b>Click</b><span>for corners.</span></li>
+        <li><b>Drag</b><span>for curves.</span></li>
+        <li><b>Place</b><span>points in the right spots.</span></li>
+        <li><b>Alt</b><span>for sharp tips.</span></li>
       </ul>
+      <p class="shop">The same moves draw cut paths for the plasma table.</p>
       <div class="heroBtns">
         <button class="btn primary big" id="btnStart">Start</button>
         <button class="btn big" id="btnHomeLevels">All levels</button>
+        <button class="btn big" id="btnHomeFree">Free draw</button>
       </div>
       <p class="heroNote">Use a mouse or trackpad and a keyboard. Your stars save on this Chromebook.<br>Idea credit: The Bezier Game by Method. Shapes and code made for CV Engineering.</p>
     </div>
-    <svg class="heroArt" viewBox="0 0 600 520" aria-hidden="true">
+    <svg class="heroArt" viewBox="0 0 600 520" role="img" aria-label="A point is a white square. A handle is a blue stick with a round end. The gray shape is what you trace. A gold line is on the shape. Red dashes are off.">
       <defs><filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
       <path class="hb" d="M70 400C70 160 250 420 300 250S470 60 530 150"/>
-      <path class="hp" d="M70 400C70 160 250 420 300 250S470 60 530 150"/>
-      <g class="fade" style="animation-delay:2.4s">
-        <line class="hh" x1="70" y1="400" x2="70" y2="160"/><circle class="hk" cx="70" cy="160" r="8"/>
-        <line class="hh" x1="250" y1="420" x2="350" y2="80"/><circle class="hk" cx="250" cy="420" r="8"/><circle class="hk" cx="350" cy="80" r="8"/>
+      <path class="hr fade" style="animation-delay:1.8s" d="M70 400L300 250"/>
+      <path class="hp" d="M300 250C350 80 470 60 530 150"/>
+      <g class="fade" style="animation-delay:2s">
+        <line class="hh" x1="300" y1="250" x2="350" y2="80"/><circle class="hk" cx="350" cy="80" r="8"/>
         <line class="hh" x1="530" y1="150" x2="470" y2="60"/><circle class="hk" cx="470" cy="60" r="8"/>
       </g>
       <rect class="ha" x="60" y="390" width="20" height="20"/><rect class="ha" x="290" y="240" width="20" height="20"/><rect class="ha" x="520" y="140" width="20" height="20"/>
+      <g class="fade" style="animation-delay:2.4s">
+        <line class="ld" x1="366" y1="306" x2="316" y2="264"/><circle class="ldDot" cx="316" cy="264" r="3"/>
+        <text x="372" y="324">Point</text><text class="s" x="372" y="344">white square</text>
+        <line class="ld" x1="236" y1="70" x2="336" y2="79"/><circle class="ldDot" cx="336" cy="79" r="3"/>
+        <text x="150" y="78">Handle</text><text class="s" x="150" y="98">blue stick</text><text class="s" x="150" y="116">with a round end</text>
+        <line class="ld" x1="150" y1="238" x2="160" y2="282"/><circle class="ldDot" cx="160" cy="282" r="3"/>
+        <text x="96" y="206">Gray shape</text><text class="s" x="96" y="226">trace this</text>
+        <line class="hg" x1="70" y1="482" x2="112" y2="482"/><text class="s" x="122" y="487">Gold line = on the shape</text>
+        <line class="hr" x1="338" y1="482" x2="380" y2="482"/><text class="s" x="390" y="487">Red dashes = off</text>
+      </g>
     </svg>
   </div>
 </div>
 
 <div class="overlay" id="levels">
   <div class="sheet">
-    <header><h2>All levels</h2><span style="flex:1"></span><button class="btn" id="btnCloseLevels">Back <kbd>Esc</kbd></button></header>
+    <header><h2>All levels</h2><span style="flex:1"></span><button class="btn gold" id="btnCard" style="display:none">Print my card</button><button class="btn" id="btnBoard" style="display:none">Top 10</button><button class="btn" id="btnLevelsFree">Free draw</button><button class="btn" id="btnCloseLevels">Back <kbd>Esc</kbd></button></header>
     <p class="sheetStats" id="sheetStats"></p>
+    <p class="lbBar" id="lbBar" style="display:none"></p>
     <h4>Lessons: learn each move</h4><div class="grid" id="gridLessons"></div>
     <h4>Challenges: no steps, fewest points wins</h4><div class="grid" id="gridChallenges"></div>
     <button class="linkBtn" id="btnReset">Erase my stars and times on this Chromebook</button>
   </div>
 </div>
 
+<div class="overlay" id="card">
+  <div class="cardWrap">
+    <svg id="certSvg" viewBox="0 0 1056 816" role="img" aria-label="Finish card"></svg>
+    <div class="cardBar"><button class="btn primary" id="btnPrint">Print</button><button class="btn" id="btnCardBack">Back <kbd>Esc</kbd></button><span>Print it. Then write your name and period by hand.</span></div>
+  </div>
+</div>
+
+<div class="overlay" id="signup">
+  <div class="panel">
+    <header><h2>Class board</h2></header>
+    <p>Pick your period. Then roll a call sign. The board shows call signs only, never real names.</p>
+    <h4>Your period</h4><div class="pickRow" id="suPeriods"></div>
+    <h4>Your call sign</h4><div class="signBig" id="suSign"></div>
+    <div class="pickRow"><button class="btn" id="btnRoll">Roll again</button><button class="btn primary" id="btnJoin" disabled>Use this call sign</button><button class="btn" id="btnSkip">Not now</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="board">
+  <div class="panel">
+    <header><h2>Top 10</h2><span style="flex:1"></span><button class="btn" id="btnBoardBack">Back <kbd>Esc</kbd></button></header>
+    <div class="pickRow"><select class="btn" id="boardLevel" aria-label="Level"></select><button class="btn" id="btnBoardMine">This period</button><button class="btn" id="btnBoardAll">All classes</button></div>
+    <p class="sheetStats" id="boardNote"></p>
+    <table class="lbTable" id="boardRows"></table>
+  </div>
+</div>
+
 <script>
 (()=>{'use strict';
+/* class board switch: '' means off (nothing shows, no network). Set to '/pen-tool/api' to turn it on. */
+const API_BASE='';
 const TOL=9, COV=12, SNAP=13, LSNAP=12, HMAX=0.62, KEYR=6, CX=500, CY=305;
 const BOLT='M13 2L4 14h6l-1 8 9-12h-6z';
 const STAR='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z';
@@ -460,6 +583,10 @@ LEVELS.forEach(L=>{
   L.label=(L.kind==='lesson'?'Lesson ':'Challenge ')+L.num;
   if(L.kind==='challenge')L.skill='No steps. Trace the gray shape. The answer uses '+L.par+' points.';
 });
+/* free draw: a pretend level with no gray shape. It is not in LEVELS, so totals, records and the self test never see it */
+const FREE_I=-1;
+const FREE={id:'free',kind:'free',name:'Free Draw',label:'No goal',closed:true,extra:0,pts:[],keys:[],d:'',T:new Float32Array(0),bbox:{x:0,y:0,w:1000,h:620},par:60,budget:60,target:0,
+  skill:'Draw any one path you like. There is no gray shape, no goal and no clock.'};
 
 /* ---------- save ---------- */
 const KEY='cv-anchor-point-v1';
@@ -471,7 +598,7 @@ function persist(){if(SELFTEST)return;try{localStorage.setItem(KEY,JSON.stringif
 
 /* ---------- state ---------- */
 const st={li:0,pts:[],closed:false,won:false,drag:null,hist:[],redo:[],hint:false,cursor:null,raw:null,mods:{shift:false,alt:false,ctrl:false},segOK:[],coverage:0,t0:null,elapsed:0};
-const cur=()=>LEVELS[st.li];
+const cur=()=>st.li===FREE_I?FREE:LEVELS[st.li];
 const snap=()=>JSON.stringify({pts:st.pts,closed:st.closed});
 function restore(s){const o=JSON.parse(s);st.pts=o.pts;st.closed=o.closed;}
 
@@ -482,6 +609,7 @@ function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const
 /* ---------- evaluate ---------- */
 function evaluate(){
   const L=cur(),segs=segList(st.pts,st.closed),t2=TOL*TOL;st.segOK=[];st.longHandle=false;const all=[];
+  if(L.kind==='free'){st.segOK=segs.map(()=>true);st.coverage=0;st.allOK=false;st.keysOK=false;return;}
   for(const[a,b]of segs){const sm=sampleSeg(a,b,3);let ok=true;for(const p of sm){if(minDist2(p,L.T)>t2){ok=false;break;}}
     const ch=dist(a,b);if(ok&&ch>1&&Math.max(a.hout?dist(a,a.hout):0,b.hin?dist(b,b.hin):0)>HMAX*ch){ok=false;st.longHandle=true;}
     st.segOK.push(ok);for(const p of sm)all.push(p.x,p.y);}
@@ -491,7 +619,7 @@ function evaluate(){
   st.allOK=st.segOK.length>0&&st.segOK.every(Boolean);
   st.keysOK=all.length>0&&L.keys.every(k=>minDist2(k,all)<=KEYR*KEYR);
 }
-function solved(){const L=cur();return st.allOK&&st.keysOK&&st.coverage>=0.985&&(L.closed?st.closed:true)&&st.pts.length>=2;}
+function solved(){const L=cur();return L.kind!=='free'&&st.allOK&&st.keysOK&&st.coverage>=0.985&&(L.closed?st.closed:true)&&st.pts.length>=2;}
 
 /* ---------- pen actions (pointer handlers call these; so does the self test) ---------- */
 function hitTest(p){
@@ -505,14 +633,14 @@ function penDown(p,m){
   const before=snap(),n=st.pts.length,L=cur();
   if(m.ctrl){const h=hitTest(p);if(h){const a=st.pts[h.i];st.drag={mode:'edit',hit:h,before,origin:h.kind==='anchor'?{x:a.x,y:a.y}:a,last:p,moved:false,smooth:isSmooth(a)};}return;}
   if(st.closed){toast('The shape is closed. Hold Ctrl and drag a point to fix it, or press Ctrl Z.');return;}
-  if(L.closed&&n>=2&&dist(p,st.pts[0])<SNAP){st.closed=true;evaluate();if(st.coverage<0.5){st.closed=false;evaluate();toast('Keep going around the shape before you close it.');render();return;}st.drag={mode:'close',before,origin:st.pts[0],start:p,moved:false};render();return;}
+  if(L.closed&&n>=2&&dist(p,st.pts[0])<SNAP){st.closed=true;evaluate();if(L.kind!=='free'&&st.coverage<0.5){st.closed=false;evaluate();toast('Keep going around the shape before you close it.');render();return;}st.drag={mode:'close',before,origin:st.pts[0],start:p,moved:false};render();return;}
   if(n>=1&&dist(p,st.pts[n-1])<SNAP){st.drag={mode:'last',before,origin:st.pts[n-1],start:p,moved:false};return;}
-  if(n>=L.budget){toast('No points left. Press Ctrl Z or Start over.');return;}
+  if(n>=L.budget){toast(L.kind==='free'?'That is '+L.budget+' points, the most one drawing can have. Press Ctrl Z or New drawing.':'No points left. Press Ctrl Z or Start over.');return;}
   /* lesson snap is tested on the raw press first; Shift only constrains when that misses */
   let q=p;const tg=L.kind==='lesson'&&n<L.pts.length?L.pts[n]:null;
   if(tg&&dist(p,tg)<LSNAP)q={x:tg.x,y:tg.y};
   else{if(m.shift&&n>=1)q=constrain(p,st.pts[n-1]);if(tg&&dist(q,tg)<LSNAP)q={x:tg.x,y:tg.y};}
-  const a=P(q.x,q.y);st.pts.push(a);if(st.t0===null)st.t0=performance.now();st.drag={mode:'new',before,origin:a,start:p,moved:false};
+  const a=P(q.x,q.y);st.pts.push(a);if(st.t0===null&&L.kind!=='free')st.t0=performance.now();st.drag={mode:'new',before,origin:a,start:p,moved:false};
   evaluate();render();
 }
 function penMove(p,m){
@@ -548,7 +676,7 @@ function redo(){if(st.won||st.drag||!st.redo.length)return;st.hist.push(snap());
 function clearAll(){if(st.drag)return;load(st.li);}
 function fmt(ms){const t=Math.max(0,Math.floor(ms/100)),m=Math.floor(t/600),s=Math.floor(t/10)%60;return m+':'+String(s).padStart(2,'0')+'.'+(t%10);}
 function nowMs(){return st.won?st.elapsed:(st.t0===null?0:(st.pausedAt!=null?st.pausedAt:performance.now())-st.t0);}
-function renderClock(){const L=cur(),c=$('clock');c.textContent=fmt(nowMs());c.classList.toggle('run',st.t0!==null&&!st.won);const b=save.time[L.id];$('clockSub').textContent=(b!=null?'Best '+fmt(b)+'  ':'')+'Beat '+fmt(L.target);}
+function renderClock(){const L=cur(),c=$('clock');if(L.kind==='free'){c.textContent=fmt(0);c.classList.remove('run');$('clockSub').textContent='';return;}c.textContent=fmt(nowMs());c.classList.toggle('run',st.t0!==null&&!st.won);const b=save.time[L.id];$('clockSub').textContent=(b!=null?'Best '+fmt(b)+'  ':'')+'Beat '+fmt(L.target);}
 setInterval(()=>{if(st.t0!==null&&!st.won){const c=$('clock');c.textContent=fmt(nowMs());c.classList.add('run');}},100);
 
 /* ---------- the coach: what is the next correct move ---------- */
@@ -629,19 +757,29 @@ function renderGuide(){
   if(a.to2)arrow(a.at,a.to2,true,'2 hold alt');
 }
 function renderHud(){
-  const L=cur(),n=st.pts.length,pips=$('pips');pips.textContent='';
-  for(let i=0;i<L.budget;i++){const s=document.createElement('span');s.className='pip'+(i<n?' on':'')+(i>=L.par?' over':'');pips.appendChild(s);if(i===L.par-1){const t=document.createElement('span');t.className='parTick';pips.appendChild(t);}}
-  $('countTxt').innerHTML=n+' <em>of '+L.budget+' &nbsp;Goal '+L.par+'</em>';
+  const L=cur(),n=st.pts.length,pips=$('pips'),free=L.kind==='free';pips.textContent='';
+  $('hud').classList.toggle('free',free);
+  $('btnSave').style.display=free?'':'none';$('btnSave').disabled=n<2;
+  $('btnClear').textContent=free?'New drawing':'Start over';
+  if(!free)for(let i=0;i<L.budget;i++){const s=document.createElement('span');s.className='pip'+(i<n?' on':'')+(i>=L.par?' over':'');pips.appendChild(s);if(i===L.par-1){const t=document.createElement('span');t.className='parTick';pips.appendChild(t);}}
+  $('countTxt').innerHTML=free?n+' <em>'+(n===1?'point':'points')+(st.closed?' &nbsp;Closed shape':'')+'</em>':n+' <em>of '+L.budget+' &nbsp;Goal '+L.par+'</em>';
   $('btnUndo').disabled=!st.hist.length||st.won;$('btnRedo').disabled=!st.redo.length||st.won;
   $('btnHint').style.display=L.kind==='challenge'?'':'none';
   $('btnHint').disabled=st.hint||st.won;
   $('btnHint').textContent=st.hint?'Hint on':'Show hint';
 }
 function renderCoach(){
+  /* the small labelled picture shows on lesson 1 before the first point, and only if the column still fits with no scrollbar */
+  const mini=$('miniPic');mini.style.display=st.li===0&&!st.won&&!st.pts.length?'':'none';
+  coachText();
+  if(mini.style.display===''){const c=$('coach');if(c.scrollHeight>c.clientHeight+1)mini.style.display='none';}
+}
+function coachText(){
   const L=cur(),box=$('stepBox'),head=$('stepHead'),txt=$('stepTxt');
   const bad=st.segOK.some(o=>!o)&&!st.drag;
   box.classList.toggle('warn',bad&&!st.won);
   if(st.won){head.textContent='Done';txt.innerHTML='Shape matched with <b>'+st.pts.length+' points</b>.';return;}
+  if(L.kind==='free'){head.textContent='Free draw';txt.innerHTML=!st.pts.length?'Click for a corner. Drag for a curve.':st.closed?'Your shape is closed. Press <b>Save SVG</b> to keep it. Hold <b>Ctrl</b> and drag a point to change it.':'Click your first point (gold) to close the shape, or leave it open. Press <b>Save SVG</b> when you like it.';return;}
   if(!st.drag&&st.allOK&&st.coverage>=0.985&&!st.keysOK){head.textContent='Almost';txt.innerHTML='An end or a corner stops short of the gray shape. Hold <b>Ctrl</b> and drag it out to the end.';return;}
   if(st.closed&&!st.drag){head.textContent='Almost';txt.innerHTML='Closed, but not matching yet. Hold <b>Ctrl</b> and drag a point or handle until every line is gold and every corner reaches the end of the gray shape. Add <b>Alt</b> to move one handle alone. Or press <b>Ctrl Z</b>.';return;}
   const wk=L.kind==='lesson'&&!st.drag?nextAction():null;
@@ -661,10 +799,15 @@ function win(){
   if(st.won)return;resumeClock();st.elapsed=st.t0===null?0:performance.now()-st.t0;st.won=true;const L=cur(),used=st.pts.length,s=starsFor(L,used,st.hint&&L.kind==='challenge');
   const timed=s===3&&!st.hint&&st.t0!==null,prev=save.time[L.id];st.result={timed,prev,rec:timed&&!(prev<=Math.floor(st.elapsed/100)*100),bolt:timed&&Math.floor(st.elapsed/100)*100<=L.target,hadBolt:!!save.bolt[L.id]};
   if(st.result.rec)save.time[L.id]=Math.floor(st.elapsed/100)*100;if(st.result.bolt)save.bolt[L.id]=true;
+  const wasAll=cardData().all;
   if(!(save.stars[L.id]>=s))save.stars[L.id]=s;
   if(!(save.best[L.id]<=used))save.best[L.id]=used;
   persist();renderTotals();
+  /* offer the finish card on the win that finishes the set, and on the last level after that */
+  st.result.card=cardData().all&&(!wasAll||st.li===LEVELS.length-1);
   const token=++fxToken;
+  /* class board: sent in the background. It never waits and never stops the win */
+  if(timed)try{lbPost({level:L.id,ms:Math.floor(st.elapsed/100)*100,pts:JSON.parse(JSON.stringify(st.pts)),closed:st.closed,token},3);}catch(e){}
   el.cut.setAttribute('d',L.d);const len=el.cut.getTotalLength();
   el.cut.style.strokeDasharray=len;el.cut.style.strokeDashoffset=len;
   if(L.closed)el.fill.setAttribute('d',L.d);
@@ -699,6 +842,7 @@ function showWin(L,used,s){
   const last=st.li===LEVELS.length-1;
   $('btnNext').innerHTML=(last?'All levels':'Next')+' <kbd>Enter</kbd>';
   $('btnRetry').style.display=s===3?'none':'';$('btnRetry').textContent=used<=L.par?'Try again':'Try again with fewer points';
+  $('btnWinCard').style.display=R.card?'':'none';$('winRank').textContent=R.rank||'';
   $('win').classList.add('on');$('coach').classList.add('won');if(innerWidth<=980)try{$('win').scrollIntoView({block:'nearest'});}catch(e){}render();renderClock();
 }
 function renderTotals(){let t=0,b=0;LEVELS.forEach(L=>{t+=save.stars[L.id]||0;if(save.bolt[L.id])b++;});$('totalStars').textContent=t;$('totalOf').textContent='/ '+LEVELS.length*3;$('totalBolts').textContent=b;$('boltOf').textContent='/ '+LEVELS.length;}
@@ -706,9 +850,9 @@ function renderTotals(){let t=0,b=0;LEVELS.forEach(L=>{t+=save.stars[L.id]||0;if
 /* ---------- level flow ---------- */
 const hinted={};
 function load(i){
-  fxToken++;st.li=i;st.pts=[];st.closed=false;st.won=false;st.drag=null;st.hist=[];st.redo=[];st.hint=false;st.cursor=null;st.segOK=[];st.coverage=0;st.allOK=false;st.t0=null;st.elapsed=0;st.result=null;st.pausedAt=null;st.hint=!!hinted[LEVELS[i].id];
+  fxToken++;st.li=i;st.pts=[];st.closed=false;st.won=false;st.drag=null;st.hist=[];st.redo=[];st.hint=false;st.cursor=null;st.segOK=[];st.coverage=0;st.allOK=false;st.t0=null;st.elapsed=0;st.result=null;st.pausedAt=null;st.hint=!!hinted[cur().id];
   const L=cur();
-  svg.classList.remove('won','filled');$('win').classList.remove('on');$('coach').classList.remove('won');
+  svg.classList.remove('won','filled');$('win').classList.remove('on');$('coach').classList.remove('won');$('winRank').textContent='';
   el.fx.textContent='';el.spark.style.display='none';el.fill.setAttribute('d','');el.cut.setAttribute('d','');
   el.band.setAttribute('d',L.d);el.bandEdge.setAttribute('d',L.d);el.bandCore.setAttribute('d',L.d);
   $('tKind').textContent=L.label;$('tName').textContent=L.name;
@@ -730,11 +874,157 @@ function buildGrid(){
 function sheetStats(){let n=0,tot=0,st3=0;LEVELS.forEach(L=>{if(save.time[L.id]!=null){n++;tot+=save.time[L.id];}st3+=save.stars[L.id]||0;});$('sheetStats').innerHTML='Stars <b>'+st3+' of '+LEVELS.length*3+'</b> &nbsp; Best times saved: <b>'+n+' of '+LEVELS.length+'</b>'+(n===LEVELS.length?' &nbsp; Total time <b>'+fmt(tot)+'</b>':' &nbsp; Get 3 stars on all '+LEVELS.length+' to see your total time');}
 function pauseClock(){if(st.t0!==null&&!st.won&&st.pausedAt==null)st.pausedAt=performance.now();}
 function resumeClock(){if(st.pausedAt!=null){if(st.t0!==null)st.t0+=performance.now()-st.pausedAt;st.pausedAt=null;}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock();else if(!$('home').classList.contains('on')&&!$('levels').classList.contains('on'))resumeClock();});
+const OVER=['home','levels','card','signup','board'];
+const isOn=id=>$(id).classList.contains('on');
+const anyOver=()=>OVER.some(isOn);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock();else if(!anyOver())resumeClock();});
 function setInert(v){['.top','main','.hud'].forEach(q=>{document.querySelector(q).inert=v;});}
 let levelsFromHome=false;
-function openLevels(){levelsFromHome=$('home').classList.contains('on');setInert(true);pauseClock();buildGrid();sheetStats();$('home').classList.remove('on');$('levels').classList.add('on');}
-function closeOverlays(){levelsFromHome=false;setInert(false);resumeClock();$('home').classList.remove('on');$('levels').classList.remove('on');}
+function refreshLevels(){buildGrid();sheetStats();$('btnCard').style.display=cardData().all?'':'none';lbBar();}
+function openLevels(){levelsFromHome=$('home').classList.contains('on');setInert(true);pauseClock();refreshLevels();$('home').classList.remove('on');$('levels').classList.add('on');}
+function closeOverlays(){levelsFromHome=false;overFrom={};setInert(false);resumeClock();OVER.forEach(id=>$(id).classList.remove('on'));document.documentElement.classList.remove('cardOpen');}
+/* card, call sign picker and board sit on top of the start screen, the level list or the game, and go back to it */
+let overFrom={};
+function openOver(id){overFrom[id]=isOn('levels')?'levels':isOn('home')?'home':null;setInert(true);pauseClock();$('home').classList.remove('on');$('levels').classList.remove('on');$(id).classList.add('on');}
+function closeOver(id){if(!isOn(id))return;$(id).classList.remove('on');const f=overFrom[id];overFrom[id]=null;
+  if(f==='levels'){refreshLevels();$('levels').classList.add('on');}else if(f==='home')$('home').classList.add('on');else{setInert(false);resumeClock();}}
+
+/* ---------- free draw ---------- */
+function openFree(){closeOverlays();if(st.li!==FREE_I)load(FREE_I);}
+/* one path, stage units, black 1px line, no fill. Opens in Illustrator and Inkscape */
+function freeSvg(){return'<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">\n<path d="'+pathD(st.pts,st.closed)+'" fill="none" stroke="#000000" stroke-width="1"/>\n</svg>\n';}
+function saveSvg(){
+  if(cur().kind!=='free')return;
+  if(st.pts.length<2){toast('Place 2 points first.');return;}
+  try{const url=URL.createObjectURL(new Blob([freeSvg()],{type:'image/svg+xml'})),a=document.createElement('a');
+    a.href=url;a.download='anchor-point-drawing.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast('Saved anchor-point-drawing.svg. Look in Downloads.');}
+  catch(e){toast('The file did not save. Try again.');}
+}
+
+/* ---------- finish card ---------- */
+function cardData(){
+  let stars=0,bolts=0,timed=0,total=0;const shapes=[];
+  LEVELS.forEach(L=>{const s=save.stars[L.id]||0;stars+=s;if(s>=1)shapes.push(L);if(save.bolt[L.id])bolts++;if(save.time[L.id]!=null){timed++;total+=save.time[L.id];}});
+  return{levels:LEVELS.length,done:shapes.length,all:shapes.length===LEVELS.length,stars,starsOf:LEVELS.length*3,bolts,boltsOf:LEVELS.length,total:timed===LEVELS.length?total:null,
+    date:new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),shapes};
+}
+/* the card is one SVG so it scales the same on screen and on paper. Name and Period are blank lines to write on by hand */
+function cardSvg(d){
+  const HF='font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif"',BF='font-family="Inter,Arial,sans-serif"';
+  const stats=[['Stars',d.stars+' of '+d.starsOf],['Lightning bolts',d.bolts+' of '+d.boltsOf]];
+  if(d.total!=null)stats.push(['Total best time',fmt(d.total)]);
+  stats.push(['Date',d.date]);
+  let s='<rect width="1056" height="816" fill="#fff"/><rect x="30" y="30" width="996" height="756" fill="none" stroke="#b41f3d" stroke-width="3"/><rect x="39" y="39" width="978" height="738" fill="none" stroke="#b8860b" stroke-width="1"/>';
+  s+='<text x="528" y="130" text-anchor="middle" '+HF+' font-size="78" font-weight="800" letter-spacing="5" fill="#111">ANCHOR <tspan fill="#b41f3d">POINT</tspan></text>';
+  s+='<text x="528" y="170" text-anchor="middle" '+HF+' font-size="26" font-weight="600" letter-spacing="2" fill="#111">CV Engineering, Crescent Valley High School</text>';
+  s+='<text x="528" y="204" text-anchor="middle" '+BF+' font-size="16" fill="#444">Pen tool trainer. Traced '+d.done+' of '+d.levels+' shapes.</text>';
+  stats.forEach((p,i)=>{const x=96+864/stats.length*(i+.5);
+    s+='<text x="'+r1(x)+'" y="256" text-anchor="middle" '+HF+' font-size="15" font-weight="700" letter-spacing="3" fill="#555">'+p[0].toUpperCase()+'</text>';
+    s+='<text x="'+r1(x)+'" y="296" text-anchor="middle" '+HF+' font-size="38" font-weight="700" fill="#111">'+p[1]+'</text>';});
+  s+='<line x1="96" y1="384" x2="640" y2="384" stroke="#111" stroke-width="1.5"/><text x="96" y="404" '+HF+' font-size="15" font-weight="700" letter-spacing="3" fill="#555">NAME</text>';
+  s+='<line x1="700" y1="384" x2="960" y2="384" stroke="#111" stroke-width="1.5"/><text x="700" y="404" '+HF+' font-size="15" font-weight="700" letter-spacing="3" fill="#555">PERIOD</text>';
+  const n=d.shapes.length,cols=Math.min(10,Math.max(1,Math.ceil(n/2))),rows=Math.max(1,Math.ceil(n/cols)),cw=864/cols,rh=Math.min(160,320/rows),pad=18;
+  d.shapes.forEach((L,i)=>{const x=96+(i%cols)*cw,y=436+Math.floor(i/cols)*rh,bb=L.bbox;
+    s+='<svg x="'+r1(x+8)+'" y="'+r1(y)+'" width="'+r1(cw-16)+'" height="'+r1(rh-34)+'" viewBox="'+r1(bb.x-pad)+' '+r1(bb.y-pad)+' '+r1(bb.w+pad*2)+' '+r1(bb.h+pad*2)+'"><path d="'+L.d+'" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+    s+='<text x="'+r1(x+cw/2)+'" y="'+r1(y+rh-16)+'" text-anchor="middle" '+HF+' font-size="13" font-weight="600" letter-spacing="1" fill="#333">'+L.name+'</text>';});
+  return s;
+}
+function openCard(){if(!cardData().all)return;$('certSvg').innerHTML=cardSvg(cardData());openOver('card');document.documentElement.classList.add('cardOpen');try{$('btnPrint').focus();}catch(e){}}
+function closeCard(){document.documentElement.classList.remove('cardOpen');closeOver('card');}
+
+/* ---------- class board client. Dead code while API_BASE is ''. Stores a call sign, a period and a random device id. Never a name ---------- */
+const LB_ON=API_BASE!==''&&!SELFTEST,LBKEY='cv-anchor-point-board-v1';
+let lb={device:null,period:null,sign:null},lbWords=null,lbDownUntil=0,lbQuietUntil=0,lbAsked=false;
+if(LB_ON)try{const o=JSON.parse(localStorage.getItem(LBKEY)||'null');if(o&&/^[0-9a-f]{16,64}$/.test(o.device||'')&&Array.isArray(o.sign)&&o.period)lb={device:o.device,period:o.period,sign:[o.sign[0],o.sign[1]]};}catch(e){}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lbStore(){try{localStorage.setItem(LBKEY,JSON.stringify(lb));}catch(e){}}
+function lbDevice(){const a=new Uint8Array(16);try{crypto.getRandomValues(a);}catch(e){for(let i=0;i<16;i++)a[i]=Math.floor(Math.random()*256);}return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');}
+/* every call gives up after 4 seconds and answers null on any failure. Nothing here can throw into the game */
+async function api(path,body){
+  if(!LB_ON||typeof fetch!=='function'||Date.now()<lbDownUntil)return null;
+  const ctl=typeof AbortController==='function'?new AbortController():null;let timer=0;
+  try{
+    const work=(async()=>{const res=await fetch(API_BASE+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,signal:ctl?ctl.signal:undefined});
+      return{ok:res.ok,status:res.status,data:await res.json()};})();
+    const r=await Promise.race([work,new Promise((yes,no)=>{timer=setTimeout(()=>{try{if(ctl)ctl.abort();}catch(e){}no(new Error('timeout'));},4000);})]);
+    if(r.status===429||r.status>=500)lbDownUntil=Date.now()+5*60*1000;
+    return r;
+  }catch(e){lbDownUntil=Date.now()+60*1000;return null;}
+  finally{clearTimeout(timer);}
+}
+function lbLoadWords(){
+  if(lbWords)return Promise.resolve(lbWords);
+  return api('/words').then(r=>{const d=r&&r.ok&&r.data;
+    if(d&&Array.isArray(d.adjectives)&&Array.isArray(d.nouns)&&d.adjectives.length&&d.nouns.length)lbWords={adjectives:d.adjectives,nouns:d.nouns,periods:Array.isArray(d.periods)&&d.periods.length?d.periods:[3,5,7]};
+    return lbWords;}).catch(()=>null);
+}
+const signText=s=>lbWords&&s?(lbWords.adjectives[s[0]]||'?')+' '+(lbWords.nouns[s[1]]||'?'):'';
+const lbJoined=()=>LB_ON&&!!(lb.device&&lb.sign&&lb.period);
+function lbRoll(){return[Math.floor(Math.random()*lbWords.adjectives.length),Math.floor(Math.random()*lbWords.nouns.length)];}
+/* 409: take the call sign the server names, or roll a new one, then send again */
+function lbFix(r,again,tries){
+  const d=r&&r.status===409&&r.data;if(!d||tries<=0||!lbWords)return false;
+  if(d.error==='device_has_sign'&&Array.isArray(d.sign))lb.sign=[d.sign[0],d.sign[1]];
+  else if(d.error==='sign_taken')lb.sign=lbRoll();
+  else return false;
+  lbStore();lbBar();toast('Your call sign is now '+signText(lb.sign)+'.');again(tries-1);return true;
+}
+function lbClaim(tries){if(!lbJoined())return;api('/claim',{device:lb.device,sign:lb.sign,period:lb.period}).then(r=>{lbFix(r,lbClaim,tries);}).catch(()=>{});}
+function lbPost(run,tries){
+  if(!lbJoined()||Date.now()<lbQuietUntil)return;
+  api('/run',{device:lb.device,sign:lb.sign,period:lb.period,level:run.level,ms:run.ms,pts:run.pts,closed:run.closed}).then(r=>{
+    if(!r)return;
+    if(r.ok&&r.data&&r.data.rank){const d=r.data,of=d.of||{};
+      lbRankText(run,(d.improved===false&&d.best!=null?'Your best on the board is '+fmt(d.best)+'. ':'')+'Rank '+d.rank.period+(of.period?' of '+of.period:'')+' in Period '+lb.period+'. Rank '+d.rank.all+(of.all?' of '+of.all:'')+' in all classes.');return;}
+    if(lbFix(r,t=>lbPost(run,t),tries))return;
+    if(r.status===423)lbRankText(run,'Board is locked.');
+    if(r.status===429)lbQuietUntil=Date.now()+5*60*1000;
+  }).catch(()=>{});
+}
+function lbRankText(run,t){if(run.token!==fxToken||!st.won||!st.result)return;st.result.rank=t;$('winRank').textContent=t;}
+/* the line under the level list stats: your call sign, or a way to join */
+function lbBar(){
+  if(!LB_ON)return;
+  const b=$('lbBar');b.style.display='';b.textContent='';$('btnBoard').style.display='';
+  const link=(txt,fn)=>{const k=document.createElement('button');k.className='linkBtn';k.textContent=txt;k.onclick=fn;b.appendChild(k);};
+  const pick=()=>{lbLoadWords().then(w=>{if(w)openSignup(null);else{b.textContent='No board today. Keep playing.';}});};
+  if(lbJoined()){const t=document.createElement('span');t.innerHTML='Call sign <b>'+esc(signText(lb.sign)||'saved')+'</b> &nbsp; Period <b>'+esc(lb.period)+'</b> &nbsp; ';b.appendChild(t);link('Change',pick);}
+  else link('Join the class board',pick);
+}
+/* first time: pick a period, roll a call sign. Buttons only, no typing */
+let suPeriod=null,suSign=null,suAfter=null;
+function openSignup(after){suAfter=after;suPeriod=lb.period;suSign=lb.sign?[lb.sign[0],lb.sign[1]]:lbRoll();renderSignup();openOver('signup');}
+function renderSignup(){
+  const box=$('suPeriods');box.textContent='';
+  lbWords.periods.forEach(p=>{const k=document.createElement('button');k.className='btn'+(p===suPeriod?' gold':'');k.textContent='Period '+p;k.onclick=()=>{suPeriod=p;renderSignup();};box.appendChild(k);});
+  $('suSign').textContent=signText(suSign);$('btnJoin').disabled=suPeriod==null;
+}
+function endSignup(){const f=suAfter;suAfter=null;closeOver('signup');if(f)f();}
+function joinBoard(){if(suPeriod==null)return;if(!lb.device)lb.device=lbDevice();lb.period=suPeriod;lb.sign=suSign;lbStore();lbClaim(3);endSignup();}
+/* Top 10: one level or overall, this period or all classes */
+let boardMine=false,boardSeq=0;
+function openBoard(){
+  if(!LB_ON)return;
+  const sel=$('boardLevel');sel.innerHTML='<option value="">Overall</option>'+LEVELS.map(L=>'<option value="'+L.id+'">'+L.label+': '+L.name+'</option>').join('');
+  sel.value=st.li>=0?cur().id:'';boardMine=lbJoined();openOver('board');loadBoard();
+}
+function loadBoard(){
+  const id=$('boardLevel').value,mine=boardMine&&lbJoined(),seq=++boardSeq,note=$('boardNote'),rows=$('boardRows');
+  $('btnBoardMine').className='btn'+(mine?' gold':'');$('btnBoardAll').className='btn'+(mine?'':' gold');$('btnBoardMine').disabled=!lbJoined();
+  note.textContent='Loading.';rows.innerHTML='';
+  const q=[];if(id)q.push('level='+encodeURIComponent(id));if(mine)q.push('period='+encodeURIComponent(lb.period));
+  lbLoadWords().then(w=>w?api((id?'/board':'/overall')+(q.length?'?'+q.join('&'):'')):null).then(r=>{
+    if(seq!==boardSeq)return;
+    if(!r||!r.ok||!r.data||!Array.isArray(r.data.rows)){note.textContent=r&&r.status===423?'Board is locked.':'No board today. Keep playing.';return;}
+    const R=r.data.rows,of=r.data.of;
+    note.textContent=!R.length?'No times yet. Get 3 stars with no hint to post one.':(mine?'Period '+lb.period:'All classes')+(id?'':'. Most levels timed first, then lowest total time.');
+    if(!R.length)return;
+    rows.innerHTML='<tr><th>Rank</th><th>Call sign</th><th>Period</th>'+(id?'<th>Time</th><th>Points</th>':'<th>Levels timed</th><th>Total time</th>')+'</tr>'+R.map(x=>{
+      const me=lbJoined()&&x.period===lb.period&&Array.isArray(x.sign)&&x.sign[0]===lb.sign[0]&&x.sign[1]===lb.sign[1];
+      return'<tr'+(me?' class="me"':'')+'><td>'+(x.rank==null?'':esc(x.rank))+'</td><td>'+esc(signText(x.sign))+'</td><td>'+esc(x.period)+'</td>'+(id?'<td>'+fmt(+x.ms||0)+'</td><td>'+esc(x.pts)+'</td>':'<td>'+esc(x.levels)+(of?' of '+esc(of):'')+'</td><td>'+fmt(+x.total||0)+'</td>')+'</tr>';}).join('');
+  }).catch(()=>{});
+}
 /* Back or Esc on the level list: return to the start screen if that is where it was opened */
 function closeLevels(){if(!levelsFromHome){closeOverlays();return;}levelsFromHome=false;$('levels').classList.remove('on');$('home').classList.add('on');try{$('btnHomeLevels').focus();}catch(e){}}
 
@@ -753,10 +1043,13 @@ svg.addEventListener('contextmenu',e=>e.preventDefault());
 function keyMods(e){const m=modsOf(e);if(m.shift!==st.mods.shift||m.alt!==st.mods.alt||m.ctrl!==st.mods.ctrl){st.mods=m;if(st.drag&&st.raw)penMove(st.raw,m);else render();}}
 addEventListener('keydown',e=>{
   if(e.key==='Alt')e.preventDefault();
-  const overlay=$('home').classList.contains('on')||$('levels').classList.contains('on');
+  const overlay=anyOver();
   const cm=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+  if(e.key==='Escape'&&isOn('card')){closeCard();return;}
+  if(e.key==='Escape'&&isOn('signup')){endSignup();return;}
+  if(e.key==='Escape'&&isOn('board')){closeOver('board');return;}
   if(e.key==='Escape'&&$('levels').classList.contains('on')){closeLevels();return;}
-  if(e.key==='Enter'&&$('home').classList.contains('on')){if(e.target&&e.target.id==='btnHomeLevels')return;e.preventDefault();start();return;}
+  if(e.key==='Enter'&&$('home').classList.contains('on')){if(e.target&&/^btnHome/.test(e.target.id||''))return;e.preventDefault();start();return;}
   if(overlay)return;
   if(cm&&k==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}
   if(cm&&k==='y'){e.preventDefault();redo();return;}
@@ -766,15 +1059,22 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{if(e.key==='Alt')e.preventDefault();keyMods(e);});
 addEventListener('blur',()=>{st.mods={shift:false,alt:false,ctrl:false};if(st.drag)penUp();else render();});
 
-function start(){const busy=st.pts.length>0&&!st.won;closeOverlays();if(!busy)load(firstOpen());}
+function play(){const busy=st.pts.length>0&&!st.won;closeOverlays();if(!busy)load(firstOpen());}
+/* with the class board on, the first Start asks for a call sign once. Not now skips it */
+function start(){if(LB_ON&&lbWords&&!lbJoined()&&!lbAsked){lbAsked=true;openSignup(play);return;}play();}
 $('btnStart').onclick=start;
+$('btnHomeFree').onclick=openFree;$('btnLevelsFree').onclick=openFree;$('btnSave').onclick=saveSvg;
+$('btnCard').onclick=openCard;$('btnWinCard').onclick=openCard;$('btnCardBack').onclick=closeCard;$('btnPrint').onclick=()=>{try{window.print();}catch(e){}};
+$('btnRoll').onclick=()=>{suSign=lbRoll();renderSignup();};$('btnJoin').onclick=joinBoard;$('btnSkip').onclick=endSignup;
+$('btnBoard').onclick=openBoard;$('btnBoardBack').onclick=()=>closeOver('board');$('boardLevel').onchange=loadBoard;
+$('btnBoardMine').onclick=()=>{boardMine=true;loadBoard();};$('btnBoardAll').onclick=()=>{boardMine=false;loadBoard();};
 $('btnHomeLevels').onclick=openLevels;
 $('btnLevels').onclick=openLevels;
 $('btnCloseLevels').onclick=closeLevels;
 $('brandBtn').onclick=()=>{setInert(true);pauseClock();$('levels').classList.remove('on');$('home').classList.add('on');};
 $('btnUndo').onclick=undo;$('btnRedo').onclick=redo;$('btnClear').onclick=clearAll;
 $('btnHint').onclick=()=>{st.hint=true;hinted[cur().id]=true;render();};
-$('btnReset').onclick=()=>{if(confirm('Erase all stars and times saved on this Chromebook?')){save={stars:{},best:{},time:{},bolt:{}};persist();renderTotals();buildGrid();sheetStats();renderClock();}};
+$('btnReset').onclick=()=>{if(confirm('Erase all stars and times saved on this Chromebook?')){save={stars:{},best:{},time:{},bolt:{}};persist();renderTotals();refreshLevels();renderClock();}};
 document.querySelectorAll('.hud .btn,#btnLevels').forEach(b=>b.addEventListener('click',()=>b.blur()));
 $('btnNext').onclick=next;$('btnRetry').onclick=()=>{delete hinted[cur().id];load(st.li);};
 
@@ -795,9 +1095,10 @@ if(SELFTEST)window.__anchorPoint={LEVELS,st,load,nextAction,maxHandleRatio,
     save=JSON.parse(was);renderTotals();load(keep);return out;}};
 
 renderTotals();
-const h=location.hash.replace('#','');const hi=LEVELS.findIndex(L=>L.id===h);
-load(hi>=0?hi:firstOpen());
-if(hi>=0)closeOverlays();else{setInert(true);$('btnStart').focus();}
+const h=location.hash.replace('#','');const hi=h===FREE.id?FREE_I:LEVELS.findIndex(L=>L.id===h),direct=hi>=0||h===FREE.id;
+load(direct?hi:firstOpen());
+if(direct)closeOverlays();else{setInert(true);$('btnStart').focus();}
+if(LB_ON)lbLoadWords();
 })();
 </script>
 </body>

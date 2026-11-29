@@ -84,8 +84,9 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 #band{fill:none;stroke:var(--steel);stroke-width:19;stroke-linecap:round;stroke-linejoin:round}
 #bandEdge{fill:none;stroke:#465066;stroke-width:21;stroke-linecap:round;stroke-linejoin:round}
 #bandCore{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.2;stroke-dasharray:2 7;stroke-linecap:round}
-.seg{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;filter:url(#glow)}
-.seg.bad{stroke:var(--bad);stroke-dasharray:7 6}
+/* glow is a CSS drop-shadow, not an SVG filter: an SVG filter hides a perfectly flat or upright line (its box has no height or width) */
+.seg{fill:none;stroke:var(--ok);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 2.5px var(--ok))}
+.seg.bad{stroke:var(--bad);stroke-dasharray:7 6;filter:drop-shadow(0 0 2.5px var(--bad))}
 #preview{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1.4;stroke-dasharray:4 5;pointer-events:none}
 .anchor{fill:#fff;stroke:#0b0d11;stroke-width:1.5}
 .anchor.first{fill:var(--gold)}
@@ -229,7 +230,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 #levels h2{margin:0;font:800 46px/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
 #levels h4{margin:26px 0 12px;font:700 15px/1 var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;display:block;transition:transform .12s,border-color .12s,background .12s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;transition:transform .12s,border-color .12s,background .12s}
 .card:hover{transform:translateY(-3px);border-color:var(--gold);background:var(--panel2)}
 .card.next{border-color:var(--crim2);box-shadow:0 0 0 1px var(--crim2) inset}
 .card svg.th{width:100%;height:96px;display:block}
@@ -238,7 +239,7 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
 .card svg.th path.open{fill:none}
 .card .nm{font:700 20px/1 var(--head);letter-spacing:.05em;text-transform:uppercase;margin-top:8px;display:block}
 .card .sk{font-size:12px;color:var(--mute);display:block;margin-top:3px;min-height:2.6em}
-.card .st{display:flex;gap:3px;margin-top:6px}
+.card .st{display:flex;gap:3px;margin-top:auto;padding-top:6px}
 .card .st svg{width:16px;height:16px;fill:#2b3342}
 .card .st svg.lit{fill:var(--gold)}
 #levels header{flex-wrap:wrap}
@@ -273,11 +274,16 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
   #coach{border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
   #coach .keys,#coach .keysHead,#coach .same{display:none}
   #stageWrap{height:62vh;min-height:380px}
-  .hero{grid-template-columns:1fr;padding:26px 22px}
-  .heroArt{max-height:36vh}
+  .hero{padding:22px;gap:18px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  .heroBtns{gap:8px}
+  .heroBtns .btn.big{padding:12px 16px;font-size:20px}
   .stageTitle{display:none}
   #miniPic{display:none!important}
   .signBig{font-size:40px}
+}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .heroArt{max-height:36vh}
 }
 @media (max-height:760px){
   #coach{gap:10px;padding:12px 18px 10px}
@@ -365,7 +371,6 @@ main{display:grid;grid-template-columns:330px 1fr;min-height:0}
   <section id="stageWrap">
     <svg id="stage" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-label="Drawing area">
       <defs>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <filter id="hot" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="#8d98aa"/><stop offset=".22" stop-color="#cfd6e2"/><stop offset=".4" stop-color="#7c8799"/>
@@ -611,7 +616,7 @@ function evaluate(){
   const L=cur(),segs=segList(st.pts,st.closed),t2=TOL*TOL;st.segOK=[];st.longHandle=false;const all=[];
   if(L.kind==='free'){st.segOK=segs.map(()=>true);st.coverage=0;st.allOK=false;st.keysOK=false;return;}
   for(const[a,b]of segs){const sm=sampleSeg(a,b,3);let ok=true;for(const p of sm){if(minDist2(p,L.T)>t2){ok=false;break;}}
-    const ch=dist(a,b);if(ok&&ch>1&&Math.max(a.hout?dist(a,a.hout):0,b.hin?dist(b,b.hin):0)>HMAX*ch){ok=false;st.longHandle=true;}
+    const ch=dist(a,b);if(ch>1&&Math.max(a.hout?dist(a,a.hout):0,b.hin?dist(b,b.hin):0)>HMAX*ch){ok=false;st.longHandle=true;}
     st.segOK.push(ok);for(const p of sm)all.push(p.x,p.y);}
   let hit=0;const n=L.T.length/2,c2=COV*COV;
   if(all.length){for(let i=0;i<n;i++){if(minDist2({x:L.T[i*2],y:L.T[i*2+1]},all)<=c2)hit++;}}
@@ -676,7 +681,7 @@ function redo(){if(st.won||st.drag||!st.redo.length)return;st.hist.push(snap());
 function clearAll(){if(st.drag)return;load(st.li);}
 function fmt(ms){const t=Math.max(0,Math.floor(ms/100)),m=Math.floor(t/600),s=Math.floor(t/10)%60;return m+':'+String(s).padStart(2,'0')+'.'+(t%10);}
 function nowMs(){return st.won?st.elapsed:(st.t0===null?0:(st.pausedAt!=null?st.pausedAt:performance.now())-st.t0);}
-function renderClock(){const L=cur(),c=$('clock');if(L.kind==='free'){c.textContent=fmt(0);c.classList.remove('run');$('clockSub').textContent='';return;}c.textContent=fmt(nowMs());c.classList.toggle('run',st.t0!==null&&!st.won);const b=save.time[L.id];$('clockSub').textContent=(b!=null?'Best '+fmt(b)+'  ':'')+'Beat '+fmt(L.target);}
+function renderClock(){const L=cur(),c=$('clock');if(L.kind==='free'){c.textContent=fmt(0);c.classList.remove('run');$('clockSub').textContent='';return;}c.textContent=fmt(nowMs());c.classList.toggle('run',st.t0!==null&&!st.won);const b=save.time[L.id];$('clockSub').textContent=(b!=null?'Best '+fmt(b)+'    ':'')+'Beat '+fmt(L.target);}
 setInterval(()=>{if(st.t0!==null&&!st.won){const c=$('clock');c.textContent=fmt(nowMs());c.classList.add('run');}},100);
 
 /* ---------- the coach: what is the next correct move ---------- */
@@ -784,7 +789,7 @@ function coachText(){
   if(st.closed&&!st.drag){head.textContent='Almost';txt.innerHTML='Closed, but not matching yet. Hold <b>Ctrl</b> and drag a point or handle until every line is gold and every corner reaches the end of the gray shape. Add <b>Alt</b> to move one handle alone. Or press <b>Ctrl Z</b>.';return;}
   const wk=L.kind==='lesson'&&!st.drag?nextAction():null;
   if(wk&&wk.type==='undo'&&wk.why){head.textContent='Back up';txt.innerHTML=actionText(wk);return;}
-  if(bad&&st.longHandle){head.textContent='Handle too long';txt.innerHTML='A blue handle is too long. Keep handles to about a third of the gap. Hold <b>Ctrl</b> and drag its end closer.';return;}
+  if(bad&&st.longHandle){head.textContent='Handle too long';txt.innerHTML='A blue handle is too long. Keep handles to about a third of the gap. Press <b>Ctrl Z</b>, or hold <b>Ctrl</b> and drag its end closer.';return;}
   if(bad){head.textContent='Off the line';txt.innerHTML='The red part is off the gray shape. Press <b>Ctrl Z</b>, or hold <b>Ctrl</b> and drag it back.';return;}
   if(L.kind==='lesson'){const a=(st.drag&&st.drag.act)||nextAction();head.textContent=a&&a.type==='undo'?'Back up':'Next move';
     txt.innerHTML=a?actionText(a)+(L.tip&&(a.type==='click'||a.type==='drag')&&a.i>0?' '+L.tip:''):'Keep the line inside the gray shape.';}
@@ -796,7 +801,7 @@ function coachText(){
 function starsFor(L,used,hint){let s=used<=L.par?3:used<=L.par+Math.ceil(L.extra/2)?2:1;if(hint&&s>2)s=2;return s;}
 let fxToken=0;
 function win(){
-  if(st.won)return;resumeClock();st.elapsed=st.t0===null?0:performance.now()-st.t0;st.won=true;const L=cur(),used=st.pts.length,s=starsFor(L,used,st.hint&&L.kind==='challenge');
+  if(st.won)return;clearTimeout(toastT);$('toast').classList.remove('on');resumeClock();st.elapsed=st.t0===null?0:performance.now()-st.t0;st.won=true;const L=cur(),used=st.pts.length,s=starsFor(L,used,st.hint&&L.kind==='challenge');
   const timed=s===3&&!st.hint&&st.t0!==null,prev=save.time[L.id];st.result={timed,prev,rec:timed&&!(prev<=Math.floor(st.elapsed/100)*100),bolt:timed&&Math.floor(st.elapsed/100)*100<=L.target,hadBolt:!!save.bolt[L.id]};
   if(st.result.rec)save.time[L.id]=Math.floor(st.elapsed/100)*100;if(st.result.bolt)save.bolt[L.id]=true;
   const wasAll=cardData().all;
@@ -852,6 +857,7 @@ const hinted={};
 function load(i){
   fxToken++;st.li=i;st.pts=[];st.closed=false;st.won=false;st.drag=null;st.hist=[];st.redo=[];st.hint=false;st.cursor=null;st.segOK=[];st.coverage=0;st.allOK=false;st.t0=null;st.elapsed=0;st.result=null;st.pausedAt=null;st.hint=!!hinted[cur().id];
   const L=cur();
+  clearTimeout(toastT);$('toast').classList.remove('on');
   svg.classList.remove('won','filled');$('win').classList.remove('on');$('coach').classList.remove('won');$('winRank').textContent='';
   el.fx.textContent='';el.spark.style.display='none';el.fill.setAttribute('d','');el.cut.setAttribute('d','');
   el.band.setAttribute('d',L.d);el.bandEdge.setAttribute('d',L.d);el.bandCore.setAttribute('d',L.d);
@@ -925,7 +931,8 @@ function cardSvg(d){
   s+='<line x1="96" y1="384" x2="640" y2="384" stroke="#111" stroke-width="1.5"/><text x="96" y="404" '+HF+' font-size="15" font-weight="700" letter-spacing="3" fill="#555">NAME</text>';
   s+='<line x1="700" y1="384" x2="960" y2="384" stroke="#111" stroke-width="1.5"/><text x="700" y="404" '+HF+' font-size="15" font-weight="700" letter-spacing="3" fill="#555">PERIOD</text>';
   const n=d.shapes.length,cols=Math.min(10,Math.max(1,Math.ceil(n/2))),rows=Math.max(1,Math.ceil(n/cols)),cw=864/cols,rh=Math.min(160,320/rows),pad=18;
-  d.shapes.forEach((L,i)=>{const x=96+(i%cols)*cw,y=436+Math.floor(i/cols)*rh,bb=L.bbox;
+  /* a short last row sits centred under the full rows */
+  d.shapes.forEach((L,i)=>{const row=Math.floor(i/cols),inRow=row===rows-1?n-cols*(rows-1):cols,x=96+(cols-inRow)*cw/2+(i%cols)*cw,y=436+row*rh,bb=L.bbox;
     s+='<svg x="'+r1(x+8)+'" y="'+r1(y)+'" width="'+r1(cw-16)+'" height="'+r1(rh-34)+'" viewBox="'+r1(bb.x-pad)+' '+r1(bb.y-pad)+' '+r1(bb.w+pad*2)+' '+r1(bb.h+pad*2)+'"><path d="'+L.d+'" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
     s+='<text x="'+r1(x+cw/2)+'" y="'+r1(y+rh-16)+'" text-anchor="middle" '+HF+' font-size="13" font-weight="600" letter-spacing="1" fill="#333">'+L.name+'</text>';});
   return s;

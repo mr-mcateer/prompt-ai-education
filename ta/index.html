@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TA Project Board</title>
+<meta name="description" content="CVHS Metals and Fabrication TA project board. Click a sheet to open it.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#d9d4cc; --frame:#b9bec4; --frame-dk:#8c9299; --board:#fbfbf9; --ghost:#eef0f1;
+  --ink:#1b1d20; --dim:#5d636a; --blue:#1d4fb8; --red:#c62828; --green:#2e7d32;
+  --paper:#ffffff; --shadow:0 2px 3px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wall);color:var(--ink);font:16px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px 16px 40px}
+.board{max-width:1240px;margin:0 auto;background:var(--board);border:14px solid var(--frame);border-radius:6px;
+  box-shadow:inset 0 0 0 2px var(--frame-dk),inset 0 0 60px rgba(0,0,0,.05),0 18px 40px rgba(0,0,0,.25);
+  padding:28px 28px 70px;position:relative;
+  background-image:radial-gradient(ellipse at 18% 30%,var(--ghost) 0,transparent 40%),radial-gradient(ellipse at 80% 70%,var(--ghost) 0,transparent 35%)}
+.tray{position:absolute;left:-14px;right:-14px;bottom:-14px;height:34px;background:linear-gradient(var(--frame),var(--frame-dk));border-radius:0 0 6px 6px}
+.tray i{position:absolute;bottom:12px;height:12px;border-radius:6px;width:110px}
+.tray i::after{content:"";position:absolute;right:-14px;top:3px;width:16px;height:6px;border-radius:0 3px 3px 0;background:inherit;filter:brightness(.7)}
+.mk{font-family:"Permanent Marker",cursive;font-weight:400;letter-spacing:.5px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:8px}
+h1{margin:0;font-size:clamp(38px,6vw,64px);line-height:1;color:var(--blue)}
+.sub{margin:6px 0 0;color:var(--dim);font-size:15px}
+.legend{font-size:20px;color:var(--ink);line-height:1.5}
+.legend span{white-space:nowrap;margin-left:14px}
+.legend .r{color:var(--red)} .legend .g{color:var(--green)}
+h2{font-size:30px;margin:34px 0 4px;color:var(--red);display:inline-block;padding:0 6px 2px;border-bottom:3px solid currentColor;border-radius:0 0 40% 8%/0 0 12px 8px}
+h2.done{color:var(--green)}
+.grid{display:grid;gap:38px 30px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:26px}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+a.sheet,div.sheet{position:relative;display:block;text-decoration:none;color:inherit;background:var(--paper);box-shadow:var(--shadow);
+  padding:12px 12px 14px;transform:rotate(var(--r,0deg));transition:transform .15s ease,box-shadow .15s ease}
+a.sheet:hover,a.sheet:focus-visible{transform:rotate(0) translateY(-4px) scale(1.02);box-shadow:0 4px 6px rgba(0,0,0,.18),0 22px 40px rgba(0,0,0,.2);outline:none;z-index:2}
+a.sheet:focus-visible{box-shadow:0 0 0 4px var(--blue),var(--shadow)}
+.sheet::before{content:"";position:absolute;top:-11px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff8 0 18%,transparent 20%),var(--pin,#d32f2f);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.pic{position:relative}
+.thumb{aspect-ratio:4/5;background:#fff center top/cover no-repeat;border:1px solid #e3e3e3;overflow:hidden}
+.thumb.land{background-size:contain;background-position:center}
+.thumb.word{display:flex;flex-direction:column;gap:7px;padding:16px 14px;background:#fff;
+  background-image:repeating-linear-gradient(#fff 0 25px,#dfe6ee 25px 26px);background-position:0 46px;background-size:100% 100%}
+.thumb.word b{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.thumb.word span{font-size:14px;line-height:19px}
+.thumb.word span::before{content:"\25A2  ";color:var(--dim)}
+.sheet h3{margin:12px 0 2px;font-size:21px;line-height:1.15}
+.sheet p{margin:0;color:var(--dim);font-size:14px}
+.sheet .go{display:inline-block;margin-top:9px;font-weight:800;font-size:13px;color:var(--blue);letter-spacing:.5px;text-transform:uppercase}
+.tag{position:absolute;top:18px;right:-10px;background:#ffe14d;color:#222;font:20px "Permanent Marker",cursive;padding:4px 12px;transform:rotate(4deg);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.tag.next{background:#ffe14d} .tag.doing{background:#8fd3ff}
+.done .sheet{filter:saturate(.6)}
+.done .thumb{opacity:.75}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);border:5px solid var(--green);color:var(--green);
+  font:800 34px/1 Inter,sans-serif;letter-spacing:4px;padding:6px 14px 4px;border-radius:8px;background:rgba(255,255,255,.82);pointer-events:none}
+.stamp small{display:block;font-size:12px;letter-spacing:1px;text-align:center;margin-top:2px}
+.sticky{background:#fff27a;box-shadow:var(--shadow);padding:16px 18px 18px;transform:rotate(-2deg);max-width:360px;font-size:20px;line-height:1.3}
+.sticky a{color:var(--blue)}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:22px;align-items:start}
+.rules{font-size:21px;line-height:1.45;margin:0;padding-left:28px;color:var(--ink)}
+.rules li::marker{color:var(--blue)}
+footer{margin-top:44px;color:var(--dim);font-size:13px}
+@media (max-width:560px){
+  body{padding:12px 8px 30px}
+  .board{border-width:9px;padding:20px 16px 56px}
+  .legend span{margin:0 14px 0 0}
+  .grid,.grid.small{grid-template-columns:1fr 1fr;gap:28px 16px}
+  .sheet h3{font-size:17px}
+  .stamp{font-size:22px;border-width:4px;padding:4px 8px 3px}
+  .tag{font-size:16px;right:-6px}
+}
+@media (max-width:380px){.grid,.grid.small{grid-template-columns:1fr}}
+@media print{body{background:#fff}.board{border:0;box-shadow:none}.tray{display:none}}
+</style>
+</head>
+<body>
+<main class="board">
+  <header>
+    <div>
+      <h1 class="mk">TA Projects</h1>
+      <p class="sub">CVHS Metals and Fabrication. Click a sheet to open the real plan.</p>
+    </div>
+    <div class="legend mk"><span class="r">&#9679; To do</span><span style="color:#1976d2">&#9679; In progress</span><span class="g">&#10003; Done</span></div>
+  </header>
+
+  <div class="top">
+    <ol class="rules mk">
+      <li>Mr. McAteer says yes before you cut, drill or buy.</li>
+      <li>Not sure? Stop. Ask Bob.</li>
+      <li>You need a part? Write a purchase request. The district buys.</li>
+    </ol>
+    <div class="sticky mk" id="today"></div>
+  </div>
+
+  <h2 class="mk" id="todo-h">On the board</h2>
+  <section class="grid" id="todo" aria-labelledby="todo-h"></section>
+
+  <h2 class="mk done" id="done-h">Done</h2>
+  <section class="grid small done" id="done" aria-labelledby="done-h"></section>
+
+  <footer>Mr. McAteer, CTE Metals and Fabrication, Crescent Valley High School. Board updated <span id="upd"></span>.</footer>
+  <div class="tray" aria-hidden="true"><i style="left:12%;background:#1d4fb8"></i><i style="left:30%;background:#c62828"></i><i style="left:48%;background:#2e7d32"></i></div>
+</main>
+
+<script>
+/* ================================================================
+   EDIT HERE. One entry per project.
+   status: "next" (to do), "doing" (in progress), "done"
+   href:   where the sheet goes (a PDF in files/, a job card in jobs/, or any link)
+   img:    picture of page 1 (img/...); leave out to draw a list sheet from "lines"
+   To mark a job done: change status to "done" and add done: "MM.DD.YYYY".
+   ================================================================ */
+const UPDATED = "11.29.2026";
+const TODAY = {
+  text: "Mon 11.30: Bug Hunt in P3 Small Engines. Ref and Saboteur cards are with Mr. McAteer.",
+  href: "../bug-hunt/", link: "Open the game page"
+};
+const JOBS = [
+  { title: "Fix the damaged compressor hose", sub: "Find it, measure it, pick repair or replace, leak test.",
+    status: "next", href: "jobs/compressor-hose.html",
+    lines: ["Lock out, bleed to 0 psi", "Find the damage", "Measure ID, length, fittings", "Repair or replace", "Soapy water leak test"] },
+  { title: "Powder booth drop catch", sub: "16 ga tray, one blank, four bends, no welds.",
+    status: "next", href: "files/powder-booth-drop-tray.pdf", img: "img/powder-booth-drop-tray.png" },
+  { title: "Oven room racks", sub: "Two bracket racks with lift-off oven bars, plus the card board. 8 steps.",
+    status: "next", href: "files/oven-rack-wall-packet.pdf", img: "img/oven-rack-wall-packet.png", land: true },
+  { title: "Airbrush booth cart: measure for it", sub: "The cart is drawn. It needs real numbers before anything is cut.",
+    status: "next", href: "jobs/booth-cart-measure.html",
+    lines: ["Collar OD and length", "Plywood thickness", "Caster height, bolt holes", "Fan and compressor", "Brake capacity"] },
+
+  { title: "Grinder racks", status: "done", done: "",
+    lines: ["Plasma cut", "Hung up", "Grinders parked"] },
+  { title: "Old powder oven removed", status: "done", done: "",
+    lines: ["Unhooked", "Moved out", "Floor cleared"] },
+  { title: "Powder coating oven cart", sub: "Designed, fabricated, welded.", status: "done", done: "09.15.2026",
+    lines: ["Designed", "Cut", "Welded", "Casters on"] },
+  { title: "TIG consumables on the welding benches", status: "done", done: "",
+    lines: ["Cups", "Collets", "Tungsten", "Filler rod"] }
+];
+/* ================================================================ */
+
+const pins = ["#d32f2f","#1d4fb8","#2e7d32","#f9a825","#6a1b9a"];
+const tilt = [-1.6, 1.2, -0.6, 1.8, -1.1, 0.7];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function card(j, i){
+  const tagName = j.href ? "a" : "div";
+  const attrs = j.href ? ` href="${esc(j.href)}"` : "";
+  const thumb = j.img
+    ? `<div class="thumb${j.land ? " land" : ""}" style="background-image:url('${esc(j.img)}')" role="img" aria-label="${esc(j.title)} sheet"></div>`
+    : `<div class="thumb word"><b>Spec sheet</b>${(j.lines||[]).map(l => `<span>${esc(l)}</span>`).join("")}</div>`;
+  const tag = j.status === "doing" ? `<span class="tag doing">In progress</span>` : j.status === "next" ? `<span class="tag next">To do</span>` : "";
+  const stamp = j.status === "done" ? `<div class="stamp">DONE${j.done ? `<small>${esc(j.done)}</small>` : ""}</div>` : "";
+  const go = j.href ? `<span class="go">Open &rarr;</span>` : "";
+  return `<${tagName} class="sheet"${attrs} style="--r:${tilt[i % tilt.length]}deg;--pin:${pins[i % pins.length]}">
+    ${tag}<div class="pic">${thumb}${stamp}</div><h3>${esc(j.title)}</h3>${j.sub ? `<p>${esc(j.sub)}</p>` : ""}${go}</${tagName}>`;
+}
+
+const open = JOBS.filter(j => j.status !== "done").sort((a, b) => (a.status === "doing" ? -1 : 0) - (b.status === "doing" ? -1 : 0));
+const done = JOBS.filter(j => j.status === "done");
+document.getElementById("todo").innerHTML = open.length ? open.map(card).join("") : `<p class="mk" style="font-size:24px">Board is clear. Ask Mr. McAteer what is next.</p>`;
+document.getElementById("done").innerHTML = done.map((j, i) => card(j, i + 2)).join("");
+document.getElementById("upd").textContent = UPDATED;
+const t = document.getElementById("today");
+if (TODAY && TODAY.text) t.innerHTML = `${esc(TODAY.text)}${TODAY.href ? `<br><a href="${esc(TODAY.href)}">${esc(TODAY.link || "Open")} &rarr;</a>` : ""}`;
+else t.remove();
+</script>
+</body>
+</html>

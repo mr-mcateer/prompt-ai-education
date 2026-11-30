@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug Hunt</title>
+<style>
+:root{--bg:#121416;--card:#1c1f22;--line:#30353a;--ink:#f3f3ef;--dim:#a3a8ad;--hot:#ffb000;--good:#3ddc84;--bad:#ff5a48}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:36px 0 20px;border-bottom:6px solid var(--hot)}
+h1{font-size:clamp(56px,10vw,104px);line-height:.9;margin:0;text-transform:uppercase;letter-spacing:-2px}
+.goal{font-size:clamp(22px,3vw,30px);margin:14px 0 0;max-width:820px}
+.goal b{color:var(--hot)}
+nav{display:flex;gap:10px;padding:16px 0}
+nav button{font:700 16px system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer}
+nav button.on{background:var(--hot);color:#111;border-color:var(--hot)}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--hot);margin:0 0 14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.steps li{background:var(--card);border-radius:12px;padding:16px 18px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-size:44px;font-weight:900;color:var(--hot);line-height:1}
+.roles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.role{background:var(--card);border-radius:12px;padding:16px 18px;border-top:4px solid var(--hot)}
+.role.staff{border-top-color:var(--dim)}
+.role h3{margin:0 0 4px;font-size:26px}
+.role p{margin:0;color:var(--dim)}
+.role p b{color:var(--ink)}
+.rules{display:grid;gap:12px}
+.rule{display:flex;gap:18px;align-items:baseline;background:var(--card);border-radius:12px;padding:16px 20px}
+.rule .n{font-size:40px;font-weight:900;color:var(--hot);min-width:34px}
+.rule h3{margin:0;font-size:26px}
+.rule p{margin:4px 0 0;color:var(--dim)}
+.say{color:var(--ink)!important;font-size:22px;border-left:4px solid var(--hot);padding-left:12px;margin-top:10px!important}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pts{background:var(--card);border-radius:12px;padding:6px 20px}
+.pts div{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pts div:last-child{border:0}
+.pts span{font-weight:900;min-width:58px;font-variant-numeric:tabular-nums}
+.g{color:var(--good)} .r{color:var(--bad)}
+.look{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.look div{background:var(--card);border-radius:12px;padding:14px 16px}
+.look h3{margin:0 0 4px;font-size:22px}
+.look p{margin:0;color:var(--dim);font-size:17px}
+.note{color:var(--dim);font-size:17px;margin:12px 0 0}
+/* board */
+#board{display:none;padding-bottom:40px}
+.clock{font-variant-numeric:tabular-nums;font-size:clamp(100px,22vw,240px);font-weight:900;text-align:center;line-height:1;margin:10px 0}
+.clock.low{color:var(--bad)}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.ctl button,.team button{font:700 15px system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+.ctl .go{background:var(--good);color:#111;border-color:var(--good)}
+.teams{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.team{background:var(--card);border-radius:12px;padding:14px;text-align:center;border:2px solid transparent}
+.team.lead{border-color:var(--hot)}
+.team .nm{font-weight:800}
+.team .sc{font-size:68px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.team .b{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.team .b button{font-size:13px;padding:7px 4px}
+.team .b .p{border-color:#2c6b47}.team .b .m{border-color:#7a2e27}
+.log{font-size:12px;color:var(--dim);min-height:16px;margin-top:6px}
+@media print{
+  :root{--bg:#fff;--card:#fff;--line:#999;--ink:#000;--dim:#333;--hot:#000;--good:#000;--bad:#000}
+  html,body{font-size:15px} nav,#board{display:none!important} #rules{display:block!important}
+  .steps li,.role,.rule,.pts,.look div{border:1px solid #999} section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Bug Hunt</h1>
+  <p class="goal">Your engine ran this morning. Now it has <b>two hidden faults</b>. Find them, fix them, and get it running.</p>
+</header>
+<nav>
+  <button id="tR" class="on" onclick="show('rules')">Rules</button>
+  <button id="tB" onclick="show('board')">Clock + Score</button>
+</nav>
+
+<div id="rules">
+
+<section>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li>Your team talks it over and picks what to check.</li>
+    <li>The Caller tells the Ref your guess.</li>
+    <li>The Tech checks it, without a word.</li>
+    <li>Switch jobs. Repeat until it runs.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Your team's jobs <span style="color:var(--dim);letter-spacing:0;text-transform:none">· switch every turn</span></h2>
+  <div class="roles">
+    <div class="role"><h3>Tech</h3><p><b>The only hands on the engine.</b> Can't talk. Nod, shake your head, point.</p></div>
+    <div class="role"><h3>Caller</h3><p><b>The only one who talks to the Ref.</b> Tells the Tech what to do.</p></div>
+    <div class="role"><h3>Reader</h3><p><b>Keeps track.</b> What did we check? What did it show?</p></div>
+    <div class="role"><h3>Spotter</h3><p><b>Tools and safety.</b> Hands over the tools. Says "clear" before any pull.</p></div>
+  </div>
+  <p class="note">Team of 3? The Reader is also the Spotter.</p>
+  <div class="roles" style="margin-top:12px">
+    <div class="role staff"><h3>Saboteur</h3><p>Hid the faults. <b>Off limits.</b> Don't ask him anything.</p></div>
+    <div class="role staff"><h3>Ref</h3><p>Hears every guess, watches every pull, keeps score. <b>The Ref's call is final.</b></p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Three rules</h2>
+  <div class="rules">
+    <div class="rule"><div class="n">1</div><div><h3>Call it before you touch it</h3>
+      <p>Before any hand or tool goes on the engine, the Caller tells the Ref:</p>
+      <p class="say">"We think it's ___, because ___."</p></div></div>
+    <div class="rule"><div class="n">2</div><div><h3>Only the Tech touches the engine</h3>
+      <p>Everyone else helps with words and tools.</p></div></div>
+    <div class="rule"><div class="n">3</div><div><h3>The Tech stays silent</h3>
+      <p>The team has to read what the Tech shows them and say it out loud.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Ask Bob · one coin per team</h2>
+  <div class="rule"><div class="n" style="font-size:30px">?</div><div>
+    <h3>Stuck? Spend your coin.</h3>
+    <p>Bob won't give you the answer. He'll give you a better question.</p>
+    <p>Never spend it and it's worth <b class="g">+10</b> at the end.</p></div></div>
+</section>
+
+<section>
+  <h2>Score</h2>
+  <div class="two">
+    <div class="pts">
+      <div><span class="g">+20</span>Each fault you find and fix (2 per engine)</div>
+      <div><span class="g">+30</span>It runs for 10 seconds (Ref watches the pull)</div>
+      <div><span class="g">+10</span>First team running</div>
+      <div><span class="g">+10</span>Ask Bob coin never spent</div>
+      <div><span class="g">+2</span>Every guess you call, right or wrong (max +10)</div>
+    </div>
+    <div class="pts">
+      <div><span class="r">-5</span>Breaking a rule: touched without a call, someone besides the Tech touched it, or the Tech talked</div>
+      <div><span class="r">-15</span>Looking at another team's engine, or new damage</div>
+      <div><span class="r">-20</span>Anything unsafe: a pull or spark test without the Ref, or spilled fuel left on the bench. Work stops.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Where to look</h2>
+  <div class="look">
+    <div><h3>Controls</h3><p>Switch, fuel valve, choke, oil level</p></div>
+    <div><h3>Spark</h3><p>Plug, gap 0.028 to 0.031 in, plug wire, kill wire</p></div>
+    <div><h3>Fuel</h3><p>Gas, fuel line, bowl</p></div>
+    <div><h3>Air</h3><p>Filter, intake</p></div>
+    <div><h3>Linkage</h3><p>Throttle, governor, springs</p></div>
+  </div>
+  <p class="note">Nothing inside the engine was touched. Start on the outside.</p>
+</section>
+
+</div>
+
+<div id="board">
+  <div class="clock" id="clock">28:00</div>
+  <div class="ctl">
+    <button class="go" onclick="startT()">Start</button>
+    <button onclick="pauseT()">Pause</button>
+    <button onclick="setT(28)">28:00</button>
+    <button onclick="setT(4)">4:00</button>
+    <button onclick="addT(60)">+1 min</button>
+    <button onclick="resetScores()">Reset scores</button>
+  </div>
+  <div class="teams" id="teams"></div>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.getElementById('rules').style.display=id==='rules'?'block':'none';
+  document.getElementById('board').style.display=id==='board'?'block':'none';
+  document.getElementById('tR').classList.toggle('on',id==='rules');
+  document.getElementById('tB').classList.toggle('on',id==='board');
+}
+function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var left=load('bh_left',1680),tick=null;
+function draw(){var t=Math.max(left,0),m=Math.floor(t/60),s=t%60,c=document.getElementById('clock');c.textContent=m+':'+(s<10?'0':'')+s;c.classList.toggle('low',t<=120)}
+function startT(){if(tick)return;tick=setInterval(function(){left--;if(left<=0){left=0;pauseT()}save('bh_left',left);draw()},1000)}
+function pauseT(){clearInterval(tick);tick=null}
+function setT(m){pauseT();left=m*60;save('bh_left',left);draw()}
+function addT(s){left+=s;save('bh_left',left);draw()}
+var N=5,AW=[['+20 Fault',20,'p'],['+30 Runs',30,'p'],['+10 First',10,'p'],['+10 Coin',10,'p'],['+2 Guess',2,'p'],['-5 Rule',-5,'m'],['-15 Snoop',-15,'m'],['-20 Unsafe',-20,'m']];
+var sc=load('bh_scores2',null)||Array.apply(null,Array(N)).map(function(){return{pts:0,log:[]}});
+function award(i,v,l){sc[i].pts+=v;sc[i].log.push(l);save('bh_scores2',sc);paint()}
+function undo(i){var l=sc[i].log.pop();if(!l)return;var a=AW.filter(function(x){return x[0]===l})[0];if(a)sc[i].pts-=a[1];save('bh_scores2',sc);paint()}
+function resetScores(){if(!confirm('Clear every score?'))return;sc=sc.map(function(){return{pts:0,log:[]}});save('bh_scores2',sc);paint()}
+function paint(){var top=Math.max.apply(null,sc.map(function(c){return c.pts})),h='';
+  sc.forEach(function(c,i){h+='<div class="team'+(c.pts===top&&top>0?' lead':'')+'"><div class="nm">Team '+(i+1)+'</div><div class="sc">'+c.pts+'</div><div class="b">';
+    AW.forEach(function(a){h+='<button class="'+a[2]+'" onclick="award('+i+','+a[1]+',\''+a[0]+'\')">'+a[0]+'</button>'});
+    h+='</div><button style="margin-top:6px;width:100%" onclick="undo('+i+')">Undo</button><div class="log">'+c.log.slice(-3).join(' · ')+'</div></div>'});
+  document.getElementById('teams').innerHTML=h}
+draw();paint();
+</script>
+</body>
+</html>

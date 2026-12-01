@@ -6,7 +6,7 @@
 <title>TA Project Board | CVHS Metals</title>
 <meta name="description" content="CVHS Metals and Fabrication TA project board. Pick a level, everything you need is inside.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#121614">
+<meta name="theme-color" content="#1b2420">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,16 +17,21 @@
   <nav class="top" aria-label="Site"><a href="/">&larr; promptaieducation.com</a><a href="/shapeoko/">Shapeoko cart</a></nav>
   <main class="board">
     <div class="bh"><h1>TA Projects</h1><p class="bs" id="count">CVHS Metals and Fabrication</p></div>
-    <div class="note">
-      <p id="today" hidden style="margin:0"></p>
+    <section class="msgs" aria-labelledby="msgh">
+      <h2 class="lbl" id="msgh">Messages</h2>
+      <div id="msgs"></div>
       <ul class="rules" aria-label="Before you start">
         <li>Mr. McAteer says yes before you cut, drill or buy</li>
         <li>Not sure? Stop. Ask Bob</li>
         <li>Need a part? Write a purchase request</li>
       </ul>
-    </div>
+    </section>
+    <h2 class="lbl">Levels</h2>
     <div class="wall" id="wall"><p class="empty">Loading the board&hellip;</p></div>
-    <div class="tray"></div>
+    <section class="misc" aria-labelledby="misch">
+      <h2 class="lbl" id="misch">Misc jobs</h2>
+      <ul id="misc"><li><span></span><span style="color:var(--dim)">No small jobs right now. Ask Mr. McAteer.</span><span></span></li></ul>
+    </section>
   </main>
   <p class="foot">Pick a level. Everything you need is inside. Cleared levels get an X. Mr. McAteer, CTE Metals and Fabrication, Crescent Valley High School.</p>
 </div>
@@ -37,7 +42,7 @@ function card(j){
   const n = (j.files || []).length;
   const right = done ? (j.done ? `Cleared ${esc(j.done)}` : "Cleared") : j.status === "doing" ? "In progress" : `${n} file${n === 1 ? "" : "s"}`;
   return `<a class="card${done ? " done" : ""}${j.status === "doing" ? " doing" : ""}" href="level.html?j=${encodeURIComponent(j.id)}">
-    <div class="inner">${picture(j)}<h2 class="t">${esc(j.title)}</h2><div class="m"><span class="lvl">LEVEL ${esc(j.level)}</span><span>${right}</span></div></div>${done ? X_SVG : ""}</a>`;
+    <div class="inner">${picture(j)}<h3 class="t">${esc(j.title)}</h3><div class="m"><span class="lvl">LEVEL ${esc(j.level)}</span><span>${right}</span></div></div>${done ? X_SVG : ""}</a>`;
 }
 loadJobs().then(d => {
   const jobs = d.jobs || [];
@@ -45,11 +50,14 @@ loadJobs().then(d => {
   const done = jobs.filter(j => j.status === "done").sort((a, b) => a.level - b.level);
   document.getElementById("wall").innerHTML = (open.length ? "" : `<p class="empty">Board is clear. Ask Mr. McAteer what is next.</p>`) + open.concat(done).map(card).join("");
   document.getElementById("count").textContent = `${open.length} open, ${done.length} cleared` + (d.updated ? ` · updated ${d.updated}` : "");
-  if (d.today && d.today.text) {
-    const t = document.getElementById("today");
-    t.innerHTML = `<b>HEADS UP</b>${esc(d.today.text)}` + (d.today.href ? ` <a href="${esc(d.today.href)}">${esc(d.today.link || "Open")} &rarr;</a>` : "");
-    t.hidden = false;
-  }
+  const msgs = (d.messages || []).slice(0, 3);
+  document.getElementById("msgs").innerHTML = msgs.length ? msgs.map(m => `<div class="msg"><time>${fmtDate(m.date)}</time><p>${esc(m.text)}${m.href ? ` <a href="${esc(m.href)}">${esc(m.link || "Open")}</a>` : ""}</p></div>`).join("")
+    : `<div class="msg"><time></time><p style="color:var(--dim)">No messages.</p></div>`;
+  const misc = (d.misc || []).slice().sort((a, b) => (a.status === "done") - (b.status === "done"));
+  if (misc.length) document.getElementById("misc").innerHTML = misc.map(x => {
+    const dn = x.status === "done";
+    return `<li class="${dn ? "done" : ""}"><span class="box">${dn ? "&#10003;" : ""}</span><span>${esc(x.text)}</span><small>${dn ? (x.done ? fmtDate(x.done) : "Done") : ""}</small></li>`;
+  }).join("");
   document.querySelectorAll(".card.done").forEach(c => c.addEventListener("touchstart", () => c.classList.add("lit"), { passive: true }));
 }).catch(() => {
   document.getElementById("wall").innerHTML = `<p class="empty">The board did not load. Refresh, or ask Mr. McAteer.</p>`;

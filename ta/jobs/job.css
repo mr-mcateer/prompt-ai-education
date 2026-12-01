@@ -1,0 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500&display=swap");
+:root{--bg:#fff;--soft:#f5f5f7;--line:#e8e8ed;--ink:#1d1d1f;--dim:#6e6e73;--accent:#0071e3}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--soft:#1d1d1f;--line:#3a3a3c;--ink:#f5f5f7;--dim:#aeaeb2;--accent:#2997ff}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif;padding:24px 16px 48px;-webkit-font-smoothing:antialiased}
+.sheet{max-width:760px;margin:0 auto}
+.back{color:var(--accent);font-weight:600;text-decoration:none;font-size:14px}
+h1{font:500 clamp(28px,5vw,40px)/1.1 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin:22px 0 8px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:34px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lead{color:var(--dim);margin:0 0 16px}
+.stop{background:var(--soft);border-left:4px solid #f5a623;border-radius:10px;padding:14px 18px;margin:20px 0}
+ol,ul{padding-left:22px;margin:6px 0} li{margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);font-weight:600}
+th.w{width:26%}
+.sign{margin-top:32px;border-top:1px dashed var(--dim);padding-top:14px;font-weight:600}
+@media (max-width:560px){body{padding:14px 16px 32px}table{font-size:14px}th,td{padding:8px 4px}}
+@media print{body{background:#fff;color:#000;padding:0}.back{display:none}}

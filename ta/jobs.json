@@ -1,0 +1,31 @@
+{
+  "_how": "One entry per job. status: next | doing | done. href: a PDF in files/, a job page in jobs/, or any link. img: picture of page 1 in img/ (land: true for a wide sheet). No img: the card shows the checklist in lines. Done: set status to done and done to MM.DD.YYYY. The homepage reads this file too.",
+  "updated": "11.30.2026",
+  "today": {
+    "text": "Tue 12.1: Bug Hunt in P3 Small Engines. Ref and Saboteur cards are with Mr. McAteer.",
+    "href": "../bug-hunt/",
+    "link": "Open the game page"
+  },
+  "jobs": [
+    { "title": "Fix the damaged compressor hose", "sub": "Find it, measure it, pick repair or replace, leak test.",
+      "status": "next", "href": "jobs/compressor-hose.html",
+      "lines": ["Lock out, bleed to 0 psi", "Find the damage", "Measure ID, length, fittings", "Repair or replace", "Soapy water leak test"] },
+    { "title": "Powder booth drop catch", "sub": "16 ga tray, one blank, four bends, no welds.",
+      "status": "next", "href": "files/powder-booth-drop-tray.pdf", "img": "img/powder-booth-drop-tray.png" },
+    { "title": "Oven room racks", "sub": "Two bracket racks with lift-off oven bars, plus the card board. 8 steps.",
+      "status": "next", "href": "files/oven-rack-wall-packet.pdf", "img": "img/oven-rack-wall-packet.png", "land": true },
+    { "title": "Airbrush booth cart: measure for it", "sub": "The cart is drawn. It needs real numbers before anything is cut.",
+      "status": "next", "href": "jobs/booth-cart-measure.html",
+      "lines": ["Collar OD and length", "Plywood thickness", "Caster height, bolt holes", "Fan and compressor", "Brake capacity"] },
+    { "title": "Shapeoko hold-downs", "sub": "Aluminum fence bars, clamp bars and cam discs. Four drawing sheets. Bob checks each part.",
+      "status": "next", "href": "files/shapeoko-hold-downs.pdf", "img": "img/shapeoko-hold-downs.png", "land": true },
+    { "title": "Plasma cut the Shapeoko parts", "sub": "Cut-ready files and the material for each part are coming. Do not draw or post anything yourself.",
+      "status": "next", "href": "../shapeoko/",
+      "lines": ["Files ready from Mr. McAteer", "Right material on the table", "Run the file as given", "Deburr and count parts"] },
+
+    { "title": "Grinder racks", "status": "done", "done": "" },
+    { "title": "Old powder oven removed", "status": "done", "done": "" },
+    { "title": "Powder coating oven cart", "sub": "Designed, fabricated, welded.", "status": "done", "done": "09.15.2026" },
+    { "title": "TIG consumables on the welding benches", "status": "done", "done": "" }
+  ]
+}

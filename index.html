@@ -68,7 +68,8 @@
     [data-theme="dark"] .course-card,
     [data-theme="dark"] .parent-card,
     [data-theme="dark"] .stat-card,
-    [data-theme="dark"] .also-card {
+    [data-theme="dark"] .also-card,
+    [data-theme="dark"] .shop-board__inner {
       border: 1px solid var(--gray-100);
     }
     [data-theme="dark"] .audience-tab.active {
@@ -905,6 +906,24 @@
       color: var(--white);
     }
     [data-theme="dark"] .rule-band small { color: var(--gray-600); opacity: 1; }
+    /* ===== SHOP BOARD STRIP (reads ta/jobs.json) ===== */
+    .shop-board { margin-top: 56px; }
+    .shop-board__inner { background: var(--white); border-radius: var(--radius-lg); padding: 28px 32px; display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 20px 40px; align-items: center; }
+    .shop-board__eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-600); display: flex; align-items: center; gap: 8px; }
+    .shop-board__eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 4px rgba(52,199,89,.18); }
+    .shop-board h3 { font-size: 1.6rem; margin: 8px 0 6px; color: var(--gray-800); }
+    .shop-board__count { font-size: 15px; color: var(--gray-600); }
+    .shop-board__jobs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .shop-board__jobs a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--gray-800); background: var(--gray-50); border-radius: 999px; padding: 7px 14px; transition: background .2s var(--ease-out); }
+    .shop-board__jobs a:hover { background: var(--gray-100); color: var(--gray-800); }
+    .shop-board__jobs a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--warning); flex: none; }
+    .shop-board__jobs a.is-doing::before { background: var(--accent); }
+    .shop-board .agenda-card__link { grid-column: 2; padding-top: 0; }
+    @media (max-width: 720px) {
+      .shop-board { margin-top: 40px; }
+      .shop-board__inner { grid-template-columns: 1fr; padding: 22px 20px; }
+      .shop-board .agenda-card__link { grid-column: 1; }
+    }
   </style>
   <script>(function(){var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
 </head>
@@ -1026,7 +1045,7 @@
               </div>
             </div>
             <a class="agenda-card__link" href="shapeoko/">
-              The Shapeoko table: a CNC cart drawn in full, not cut yet
+              The Shapeoko cart: 11 plywood parts and 19 plasma-cut steel pieces
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </a>
           </div>
@@ -1067,6 +1086,33 @@
         </div>
 
       </div>
+
+      <!-- Shop board: live from ta/jobs.json, falls back to the plain link -->
+      <div class="container--wide shop-board reveal" aria-labelledby="shop-board-h">
+        <div class="shop-board__inner">
+          <div>
+            <span class="shop-board__eyebrow">In the shop now</span>
+            <h3 id="shop-board-h">The TA job board</h3>
+            <p class="shop-board__count" id="shop-board-count">Real shop jobs our TAs build, fix and finish.</p>
+          </div>
+          <ul class="shop-board__jobs" id="shop-board-jobs"></ul>
+          <a class="agenda-card__link" href="ta/">
+            Open the TA board
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+      <script>
+        fetch('ta/jobs.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+          var jobs = d.jobs || [], open = jobs.filter(function (j) { return j.status !== 'done'; }), done = jobs.length - open.length;
+          var esc = function (x) { return String(x || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+          var link = function (h) { return !h ? 'ta/' : /^(https?:|\/)/.test(h) ? h : h.indexOf('../') === 0 ? h.slice(3) : 'ta/' + h; };
+          document.getElementById('shop-board-jobs').innerHTML = open.map(function (j) {
+            return '<li><a' + (j.status === 'doing' ? ' class="is-doing"' : '') + ' href="' + esc(link(j.href)) + '">' + esc(j.title) + '</a></li>';
+          }).join('');
+          document.getElementById('shop-board-count').textContent = open.length + ' open, ' + done + ' done' + (d.updated ? '. Updated ' + d.updated + '.' : '.');
+        }).catch(function () {});
+      </script>
     </section>
 
     <!-- ===== THE RULE ===== -->
@@ -1308,6 +1354,7 @@
           <a href="#courses">Courses</a>
           <a href="#agenda">Daily Agenda</a>
           <a href="/bobs-corner/">Bob's Corner</a>
+          <a href="/shapeoko/">Shapeoko Cart</a>
           <a href="#parents">For Parents</a>
           <a href="mailto:andy.mcateer@corvallis.k12.or.us">Contact</a>
         </div>

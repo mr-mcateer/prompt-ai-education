@@ -1,4 +1,4 @@
-// Shared by the TA board and the level page: chalk icons, the rough-chalk filter, helpers.
+// Shared by the TA board and the level page: line icons and helpers.
 const ICONS = {
   hose: '<ellipse cx="28" cy="34" rx="20" ry="15"/><ellipse cx="28" cy="34" rx="13" ry="9.5"/><ellipse cx="28" cy="34" rx="6.5" ry="4.5"/><path d="M47 30h6v8h-6"/><path d="M53 34h6"/>',
   tray: '<path d="M6 24l26-10 26 10-26 10z"/><path d="M6 24v12l26 12 26-12V24"/><path d="M32 34v14"/><path d="M14 27l18 7 18-7"/>',
@@ -11,12 +11,11 @@ const ICONS = {
   tig: '<path d="M6 46l24-14"/><path d="M30 32l9-5 4 6-9 5z"/><path d="M43 33l5 7"/><path d="M58 10L36 54"/><path d="M44 48c3 1 6 1 9-1"/><path d="M47 52l1 4M52 50l3 3"/>',
   job: '<rect x="14" y="8" width="36" height="48" rx="2"/><path d="M22 20h20M22 28h20M22 36h14"/>'
 };
-const X_SVG = '<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 10 Q50 52 89 91"/><path d="M90 12 Q48 50 10 88"/></svg>';
+const X_SVG = '<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L100 100M100 0L0 100"/></svg>';
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const icon = name => `<svg viewBox="0 0 64 64" class="ico" aria-hidden="true">${ICONS[name] || ICONS.job}</svg>`;
 const picture = j => `<div class="pic">${j.img
-  ? `<div class="polaroid${j.land ? " land" : ""}"><img src="${esc(j.img)}" alt="${esc(j.title)}" loading="lazy"></div>`
+  ? `<img class="photo${j.land ? " land" : ""}" src="${esc(j.img)}" alt="${esc(j.title)}" loading="lazy">`
   : icon(j.icon)}</div>`;
-document.body.insertAdjacentHTML("afterbegin",
-  '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></svg>');
 const loadJobs = () => fetch("jobs.json", { cache: "no-cache" }).then(r => r.json());
+const fmtDate = s => { const m = /^(\d{1,2})\.(\d{1,2})/.exec(s || ""); return m ? `${+m[1]}.${+m[2]}` : esc(s); };

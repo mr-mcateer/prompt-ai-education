@@ -1,11 +1,15 @@
 {
- "_how": "One entry per job. id: short slug, the level page is level.html?j=id. level: number shown as LEVEL n. status: next | doing | done (done also sets done to MM.DD.YYYY). icon: chalk picture (hose tray rack cart cnc torch oven grinder tig) used when there is no img. img: photo or page-1 picture in img/ (land: true for a wide sheet). files: tiles on the level page, each {kind, label, href}. steps: checklist on the level page. The homepage reads this file too.",
+ "_how": "One entry per job. id: short slug, the level page is level.html?j=id. level: number shown as LEVEL n. status: next | doing | done (done also sets done to MM.DD.YYYY). icon: chalk picture (hose tray rack cart cnc torch oven grinder tig) used when there is no img. img: photo or page-1 picture in img/ (land: true for a wide sheet). files: tiles on the level page, each {kind, label, href}. steps: checklist on the level page. messages: the message board at the top, newest first, 1 to 3 notes {date MM.DD.YYYY, text, optional href + link}. misc: small jobs with no level page {text, status open | done, done date}. The homepage reads this file too.",
  "updated": "11.30.2026",
- "today": {
-  "text": "Tue 12.1: Bug Hunt in P3 Small Engines. Ref and Saboteur cards are with Mr. McAteer.",
-  "href": "../bug-hunt/",
-  "link": "Open the game page"
- },
+ "messages": [
+  {
+   "date": "12.01.2026",
+   "text": "Tue 12.1: Bug Hunt in P3 Small Engines. Ref and Saboteur cards are with Mr. McAteer.",
+   "href": "../bug-hunt/",
+   "link": "Open the game page"
+  }
+ ],
+ "misc": [],
  "jobs": [
   {
    "id": "compressor-hose",

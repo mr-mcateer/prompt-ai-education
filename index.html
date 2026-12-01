@@ -1108,7 +1108,7 @@
           var esc = function (x) { return String(x || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
           var link = function (h) { return !h ? 'ta/' : /^(https?:|\/)/.test(h) ? h : h.indexOf('../') === 0 ? h.slice(3) : 'ta/' + h; };
           document.getElementById('shop-board-jobs').innerHTML = open.map(function (j) {
-            return '<li><a' + (j.status === 'doing' ? ' class="is-doing"' : '') + ' href="' + esc(link(j.href)) + '">' + esc(j.title) + '</a></li>';
+            return '<li><a' + (j.status === 'doing' ? ' class="is-doing"' : '') + ' href="' + esc(j.id ? 'ta/level.html?j=' + encodeURIComponent(j.id) : link(j.href)) + '">' + esc(j.title) + '</a></li>';
           }).join('');
           document.getElementById('shop-board-count').textContent = open.length + ' open, ' + done + ' done' + (d.updated ? '. Updated ' + d.updated + '.' : '.');
         }).catch(function () {});
@@ -1355,6 +1355,7 @@
           <a href="#agenda">Daily Agenda</a>
           <a href="/bobs-corner/">Bob's Corner</a>
           <a href="/shapeoko/">Shapeoko Cart</a>
+          <a href="/ta/">TA Board</a>
           <a href="#parents">For Parents</a>
           <a href="mailto:andy.mcateer@corvallis.k12.or.us">Contact</a>
         </div>

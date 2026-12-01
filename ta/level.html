@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level | TA Projects | CVHS Metals</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121614">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chalk.css">
+</head>
+<body>
+<div class="page">
+  <nav class="top" aria-label="Board"><a href="./">&larr; All levels</a><a href="/">promptaieducation.com</a></nav>
+  <main class="board"><div id="lv"><p class="empty">Loading&hellip;</p></div><div class="tray"></div></main>
+  <p class="foot">Mr. McAteer says yes before you cut, drill or buy. Not sure? Stop. Ask Bob.</p>
+</div>
+<script src="chalk.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("j");
+const KEY = "ta-steps-" + id;
+loadJobs().then(d => {
+  const j = (d.jobs || []).find(x => x.id === id);
+  const box = document.getElementById("lv");
+  if (!j) { box.innerHTML = `<p class="empty">No level by that name. <a href="./">Back to the board</a>.</p>`; return; }
+  document.title = `Level ${j.level}: ${j.title} | TA Projects`;
+  const done = j.status === "done";
+  let ticks = []; try { ticks = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  const files = (j.files || []).map(f => `<a class="file" href="${esc(f.href)}"${/\.pdf$/i.test(f.href) ? ' target="_blank" rel="noopener"' : ""}><b>${esc(f.kind)}</b>${esc(f.label)}</a>`).join("");
+  const steps = (j.steps || []).map((s, i) => `<li><label><input type="checkbox" data-i="${i}"${ticks.includes(i) ? " checked" : ""}><span>${esc(s)}</span></label></li>`).join("");
+  const state = done ? `<p class="state cleared">Cleared${j.done ? " " + esc(j.done) : ""}</p>`
+    : `<p class="state">${j.status === "doing" ? "In progress" : "Open"}. Ask Mr. McAteer before you start.</p>`;
+  box.innerHTML = `<div class="lv">${picture(j)}<div>
+    <span class="lvl">LEVEL ${esc(j.level)}</span><h1>${esc(j.title)}</h1>
+    ${j.sub ? `<p class="goal">${esc(j.sub)}</p>` : ""}${state}
+    ${files ? `<h2>Files</h2><div class="files">${files}</div>` : ""}
+    ${steps ? `<h2>Steps</h2><ul class="steps">${steps}</ul><p class="small">Ticks stay on this device only.</p>` : ""}
+  </div></div>`;
+  box.querySelectorAll(".steps input").forEach(c => c.addEventListener("change", () => {
+    const on = [...box.querySelectorAll(".steps input:checked")].map(x => +x.dataset.i);
+    try { localStorage.setItem(KEY, JSON.stringify(on)); } catch (e) {}
+  }));
+}).catch(() => { document.getElementById("lv").innerHTML = `<p class="empty">This level did not load. Refresh, or ask Mr. McAteer.</p>`; });
+</script>
+</body>
+</html>

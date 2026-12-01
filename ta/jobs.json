@@ -12,7 +12,7 @@
    "level": 5,
    "title": "Fix the damaged compressor hose",
    "sub": "Find it, measure it, pick repair or replace, leak test.",
-   "status": "next",
+   "status": "done",
    "icon": "hose",
    "files": [
     {
@@ -27,7 +27,8 @@
     "Measure ID, length, fittings",
     "Repair or replace",
     "Soapy water leak test"
-   ]
+   ],
+   "done": "11.30.2026"
   },
   {
    "id": "drop-catch",

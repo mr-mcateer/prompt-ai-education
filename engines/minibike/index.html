@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Small Engines and Metals team build: a mini bike frame for the Predator 212.">
+<title>212 Mini Bike Build</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+body{margin:0}
+
+/* Layout: shop drawing sheet. Wide title block up top, the frame drawing as the centerpiece, then a week-by-week strip like a build traveler. */
+:root{
+  --bg:#edf0f4; --surface:#ffffff; --fg:#131d27; --muted:#55636f; --line:#c5cdd6;
+  --dye:#1b49b8;      /* layout-fluid blue: frame steel, links, emphasis */
+  --hot:#c2470a;      /* gates and locked rules */
+  --hot-soft:#fbe6d8; --dye-soft:#dfe7fa;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e141a; --surface:#172029; --fg:#e7ecf1; --muted:#9aa8b5; --line:#2c3945;
+  --dye:#7fa6ff; --hot:#ff9450; --hot-soft:#3a2416; --dye-soft:#1a2a4d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --surface:#172029; --fg:#e7ecf1; --muted:#9aa8b5; --line:#2c3945;
+  --dye:#7fa6ff; --hot:#ff9450; --hot-soft:#3a2416; --dye-soft:#1a2a4d; color-scheme:dark}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800}
+h1 em{font-style:normal;color:var(--dye)}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:700}
+h3{font-size:1.35rem;font-weight:700}
+p{margin:0;max-width:65ch}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:20px}
+.lede{font-size:1.25rem;color:var(--fg)}
+
+/* title block */
+.hero{gap:22px;border-bottom:3px solid var(--fg);padding-bottom:28px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:2px solid var(--fg);background:var(--surface)}
+.specs div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.specs b{display:block;font-family:var(--mono);font-size:1.3rem;font-weight:700;font-variant-numeric:tabular-nums}
+.specs span{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* drawing */
+.sheet{background:var(--surface);border:2px solid var(--fg);padding:12px}
+.sheet svg{display:block;width:100%;height:auto}
+.tire{fill:none;stroke:var(--fg);stroke-width:16}
+.rim{fill:none;stroke:var(--muted);stroke-width:3}
+.tube{fill:none;stroke:var(--dye);stroke-width:10;stroke-linecap:round}
+.fork{fill:none;stroke:var(--muted);stroke-width:7;stroke-linecap:round}
+.head{fill:none;stroke:var(--fg);stroke-width:15;stroke-linecap:butt}
+.chain{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-dasharray:5 4}
+.block{fill:var(--bg);stroke:var(--fg);stroke-width:3}
+.plate{fill:var(--hot);stroke:none}
+.solid{fill:var(--fg);stroke:none}
+.ground{stroke:var(--fg);stroke-width:2;fill:none}
+.dim{stroke:var(--muted);stroke-width:1.5;fill:none}
+.badge circle{fill:var(--dye);stroke:none}
+.badge.lock circle{fill:var(--hot)}
+.badge text{fill:var(--surface);font-family:var(--mono);font-weight:700;font-size:17px;text-anchor:middle}
+.lbl{fill:var(--fg);font-family:var(--mono);font-size:15px;font-weight:700}
+.lblm{fill:var(--muted);font-family:var(--mono);font-size:13px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 28px;list-style:none;margin:0;padding:0}
+.legend li{display:flex;gap:12px;align-items:baseline;min-width:0}
+.key{flex:none;width:1.8em;height:1.8em;border-radius:50%;background:var(--dye);color:var(--surface);font-family:var(--mono);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.key.lock{background:var(--hot)}
+.legend small{display:block;color:var(--muted);font-size:.9rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.two>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;background:var(--surface);border:2px solid var(--fg);padding:20px}
+.calc>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{display:flex;justify-content:space-between;font-weight:600}
+.field output{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--dye)}
+input[type=range]{width:100%;accent-color:var(--dye)}
+input[type=range]:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.readout{justify-content:center;border-left:3px solid var(--fg);padding-left:20px}
+.mph{font-family:var(--display);font-weight:800;font-size:clamp(4rem,12vw,6.5rem);line-height:.9;font-variant-numeric:tabular-nums}
+.mph small{font-size:.3em;color:var(--muted);margin-left:.2em}
+.ratio{font-family:var(--mono);font-weight:700}
+.verdict{padding:8px 12px;font-weight:600;background:var(--dye-soft)}
+.verdict.warn{background:var(--hot-soft);color:var(--hot)}
+@media (max-width:640px){.readout{border-left:0;border-top:3px solid var(--fg);padding:16px 0 0}}
+
+/* traveler */
+.weeks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:2px solid var(--fg);border-left:2px solid var(--fg)}
+.weeks li{border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.wk{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;color:var(--muted)}
+.weeks p{font-size:.95rem;color:var(--muted)}
+.gate{margin-top:auto;font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--hot);padding-top:8px;border-top:1px dashed var(--line)}
+
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px}
+.rules li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;min-width:0}
+.rules li::before{content:"";flex:none;width:12px;height:12px;margin-top:.45em;background:var(--hot)}
+.rules b{display:block}
+.rules span{color:var(--muted);font-size:.95rem}
+ol.first{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;max-width:65ch}
+ol.first li::marker{font-family:var(--mono);font-weight:700;color:var(--dye)}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<p class="eyebrow"><a href="/" style="color:inherit">&larr; Mr. McAteer, CVHS</a></p>
+
+<section class="hero">
+  <div class="eyebrow">Small Engines + Metals &middot; 8 week team build</div>
+  <h1>The engine runs.<br>Now build <em>the bike.</em></h1>
+  <p class="lede">You rebuilt a Predator 212. Right now it is a 37 pound paperweight on a bench. Your team is going to design, cut, jig and weld a mini bike frame around it, rolling on wheels and forks you scavenge yourselves.</p>
+  <div class="specs" aria-label="Predator 212 specs">
+    <div><b>212 cc</b><span>displacement</span></div>
+    <div><b>6.5 hp</b><span>stock</span></div>
+    <div><b>3600</b><span>rpm governed</span></div>
+    <div><b>3/4 in</b><span>keyed shaft</span></div>
+    <div><b>37 lb</b><span>dry weight</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">The design</div>
+  <h2>One base frame. Your numbers.</h2>
+  <p>Every team builds the same proven layout from 1 inch square tube. No bender needed. Every cut is straight or mitered on the saw. What changes is the size, because no two teams will find the same wheels or the same fork. You measure your parts, you set the blue numbers, and your frame is yours.</p>
+  <div class="sheet">
+    <svg viewBox="0 0 800 420" role="img" aria-label="Side view of the mini bike frame with lettered dimensions A through G">
+      <line class="ground" x1="30" y1="350" x2="770" y2="350"/>
+      <!-- wheels -->
+      <circle class="tire" cx="170" cy="280" r="62"/><circle class="rim" cx="170" cy="280" r="40"/>
+      <circle class="tire" cx="630" cy="280" r="62"/><circle class="rim" cx="630" cy="280" r="40"/>
+      <!-- chain + sprocket -->
+      <circle class="chain" cx="170" cy="280" r="30"/>
+      <line class="chain" x1="170" y1="250" x2="330" y2="250"/><line class="chain" x1="170" y1="310" x2="330" y2="274"/>
+      <!-- fork + bars -->
+      <line class="fork" x1="630" y1="280" x2="543" y2="102"/>
+      <path class="fork" d="M543 102 L528 68 M512 68 L540 68"/>
+      <!-- frame -->
+      <path class="tube" d="M250 300 L490 300 M490 300 L570 176 M196 165 L430 165 M430 165 L552 124 M250 300 L250 165 M250 300 L170 280 M196 165 L170 280"/>
+      <line class="head" x1="576" y1="170" x2="549" y2="114"/>
+      <!-- engine -->
+      <rect class="block" x="312" y="178" width="92" height="28" rx="9"/>
+      <rect class="block" x="300" y="205" width="130" height="87" rx="6"/>
+      <circle class="block" cx="330" cy="262" r="13"/>
+      <text class="lbl" x="382" y="256" text-anchor="middle">212</text>
+      <rect class="plate" x="288" y="292" width="154" height="7"/>
+      <rect class="plate" x="157" y="267" width="26" height="26" rx="3"/>
+      <circle class="solid" cx="170" cy="280" r="5"/><circle class="solid" cx="630" cy="280" r="5"/>
+      <!-- seat -->
+      <rect class="solid" x="202" y="144" width="200" height="17" rx="8"/>
+      <!-- wheelbase dim -->
+      <path class="dim" d="M170 368 V392 M630 368 V392 M170 384 H630"/>
+      <text class="lbl" x="400" y="408" text-anchor="middle">wheelbase 36 to 42 in</text>
+      <!-- seat height dim -->
+      <path class="dim" d="M52 144 H196 M60 144 V350"/>
+      <text class="lblm" x="68" y="200">seat</text><text class="lblm" x="68" y="216">height</text>
+      <!-- rake -->
+      <path class="dim" d="M576 170 V92" stroke-dasharray="4 4"/>
+      <text class="lblm" x="584" y="92">rake 26&deg;</text>
+      <!-- badges -->
+      <g class="badge"><circle cx="400" cy="372" r="13"/><text x="400" y="378">A</text></g>
+      <g class="badge"><circle cx="108" cy="318" r="13"/><text x="108" y="324">B</text></g>
+      <g class="badge"><circle cx="692" cy="318" r="13"/><text x="692" y="324">C</text></g>
+      <g class="badge"><circle cx="622" cy="212" r="13"/><text x="622" y="218">D</text></g>
+      <g class="badge"><circle cx="60" cy="250" r="13"/><text x="60" y="256">E</text></g>
+      <g class="badge"><circle cx="216" cy="268" r="13"/><text x="216" y="274">F</text></g>
+      <g class="badge lock"><circle cx="365" cy="322" r="13"/><text x="365" y="328">G</text></g>
+      <g class="badge lock"><circle cx="540" cy="150" r="13"/><text x="540" y="156">H</text></g>
+    </svg>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Your team sets these</h3>
+      <ul class="legend">
+        <li><span class="key">A</span><div>Wheelbase<small>Axle to axle. Short turns quick, long rides steady.</small></div></li>
+        <li><span class="key">B</span><div>Rear tire and hub<small>Diameter, hub width, axle size. Sets how wide the frame is.</small></div></li>
+        <li><span class="key">C</span><div>Front tire<small>Has to match the fork you found.</small></div></li>
+        <li><span class="key">D</span><div>Fork length<small>Axle to the bottom of the head tube. Sets how tall the front sits.</small></div></li>
+        <li><span class="key">E</span><div>Seat height<small>Fit it to your tallest and shortest rider.</small></div></li>
+        <li><span class="key">F</span><div>Sprocket and chain<small>Tooth count sets your top speed. See the calculator.</small></div></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Locked for every team</h3>
+      <ul class="legend">
+        <li><span class="key lock">G</span><div>Engine plate<small>3/16 in steel, slotted for the 212 bolt pattern so the chain can be tensioned.</small></div></li>
+        <li><span class="key lock">H</span><div>Head tube at 26&deg;<small>The steering angle that keeps a mini bike from wobbling. Cut from your donor frame.</small></div></li>
+        <li><span class="key lock">&bull;</span><div>1 in square tube, 14 gauge<small>Miters on the saw, flat on the jig, easy MIG fit-up.</small></div></li>
+        <li><span class="key lock">&bull;</span><div>4 in ground clearance, minimum<small>Measured under the lowest rail with a rider on it.</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Gearing</div>
+  <h2>How fast is your sprocket?</h2>
+  <p>The engine tops out at 3600 rpm. The clutch, the rear sprocket and the tire decide what that turns into at the ground. Slide the numbers to match the parts your team found.</p>
+  <div class="calc">
+    <div>
+      <div class="field"><label for="clutch">Clutch teeth <output id="clutchOut">10</output></label>
+        <input id="clutch" type="range" min="9" max="14" step="1" value="10"></div>
+      <div class="field"><label for="sprocket">Rear sprocket teeth <output id="sprocketOut">60</output></label>
+        <input id="sprocket" type="range" min="30" max="80" step="1" value="60"></div>
+      <div class="field"><label for="tire">Rear tire diameter <output id="tireOut">15 in</output></label>
+        <input id="tire" type="range" min="9" max="21" step="0.5" value="15"></div>
+    </div>
+    <div class="readout">
+      <div class="mph"><span id="mph">27</span><small>mph</small></div>
+      <div class="ratio">Ratio <span id="ratio">6.0</span> : 1 at 3600 rpm</div>
+      <div class="verdict" id="verdict">Solid for a clutch drive.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">The plan</div>
+  <h2>8 weeks. 5 gates.</h2>
+  <p>A gate is an inspection. Your team does not move past it until it is signed. That is how real fab shops keep a bad measurement from turning into a bad weld.</p>
+  <ol class="weeks">
+    <li><span class="wk">WEEK 1</span><h3>Scavenge and measure</h3><p>Pick roles. Hunt donor wheels, forks and drive parts. Measure everything onto the donor sheet.</p><span class="gate">GATE 1 &middot; donor sheet signed</span></li>
+    <li><span class="wk">WEEK 2</span><h3>Full size layout</h3><p>Tape the side view on the table at real size. Set the real wheels, fork and engine on it. Sit on a stool where the seat goes.</p><span class="gate">GATE 2 &middot; design review</span></li>
+    <li><span class="wk">WEEK 3</span><h3>Cut list and jig</h3><p>Turn the layout into a cut list. Cut every tube. Build a flat jig so both sides of the frame come out as twins.</p></li>
+    <li><span class="wk">WEEK 4</span><h3>Tack the side frames</h3><p>Fit and tack two matching side frames on the jig. Tacks only. Stack them and check they match.</p><span class="gate">GATE 3 &middot; twin and square check</span></li>
+    <li><span class="wk">WEEK 5</span><h3>Join and weld out</h3><p>Cross members, head tube, axle plates. Then finish welds in the right order so the frame stays straight.</p><span class="gate">GATE 4 &middot; weld inspection</span></li>
+    <li><span class="wk">WEEK 6</span><h3>Mounts</h3><p>Engine plate, brake, foot pegs, seat pan, chain guard. Line the clutch up dead straight with the sprocket.</p></li>
+    <li><span class="wk">WEEK 7</span><h3>Rolling chassis</h3><p>Wheels on, chain on, throttle and kill switch wired. It rolls, it steers, it stops.</p><span class="gate">GATE 5 &middot; safety inspection</span></li>
+    <li><span class="wk">WEEK 8</span><h3>Fire it</h3><p>First start on the stand with the rear wheel in the air. Tune, fix, paint, show it off.</p></li>
+  </ol>
+</section>
+
+<section>
+  <div class="eyebrow">Not up for debate</div>
+  <h2>Rules that do not bend</h2>
+  <ul class="rules">
+    <li><div><b>A brake that locks the rear wheel</b><span>No brake, no chain. The engine does not get connected to a wheel that cannot be stopped.</span></div></li>
+    <li><div><b>Kill switch at the grip</b><span>You can shut it off without letting go of the bars.</span></div></li>
+    <li><div><b>Chain and clutch guard</b><span>A spinning clutch takes fingers and pant legs. It gets covered.</span></div></li>
+    <li><div><b>First start is on the stand</b><span>Rear wheel off the ground, nobody on the seat, everyone clear of the chain side.</span></div></li>
+    <li><div><b>Donor parts get inspected</b><span>Cracked forks, bent rims and dry rotted tires go back in the scrap bin.</span></div></li>
+    <li><div><b>Welds get signed before paint</b><span>Paint hides cracks. Inspection comes first.</span></div></li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow">Start here</div>
+  <h2>Week 1, day 1</h2>
+  <ol class="first">
+    <li>Get in your team of 3 or 4 and name it.</li>
+    <li>Pick roles: Crew Chief, Layout, Fab Lead, Drivetrain. Everybody still cuts and welds.</li>
+    <li>Pull your <a href="212_Mini_Bike_Team_Packet.pdf" style="color:var(--dye)">team packet</a> and read the donor sheet so you know what to hunt for.</li>
+    <li>Go find parts. Start with wheels. The whole frame gets sized around them.</li>
+  </ol>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var c=document.getElementById('clutch'),s=document.getElementById('sprocket'),t=document.getElementById('tire');
+  function run(){
+    var ct=+c.value,st=+s.value,d=+t.value,ratio=st/ct;
+    var mph=3600/ratio*Math.PI*d/1056;
+    document.getElementById('clutchOut').textContent=ct;
+    document.getElementById('sprocketOut').textContent=st;
+    document.getElementById('tireOut').textContent=d+' in';
+    document.getElementById('mph').textContent=Math.round(mph);
+    document.getElementById('ratio').textContent=ratio.toFixed(1);
+    var v=document.getElementById('verdict'),msg,warn=false;
+    if(ratio<5){msg='Geared too tall. The clutch will slip and cook before it gets moving.';warn=true}
+    else if(ratio<5.8){msg='Borderline. Fine for a light rider on flat ground, hard on the clutch.';warn=true}
+    else if(ratio<=7.5){msg='Solid for a clutch drive.'}
+    else{msg='Lots of pull off the line, lower top speed. Easy on the clutch.'}
+    if(mph>30){msg+=' That is faster than this frame is built for.';warn=true}
+    v.textContent=msg;v.className='verdict'+(warn?' warn':'');
+  }
+  [c,s,t].forEach(function(el){el.addEventListener('input',run)});run();
+})();
+</script>
+</body>
+</html>

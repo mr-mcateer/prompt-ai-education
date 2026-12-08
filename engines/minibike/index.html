@@ -58,6 +58,7 @@ section{display:flex;flex-direction:column;gap:20px}
 .chain{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-dasharray:5 4}
 .block{fill:var(--bg);stroke:var(--fg);stroke-width:3}
 .plate{fill:var(--hot);stroke:none}
+.xm{fill:var(--surface);stroke:var(--dye);stroke-width:2.5}
 .solid{fill:var(--fg);stroke:none}
 .ground{stroke:var(--fg);stroke-width:2;fill:none}
 .dim{stroke:var(--muted);stroke-width:1.5;fill:none}
@@ -112,7 +113,7 @@ ol.first li::marker{font-family:var(--mono);font-weight:700;color:var(--dye)}
 <p class="eyebrow"><a href="/" style="color:inherit">&larr; Mr. McAteer, CVHS</a></p>
 
 <section class="hero">
-  <div class="eyebrow">Small Engines + Metals &middot; 8 week team build</div>
+  <div class="eyebrow">Small Engines + Metals &middot; team build, December to June</div>
   <h1>The engine runs.<br>Now build <em>the bike.</em></h1>
   <p class="lede">You rebuilt a Predator 212. Right now it is a 37 pound paperweight on a bench. Your team is going to design, cut, jig and weld a mini bike frame around it, rolling on wheels and forks you scavenge yourselves.</p>
   <div class="specs" aria-label="Predator 212 specs">
@@ -132,45 +133,44 @@ ol.first li::marker{font-family:var(--mono);font-weight:700;color:var(--dye)}
     <svg viewBox="0 0 800 420" role="img" aria-label="Side view of the mini bike frame with lettered dimensions A through G">
       <line class="ground" x1="30" y1="350" x2="770" y2="350"/>
       <!-- wheels -->
-      <circle class="tire" cx="170" cy="280" r="62"/><circle class="rim" cx="170" cy="280" r="40"/>
-      <circle class="tire" cx="630" cy="280" r="62"/><circle class="rim" cx="630" cy="280" r="40"/>
+      <circle class="tire" cx="150" cy="268" r="75"/><circle class="rim" cx="150" cy="268" r="33"/>
+      <circle class="tire" cx="590" cy="268" r="75"/><circle class="rim" cx="590" cy="268" r="33"/>
       <!-- chain + sprocket -->
-      <circle class="chain" cx="170" cy="280" r="30"/>
-      <line class="chain" x1="170" y1="250" x2="330" y2="250"/><line class="chain" x1="170" y1="310" x2="330" y2="274"/>
-      <!-- fork + bars -->
-      <line class="fork" x1="630" y1="280" x2="543" y2="102"/>
-      <path class="fork" d="M543 102 L528 68 M512 68 L540 68"/>
-      <!-- frame -->
-      <path class="tube" d="M250 300 L490 300 M490 300 L570 176 M196 165 L430 165 M430 165 L552 124 M250 300 L250 165 M250 300 L170 280 M196 165 L170 280"/>
-      <line class="head" x1="576" y1="170" x2="549" y2="114"/>
+      <circle class="chain" cx="150" cy="268" r="40"/>
+      <line class="chain" x1="150" y1="228" x2="343" y2="235"/><line class="chain" x1="150" y1="307" x2="343" y2="248"/>
+      <!-- fork -->
+      <line class="fork" x1="590" y1="268" x2="503" y2="90"/>
       <!-- engine -->
-      <rect class="block" x="312" y="178" width="92" height="28" rx="9"/>
-      <rect class="block" x="300" y="205" width="130" height="87" rx="6"/>
-      <circle class="block" cx="330" cy="262" r="13"/>
-      <text class="lbl" x="382" y="256" text-anchor="middle">212</text>
-      <rect class="plate" x="288" y="292" width="154" height="7"/>
-      <rect class="plate" x="157" y="267" width="26" height="26" rx="3"/>
-      <circle class="solid" cx="170" cy="280" r="5"/><circle class="solid" cx="630" cy="280" r="5"/>
+      <rect class="block" x="293" y="249" width="99" height="38" rx="6"/>
+      <rect class="block" x="274" y="133" width="139" height="116" rx="6"/>
+      <text class="lbl" x="343" y="199" text-anchor="middle">212</text>
+      <!-- frame v0.2: two-piece down tube with a knee, upright with a mid cross member -->
+      <path class="tube" d="M249 295 L437 295 M249 295 L249 108 M161 108 L381 108 M161 268 L249 268 M165 268 L217 108 M381 110 L484 50 M437 295 L437 125 M437 125 L498 80"/>
+      <rect class="xm" x="375" y="102" width="12" height="12"/><rect class="xm" x="210" y="102" width="12" height="12"/><rect class="xm" x="431" y="289" width="12" height="12"/><rect class="xm" x="243" y="196" width="12" height="12"/>
+      <line class="head" x1="503" y1="90" x2="479" y2="40"/>
+      <rect class="plate" x="312" y="287" width="61" height="5"/>
+      <rect class="plate" x="138" y="251" width="33" height="33" rx="3"/>
+      <circle class="solid" cx="150" cy="268" r="5"/><circle class="solid" cx="590" cy="268" r="5"/>
       <!-- seat -->
-      <rect class="solid" x="202" y="144" width="200" height="17" rx="8"/>
+      <rect class="solid" x="232" y="86" width="154" height="16" rx="8"/>
       <!-- wheelbase dim -->
-      <path class="dim" d="M170 368 V392 M630 368 V392 M170 384 H630"/>
-      <text class="lbl" x="400" y="408" text-anchor="middle">wheelbase 36 to 42 in</text>
+      <path class="dim" d="M150 368 V392 M590 368 V392 M150 384 H590"/>
+      <text class="lbl" x="370" y="408" text-anchor="middle">wheelbase 38 1/2 to 42 in</text>
       <!-- seat height dim -->
-      <path class="dim" d="M52 144 H196 M60 144 V350"/>
-      <text class="lblm" x="68" y="200">seat</text><text class="lblm" x="68" y="216">height</text>
+      <path class="dim" d="M40 86 H226 M48 86 V350"/>
+      <text class="lblm" x="56" y="150">seat</text><text class="lblm" x="56" y="166">height</text>
       <!-- rake -->
-      <path class="dim" d="M576 170 V92" stroke-dasharray="4 4"/>
-      <text class="lblm" x="584" y="92">rake 26&deg;</text>
+      <path class="dim" d="M503 90 V26" stroke-dasharray="4 4"/>
+      <text class="lblm" x="511" y="30">rake 26&deg;</text>
       <!-- badges -->
-      <g class="badge"><circle cx="400" cy="372" r="13"/><text x="400" y="378">A</text></g>
-      <g class="badge"><circle cx="108" cy="318" r="13"/><text x="108" y="324">B</text></g>
-      <g class="badge"><circle cx="692" cy="318" r="13"/><text x="692" y="324">C</text></g>
-      <g class="badge"><circle cx="622" cy="212" r="13"/><text x="622" y="218">D</text></g>
-      <g class="badge"><circle cx="60" cy="250" r="13"/><text x="60" y="256">E</text></g>
-      <g class="badge"><circle cx="216" cy="268" r="13"/><text x="216" y="274">F</text></g>
-      <g class="badge lock"><circle cx="365" cy="322" r="13"/><text x="365" y="328">G</text></g>
-      <g class="badge lock"><circle cx="540" cy="150" r="13"/><text x="540" y="156">H</text></g>
+      <g class="badge"><circle cx="370" cy="372" r="13"/><text x="370" y="378">A</text></g>
+      <g class="badge"><circle cx="76" cy="330" r="13"/><text x="76" y="336">B</text></g>
+      <g class="badge"><circle cx="664" cy="330" r="13"/><text x="664" y="336">C</text></g>
+      <g class="badge"><circle cx="568" cy="172" r="13"/><text x="568" y="178">D</text></g>
+      <g class="badge"><circle cx="48" cy="200" r="13"/><text x="48" y="206">E</text></g>
+      <g class="badge"><circle cx="196" cy="246" r="13"/><text x="196" y="252">F</text></g>
+      <g class="badge lock"><circle cx="343" cy="318" r="13"/><text x="343" y="324">G</text></g>
+      <g class="badge lock"><circle cx="528" cy="58" r="13"/><text x="528" y="64">H</text></g>
     </svg>
   </div>
   <div class="two">
@@ -220,17 +220,17 @@ ol.first li::marker{font-family:var(--mono);font-weight:700;color:var(--dye)}
 
 <section>
   <div class="eyebrow">The plan</div>
-  <h2>8 weeks. 5 gates.</h2>
-  <p>A gate is an inspection. Your team does not move past it until it is signed. That is how real fab shops keep a bad measurement from turning into a bad weld.</p>
+  <h2>8 stages. 5 gates.</h2>
+  <p>A gate is an inspection. Your team does not move past it until it is signed. That is how real fab shops keep a bad measurement from turning into a bad weld. Dates follow the team Gantt chart.</p>
   <ol class="weeks">
-    <li><span class="wk">WEEK 1</span><h3>Scavenge and measure</h3><p>Pick roles. Hunt donor wheels, forks and drive parts. Measure everything onto the donor sheet.</p><span class="gate">GATE 1 &middot; donor sheet signed</span></li>
-    <li><span class="wk">WEEK 2</span><h3>Full size layout</h3><p>Tape the side view on the table at real size. Set the real wheels, fork and engine on it. Sit on a stool where the seat goes.</p><span class="gate">GATE 2 &middot; design review</span></li>
-    <li><span class="wk">WEEK 3</span><h3>Cut list and jig</h3><p>Turn the layout into a cut list. Cut every tube. Build a flat jig so both sides of the frame come out as twins.</p></li>
-    <li><span class="wk">WEEK 4</span><h3>Tack the side frames</h3><p>Fit and tack two matching side frames on the jig. Tacks only. Stack them and check they match.</p><span class="gate">GATE 3 &middot; twin and square check</span></li>
-    <li><span class="wk">WEEK 5</span><h3>Join and weld out</h3><p>Cross members, head tube, axle plates. Then finish welds in the right order so the frame stays straight.</p><span class="gate">GATE 4 &middot; weld inspection</span></li>
-    <li><span class="wk">WEEK 6</span><h3>Mounts</h3><p>Engine plate, brake, foot pegs, seat pan, chain guard. Line the clutch up dead straight with the sprocket.</p></li>
-    <li><span class="wk">WEEK 7</span><h3>Rolling chassis</h3><p>Wheels on, chain on, throttle and kill switch wired. It rolls, it steers, it stops.</p><span class="gate">GATE 5 &middot; safety inspection</span></li>
-    <li><span class="wk">WEEK 8</span><h3>Fire it</h3><p>First start on the stand with the rear wheel in the air. Tune, fix, paint, show it off.</p></li>
+    <li><span class="wk">1 &middot; DEC 10 TO 17</span><h3>Scavenge and measure</h3><p>Pick roles. Hunt donor wheels, forks and drive parts. Measure everything onto the donor sheet.</p><span class="gate">GATE 1 &middot; donor sheet signed</span></li>
+    <li><span class="wk">2 &middot; JAN 4 TO 19</span><h3>Full size layout</h3><p>Tape the side view on the table at real size. Set the real wheels, fork and engine on it. Sit on a stool where the seat goes.</p><span class="gate">GATE 2 &middot; design review</span></li>
+    <li><span class="wk">3 &middot; FEB 1 TO 11</span><h3>Cut list and jig</h3><p>Turn the layout into a cut list. Cut every tube. Build a flat jig so both sides of the frame come out as twins.</p></li>
+    <li><span class="wk">4 &middot; FEB 16 TO MAR 9</span><h3>Tack the side frames</h3><p>Fit and tack two matching side frames on the jig. Tacks only. Stack them and check they match.</p><span class="gate">GATE 3 &middot; twin and square check</span></li>
+    <li><span class="wk">5 &middot; MAR 11 TO APR 12</span><h3>Join and weld out</h3><p>Cross members, head tube, axle plates. Then finish welds in the right order so the frame stays straight.</p><span class="gate">GATE 4 &middot; weld inspection</span></li>
+    <li><span class="wk">6 &middot; APR 19 TO MAY 11</span><h3>Mounts and paint</h3><p>Engine plate, brake, foot pegs, seat pan, chain guard. Line the clutch up dead straight with the sprocket. Then paint.</p></li>
+    <li><span class="wk">7 &middot; MAY 13 TO 25</span><h3>Rolling chassis</h3><p>Wheels on, chain on, throttle and kill switch wired. It rolls, it steers, it stops.</p><span class="gate">GATE 5 &middot; safety inspection</span></li>
+    <li><span class="wk">8 &middot; MAY 27 TO SHOW DAY</span><h3>Fire it</h3><p>First start on the stand with the rear wheel in the air. Tune, fix, show it off. Show day date to confirm.</p></li>
   </ol>
 </section>
 
@@ -249,7 +249,7 @@ ol.first li::marker{font-family:var(--mono);font-weight:700;color:var(--dye)}
 
 <section>
   <div class="eyebrow">Start here</div>
-  <h2>Week 1, day 1</h2>
+  <h2>Day 1</h2>
   <ol class="first">
     <li>Get in your team of 3 or 4 and name it.</li>
     <li>Pick roles: Crew Chief, Layout, Fab Lead, Drivetrain. Everybody still cuts and welds.</li>

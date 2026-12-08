@@ -46,7 +46,7 @@ function card(j){
 }
 loadJobs().then(d => {
   const jobs = d.jobs || [];
-  const open = jobs.filter(j => j.status !== "done").sort((a, b) => (b.status === "doing") - (a.status === "doing") || a.level - b.level);
+  const open = jobs.filter(j => j.status !== "done").sort((a, b) => (b.status === "doing") - (a.status === "doing") || !!b.pin - !!a.pin || a.level - b.level);
   const done = jobs.filter(j => j.status === "done").sort((a, b) => a.level - b.level);
   document.getElementById("wall").innerHTML = (open.length ? "" : `<p class="empty">Board is clear. Ask Mr. McAteer what is next.</p>`) + open.concat(done).map(card).join("");
   document.getElementById("count").textContent = `${open.length} open, ${done.length} cleared` + (d.updated ? ` · updated ${d.updated}` : "");

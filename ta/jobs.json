@@ -1,7 +1,13 @@
 {
- "_how": "One entry per job. id: short slug, the level page is level.html?j=id. level: number shown as LEVEL n. status: next | doing | done (done also sets done to MM.DD.YYYY). icon: chalk picture (hose tray rack cart cnc torch oven grinder tig) used when there is no img. img: photo or page-1 picture in img/ (land: true for a wide sheet). files: tiles on the level page, each {kind, label, href}. steps: checklist on the level page. messages: the message board at the top, newest first, 1 to 3 notes {date MM.DD.YYYY, text, optional href + link}. misc: small jobs with no level page {text, status open | done, done date}. The homepage reads this file too.",
- "updated": "11.30.2026",
+ "_how": "One entry per job. id: short slug, the level page is level.html?j=id. level: number shown as LEVEL n. pin: true puts an open job first on the board. status: next | doing | done (done also sets done to MM.DD.YYYY). icon: chalk picture (hose tray rack cart cnc torch oven grinder tig) used when there is no img. img: photo or page-1 picture in img/ (land: true for a wide sheet). files: tiles on the level page, each {kind, label, href}. steps: checklist on the level page. messages: the message board at the top, newest first, 1 to 3 notes {date MM.DD.YYYY, text, optional href + link}. misc: small jobs with no level page {text, status open | done, done date}. The homepage reads this file too.",
+ "updated": "12.08.2026",
  "messages": [
+  {
+   "date": "12.08.2026",
+   "text": "New top job: the airbrush booth cart packet. Ask Bob about the wheels first, then measure, then plan. Print it or open the PDF.",
+   "href": "level.html?j=booth-cart-packet",
+   "link": "Open the job"
+  },
   {
    "date": "12.01.2026",
    "text": "Tue 12.1: Bug Hunt in P3 Small Engines. Ref and Saboteur cards are with Mr. McAteer.",
@@ -11,6 +17,30 @@
  ],
  "misc": [],
  "jobs": [
+  {
+   "id": "booth-cart-packet",
+   "level": 8,
+   "pin": true,
+   "title": "Airbrush booth cart: wheels, measure, plan",
+   "sub": "Ask Bob about the wheels and swap them, measure 17 points, then plan every part on the real cart with tape and cardboard. Nothing gets cut, drilled or bought.",
+   "status": "next",
+   "icon": "cart",
+   "img": "img/booth-cart-packet.png",
+   "files": [
+    {
+     "kind": "PDF",
+     "label": "Job packet (3 pages)",
+     "href": "files/booth-cart-packet.pdf"
+    }
+   ],
+   "steps": [
+    "Ask Bob which wheels go on",
+    "Swap the wheels, locking ones at the handle end",
+    "Measure the 17 rows on page 2",
+    "Tape and cardboard plan, checks A to G",
+    "Photos to Mr. McAteer, subject Booth cart packet"
+   ]
+  },
   {
    "id": "compressor-hose",
    "level": 5,
@@ -65,28 +95,6 @@
      "label": "Build packet",
      "href": "files/oven-rack-wall-packet.pdf"
     }
-   ]
-  },
-  {
-   "id": "booth-cart-measure",
-   "level": 8,
-   "title": "Airbrush booth cart: measure for it",
-   "sub": "The cart is drawn. It needs real numbers before anything is cut.",
-   "status": "next",
-   "icon": "cart",
-   "files": [
-    {
-     "kind": "Page",
-     "label": "Measure sheet",
-     "href": "jobs/booth-cart-measure.html"
-    }
-   ],
-   "steps": [
-    "Collar OD and length",
-    "Plywood thickness",
-    "Caster height, bolt holes",
-    "Fan and compressor",
-    "Brake capacity"
    ]
   },
   {
